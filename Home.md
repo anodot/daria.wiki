@@ -1,1 +1,210 @@
-Welcome to the daria wiki!
+# Welcome to Anodot Daria Agent's documentation!
+
+* [Main concepts](#main-concepts])
+* [How to install](#how-to-install)
+* [How to access the agent](#how-to-access-the-agent)
+* [Monitoring](#monitoring)
+* [Troubleshooting](#troubleshooting)
+
+## Main concepts
+- **Source** - This is where you want your data to be pulled from. Available sources: `mongo`, `kafka`, `influx`, `mysql`, `postgres`
+- **Destination** - Where to put your data. Available destinations: *http client* - Anodot rest API endpoint
+- **Pipeline** - pipelines connect sources and destinations with data processing and transformation stages
+
+
+#### What pipelines do:
+
+1. Take data from source
+2. If destination is http client - every record is transformed to json object according to specs of anodot 2.0 metric protocol
+3. Values are converted to floating point numbers
+4. Timestamps are converted to UNIX timestamp in seconds
+
+#### Basic flow
+
+1. Create a destination (with Anodot API token, you can copy it from Settings > API tokens > Data Collection in your Anodot account). Also here you can configure proxy for connecting to Anodot. You can also configure a proxy server for connecting to Anodot
+
+```
+> agent destination
+Anodot api token: tokenhere
+Use proxy for connecting to Anodot? [y/N]: y
+Proxy uri: http://squid:3181
+Proxy username []:
+Proxy password []:
+Destination configured
+```
+
+
+2. Create source
+
+```
+agent source create
+```
+
+3. Create pipeline
+
+```
+agent pipeline create
+```
+
+4. Run pipeline
+
+```
+agent pipeline start PIPELINE_ID
+```
+
+5. Check pipeline status
+
+```
+agent pipeline info PIPELINE_ID
+```
+
+6. If errors occur - check the troubleshooting section
+    1. fix errors
+    2. Stop the pipeline `agent pipeline stop PIPELINE_ID`
+    3. Reset pipeline origin `agent pipeline reset PIPELINE_ID`
+    4. Run pipeline again
+
+
+## How to install
+#### Prerequisites
+- Docker & docker-compose.
+- An active Anodot account; the data destination.
+
+1. Make sure docker is running.
+2. Here is the example of docker-compose config. Save it at as `docker-compose.yaml` to the destination folder:
+```yaml
+version: '3.1'
+
+services:
+  dc:
+    image: anodot/streamsets:latest
+    restart: on-failure
+    environment:
+      SDC_JAVA_OPTS: "${SDC_JAVA_OPTS} -Xmx1024m -Xms1024m -server"
+    volumes:
+      - sdc-data:/data
+
+  agent:
+    image: anodot/daria:latest
+    container_name: anodot-agent
+    hostname: agent
+    restart: always
+    environment:
+      STREAMSETS_URL: 'http://dc:18630'
+      ANODOT_API_URL: 'https://api.anodot.com'
+    stdin_open: true
+    tty: true
+    depends_on:
+      - dc
+
+    volumes:
+      - sdc-data:/sdc-data
+      - agent-data:/usr/src/app/data
+
+volumes:
+  sdc-data:
+  agent-data:
+```
+Change `ANODOT_API_URL` if you use a different environment (for example POC).
+
+Increase Java heap size in `SDC_JAVA_OPTS` if you plan to run a lot of pipelines.
+
+Make sure to provide persistent volumes to the agent. Persistent volumes will be used to recover from server restart and resume pipeline work from the last offset.
+
+[Installation via kubernetes](https://github.com/anodot/daria/wiki/Kubernetes-setup)
+
+3. From the destination folder run:
+```
+docker-compose up -d
+```
+
+## How to access the agent
+
+### Docker Compose installation
+
+Attach to docker container with agent and that's all - you can use CLI
+
+```
+docker attach anodot-agent
+```
+
+### Kubernetes installation
+
+```shell script
+kubectl exec -it streamsets-agent-0 -c agent bash
+```
+
+Where `streamsets-agent-0` should be replaces with actual pod name
+
+## How to upgrade
+To upgrade to latest docker images you need to stop and remove current containers, pull new images and create new containers.
+All pipelines will be automatically restarted after containers are recreated.
+
+Execute following commands in the directory where your `docker-compose.yml` lies:
+```bash
+docker-compose down
+docker-compose pull
+docker-compose up -d
+```
+
+To apply new changes you will probably need to recreate all pipelines. Execute command `agent update` which will do this automatically.
+
+## Monitoring
+When you create a destination, monitoring pipeline inside the agent is created. It pushes to Anodot some system metrics such as:
+* cpu_load
+* live_threads
+* heap_memory_usage
+* non_heap_memory_usage
+* ConcurrentMarkSweep_collections
+* ConcurrentMarkSweep_time
+* ParNew_collections
+* ParNew_time
+* health_check - every 60 seconds monitoring pipeline must send health check with value 1 to indicate that it’s working (normal value is 4-5 every 5 minutes)
+* destination_latency - how long the request to Anodot API is executed
+
+Metrics for each pipeline:
+* pipeline_batchCount
+* pipeline_batchErrorMessages
+* pipeline_batchErrorRecords
+* pipeline_batchInputRecords
+* pipeline_batchOutputRecords
+
+Dimensions: 
+* source: agent_monitoring
+* host_id - randomly generated string for each container
+* pipeline_id - for pipeline metrics
+
+Tags:
+* host_name - `HOSTNAME` environmental variable
+
+You can also import prebuilt [monitoring dashboard](https://raw.githubusercontent.com/anodot/daria/master/dashboard.json) 
+
+Total amount of metrics generated by monitoring: number of agents * 10 + number of pipelines * 5
+
+Suggested alerts:
+* Health check value is less than 3 (time scale 5 min) 
+* Memory usage and CPU usage based on your machine capacity
+
+## Troubleshooting
+
+Pipelines may not work as expected for several reasons, for example, wrong configuration,
+or some issues connecting to the destination, etc. You can look for errors in three locations:
+
+1. `agent pipeline info PIPELINE_ID` - This command will show some issues if a pipeline is misconfigured
+
+2. `agent pipeline logs -s ERROR PIPELINE_ID` - shows error logs if any
+
+3. Also sometimes records may not reach the destination because errors happened in one of data processing and transformation stages. To see these errors use this command: 
+
+```bash
+get_errors PIPELINE_ID
+```
+
+4. It's possible to enable logging of requests to Anodot and see the exact data being sent.
+    1. Stop the pipeline `agent pipeline stop PIPELINE_ID`
+    2. Enable logging `agent pipeline destination-logs --enable PIPELINE_ID`
+    3. Start the pipeline `agent pipeline start PIPELINE_ID`
+    4. See logs `destination_logs`
+    5. After troubleshooting stop the pipeline and disable logs because they consume a lot of space `agent pipeline destination-logs --disable PIPELINE_ID`
+    
+    

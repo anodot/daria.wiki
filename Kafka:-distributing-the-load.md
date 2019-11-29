@@ -3,7 +3,7 @@ A single pipeline can consume about 1000 eps. In case you have more than 1000 ep
 ## Partitioning the Kafka topic
 You can split data to different partitions and create multiple pipelines with the **same consumer group**
 
-![Kafka partitions](https://github.com/anodot/daria/blob/master/img/kafka_partitions.png)
+![Kafka partitions](https://github.com/anodot/daria/blob/master/docs/img/kafka_partitions.png)
 
 ### Managing the order of Kafka data records when streaming to Anodot
 

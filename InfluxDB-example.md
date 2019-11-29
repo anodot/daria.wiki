@@ -1,6 +1,6 @@
 ### Input data
 
-![source data](https://github.com/anodot/daria/blob/master/img/source_data.png)
+![source data](https://github.com/anodot/daria/blob/master/docs/img/source_data.png)
 
 This is what we have in our InfluxDb instance.
 
@@ -80,4 +80,4 @@ Agent makes this query and transforms data it's received to [Anodot metrics](htt
 ]
 ```
 This is example of an output which is sent to Anodot after running a pipeline with configuration above.
-[Full file](https://github.com/anodot/daria/blob/master/example_output/influx.json) 
+[Full file](https://github.com/anodot/daria/blob/master/docs/example_output/influx.json) 

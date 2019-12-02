@@ -109,7 +109,7 @@ All properties are required
 * *Interval* - How often to make a query, integer, seconds. Default - 60 seconds
 * (Advanced) *Filtering condition* - condition to add to the where clause (use InfluxDB query syntax)
 
-Pipeline forms a query `SELECT {dimensions},{values} FROM {measurement} WHERE time >= {last_timestamp} AND time < {last_timestamp}+{interval} and time < now()-{delay}` and runs it every n seconds defined in the interval config. Last processed timestamp is saved back to influxdb (measurement `agent_timestamps`, same db used in the pipeline)
+Pipeline forms a query `SELECT {dimensions},{values} FROM {measurement} WHERE (time >= {last_timestamp} AND time < {last_timestamp}+{interval} and time < now()-{delay}) AND ({filtering_condition})` and runs it every n seconds defined in the interval config. Last processed timestamp is saved back to influxdb (measurement `agent_timestamps`, same db used in the pipeline)
 
 #### Example:
 

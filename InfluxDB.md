@@ -98,7 +98,7 @@ All properties are required
         * *Value* - if type column - enter column names, separated with spaces, if type constant - enter value
 
 * *Target type* - represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation)
-* Dimensions
+* Dimensions. (**NOTE: Values for dimensions should be stored as [tags](https://docs.influxdata.com/influxdb/v1.7/concepts/glossary/#tag) in Influx DB.**)
     * Basic
         * *Dimensions* - Names of columns delimited with spaces. These fields may be missing in a record
     * Advanced

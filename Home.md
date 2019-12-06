@@ -33,6 +33,7 @@ Proxy password []:
 Destination configured
 ```
 
+Now you can check that Monitoring pipeline is running and some monitoring data is coming to Anodot
 
 2. Create source
 

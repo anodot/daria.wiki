@@ -110,9 +110,11 @@ Change `ANODOT_API_URL` if you use a different environment (for example POC).
 
 Increase Java heap size in `SDC_JAVA_OPTS` if you plan to run a lot of pipelines.
 
-Make sure to provide persistent volumes to the agent. Persistent volumes will be used to recover from server restart and resume pipeline work from the last offset.
+Make sure to provide persistent volumes to the agent. Persistent volumes will be used to recover from the server restart and resume pipeline work from the last offset.
 
 [Installation via kubernetes](https://github.com/anodot/daria/wiki/Kubernetes-setup)
+
+To disable sources validation and data preview use environmental variable `VALIDATION_ENABLED`
 
 3. From the destination folder run:
 ```

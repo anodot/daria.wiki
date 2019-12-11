@@ -1,3 +1,5 @@
+All next releases are listed here [releases](https://github.com/anodot/daria/releases)
+
 # 1.5.2
 ### Influx
 * Add filtering option

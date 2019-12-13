@@ -198,7 +198,7 @@ When editing pipelines only `pipeline_id` is required.
     "source": "test_influx",
     "pipeline_id": "test_influx_file_full",
     "measurement_name": "cpu_test",
-    "value": 1,
+    "value": ["usage_active", "usage_idle"],
     "dimensions": {
       "required": ["cpu", "host"],
       "optional": ["zone"]

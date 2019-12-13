@@ -207,5 +207,6 @@ When editing pipelines only `pipeline_id` is required.
     "properties": {"key1": "value1", "key2": "value2", "key3": "value3"},
     "delay": "10m",
     "interval": "300"
+    "filtering": "zone == 'GF'"
   }
 ```

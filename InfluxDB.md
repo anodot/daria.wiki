@@ -90,13 +90,7 @@ All properties are required
 
 * *Pipeline ID* - unique pipeline identifier (use human-readable name so you could easily use it further)
 * *Measurement name* - metric name in InfluxDB from which to make query. Also this is added as dimension `measurement_category` to result
-* Values config
-    * Basic
-        * *Value* - enter column names, separated with spaces
-    * Advanced
-        * *Value type* - column or constant
-        * *Value* - if type column - enter column names, separated with spaces, if type constant - enter value
-
+* *Value* - enter column names, separated with spaces or `*` to select all fields
 * *Target type* - represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation)
 * Dimensions. (**NOTE: Values for dimensions should be stored as [tags](https://docs.influxdata.com/influxdb/v1.7/concepts/glossary/#tag) in Influx DB.**)
     * Basic
@@ -131,8 +125,7 @@ Choose source config (influx_source) [influx_source]:
 Choose destination (http) [http]:
 Pipeline ID (must be unique): influx_cpu
 Measurement name: cpu
-Value type (column, constant): constant
-Value: 1
+Value: *
 Target type (counter, gauge) [gauge]:
 Required dimensions: cpu host
 Optional dimensions: zone
@@ -151,7 +144,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Source* | yes | source | String | Source config name
 *Pipeline ID* | yes | `pipeline_id` | String | Unique pipeline identifier (use human-readable name so you could easily use it further)
 *Measurement name* | yes | `measurement_name` | String | metric name in InfluxDB from which to make query. Also this is added as dimension `measurement_category` to result
-*Value* | yes | `value` | List of strings | Value column names, columns may be only numeric
+*Value* | yes | `value` | List of strings | Value column names, columns may be only numeric. If you want to select all fields, use `["*"]`
 *Target type* | no | `target_type` | String | represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation)
 *Dimensions* | yes | `dimensions` | List of strings | Names of columns which will be used as dimensions, columns may be only string. These fields may be missing in a record
 *Additional properties* | no | `properties` | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
@@ -163,12 +156,6 @@ When editing pipelines only `pipeline_id` is required.
 
 **Advanced configs**
 
-- *Value* - value can be constant, just put a number instead of list
-```json
-{
-  "value": 1
-}
-```
 - *Dimensions* - You can specify required and optional dimensions. If required column is missing in the record, it goes to error stage. If optional dimension is missing - record goes to further processing
 ```json
 {

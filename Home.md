@@ -167,7 +167,6 @@ When you create a destination, monitoring pipeline inside the agent is created. 
 
 Metrics for each pipeline:
 * pipeline_batchCount
-* pipeline_batchErrorMessages
 * pipeline_batchErrorRecords
 * pipeline_batchInputRecords
 * pipeline_batchOutputRecords
@@ -176,6 +175,7 @@ Dimensions:
 * source: agent_monitoring
 * host_id - randomly generated string for each container
 * pipeline_id - for pipeline metrics
+* pipeline_type - for pipeline metrics
 
 Tags:
 * host_name - `HOSTNAME` environmental variable

@@ -22,8 +22,8 @@ Supported versions: Kafka  `0.10`, `0.11`, `2.0+`
 Choose source (mongo, kafka, influx): kafka
 Enter unique name for this source config: kafka_test
 Kafka broker connection string: kafka:9092
-Consumer group [anodotAgent]:
-Topic: test_topic
+Topic list: test_topic
+Number of threads [1]: 5
 Initial offset (EARLIEST, LATEST, TIMESTAMP) [EARLIEST]:
 Source config created
 >
@@ -33,8 +33,8 @@ Enter unique name for this source config: kafka_test
 Kafka version (0.10, 0.11, 2.0+) [2.0+]: 
 Kafka broker connection string: kafka:9092
 Kafka Configuration []: key1:value1,key2:value2,key3:value3
-Consumer group [anodotAgent]:
-Topic: test_topic
+Topic list: test_topic,test_topic2
+Number of threads [1]: 5
 Initial offset (EARLIEST, LATEST, TIMESTAMP) [EARLIEST]:
 Data format (JSON, DELIMITED, AVRO) [JSON]: DELIMITED
 Change fields names (format - key:val,key2:val2,key3:val3): 1:time,20:dim1,31:val,37:dim2
@@ -56,21 +56,20 @@ All properties are required
 #### `config` object properties:
 Property | Type | Required | Description
 ---------|------|----------| -----------
-`kafkaConfigBean.metadataBrokerList` | String | Yes | List of kafka brokers, separated with commas
-`kafkaConfigBean.consumerGroup` | String | No | Consumer group
-`kafkaConfigBean.topic` | String | Yes | Topic
-`kafkaConfigBean.kafkaAutoOffsetReset` | String | No | When to pull data from. Valid values are: `LATAEST` - from now, 'EARLIEST' - from the begining
-`kafkaConfigBean.maxBatchSize` | Integer | No | how many records to send to further pipeline stages
-`kafkaConfigBean.maxWaitTime` | Integer | No | how many time to wait until batch will reach it's size (ms)
-`kafkaConfigBean.kafkaConsumerConfigs` | Array of objects | No | Array of configs
+`conf.brokerURI` | String | Yes | List of kafka brokers, separated with commas
+`conf.topicList` | Array | Yes | Topic list
+`conf.kafkaAutoOffsetReset` | String | No | When to pull data from. Valid values are: `LATAEST` - from now, 'EARLIEST' - from the begining
+`conf.maxBatchSize` | Integer | No | how many records to send to further pipeline stages
+`conf.maxWaitTime` | Integer | No | how many time to wait until batch will reach it's size (ms)
+`conf.kafkaOptions` | Array of objects | No | Array of configs
 `version` | String | no | Kafka version. Allowed values: `0.10`, `0.11`, `2.0+`. Default - `2.0+`
-`kafkaConfigBean.dataFormat` | String | no | Allowed values: `JSON`, `DELIMITED`, `AVRO`. Default - `JSON`
+`conf.dataFormat` | String | no | Allowed values: `JSON`, `DELIMITED`, `AVRO`. Default - `JSON`
 `csv_mapping` | object | no | Names of columns for delimited data
-`kafkaConfigBean.dataFormatConfig.avroSchemaSource` | String | no | Allowed values `SOURCE` (schema is present in data itself), `INLINE` (specify schema in `kafkaConfigBean.dataFormatConfig.avroSchema` parameter)
-`kafkaConfigBean.dataFormatConfig.avroSchema` | Object | no | Avro schema (json object)
+`conf.dataFormatConfig.avroSchemaSource` | String | no | Allowed values `SOURCE` (schema is present in data itself), `INLINE` (specify schema in `kafkaConfigBean.dataFormatConfig.avroSchema` parameter)
+`conf.dataFormatConfig.avroSchema` | Object | no | Avro schema (json object)
 
 
-`kafkaConfigBean.kafkaConsumerConfigs` object:
+`conf.kafkaOptions` object:
 
 Property | Type | Description
 ---------|------|------------
@@ -86,15 +85,14 @@ All properties are required
   "type": "kafka",
   "name": "kafka_source",
   "config": {
-    "kafkaConfigBean.metadataBrokerList": "kafka:9092,kafka2:9092",
-    "kafkaConfigBean.consumerGroup": "anodotAgent",
-    "kafkaConfigBean.topic": "test",
-    "kafkaConfigBean.kafkaAutoOffsetReset": "LATEST",
-    "kafkaConfigBean.maxBatchSize": 1000,
-    "kafkaConfigBean.maxWaitTime": 1000,
-    "kafkaConfigBean.kafkaConsumerConfigs": [{"key": "security.protocol", "value": "SASL_PLAINTEXT"}, {"key": "sasl.mechanism", "value": "PLAIN"}],
+    "conf.brokerURI": "kafka:9092,kafka2:9092",
+    "conf.topicList": ["test"],
+    "conf.kafkaAutoOffsetReset": "LATEST",
+    "conf.maxBatchSize": 1000,
+    "conf.maxWaitTime": 1000,
+    "conf.kafkaOptions": [{"key": "security.protocol", "value": "SASL_PLAINTEXT"}, {"key": "sasl.mechanism", "value": "PLAIN"}],
     "version": "0.10",
-    "kafkaConfigBean.dataFormat": "DELIMITED",
+    "conf.dataFormat": "DELIMITED",
     "csv_mapping": {"0": "time", "1": "dim1", "2": "val"}
   }
 }
@@ -147,7 +145,8 @@ Count records? [y/N]: y
 Measurement name: transactions_count
 Value columns with target types. Example - property:counter property2:gauge []: amount:gauge duration:gauge
 Measurement names. Example -  property:what property2:what2 []: amount:transaction_amount duration:transaction_duration
-Use kafka timestamp? [y/N]: y
+Timestamp property name: time
+Timestamp property type (string, unix, unix_ms) [unix]: unix_ms
 Required dimensions [[]]: transaction/type transaction/status
 Optional dimensions [[]]: location
 Created pipeline test
@@ -160,7 +159,6 @@ Measurement name: transactions_count
 Is `what` property static?: y
 Value columns with target types. Example - property:counter property2:gauge []: value:agg_type
 Measurement names. Example -  property:what property2:what2 []: value:name 
-Use kafka timestamp? [y/N]: N
 Timestamp property name: time
 Timestamp property type (string, unix, unix_ms) [unix]: string
 Timestamp format string: yyyy-MM-dd'T'HH:mm:ss.SSSZ

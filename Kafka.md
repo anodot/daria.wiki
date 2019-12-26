@@ -5,8 +5,8 @@ Supported versions: Kafka  `0.10`, `0.11`, `2.0+`
 - (advanced) - *Kafka version*. Allowed values: `0.10`, `0.11`, `2.0+`. Default - `2.0+`
 - *Kafka broker connection string* - comma-separated list of broker URIs
 - (advanced) *Kafka Configuration* - Additional Kafka properties to pass to the underlying Kafka consumer. Format - `key1:value1,key2:value2,key3:value3`. If you want to use **SASL/SSL** - you can specify this config here ([Example](https://github.com/anodot/daria/wiki/Kafka:-authentication)).
-- *Consumer group* - default "anodotAgent". For different measures withing the same topic consumer groups must be unique.
-- *Topic* - Kafka topic
+- *Topic list* - Kafka topics list
+- *Number of threads* - default 1, number of threads to consume data 
 - *Initial offset* - values: EARLIEST, LATEST, TIMESTAMP
 - *Offset timestamp (unix timestamp in milliseconds)* - if initial offset is TIMESTAMP then specify it here
 - (advanced) *Data format*. Allowed values: `JSON`, `DELIMITED`, `AVRO`. Default - `JSON`

@@ -70,6 +70,7 @@ Property | Type | Description
     - `unix` (unix timestamp in seconds)
 * *Dimensions* - Names of columns delimited with spaces.
 * (Advanced) *Additional properties* - additional properties with static values to pass to Anodot as dimensions.  Format - key1:value1 key2:value2 key3:value3
+* (Advanced) *Tags*. Format - key1:value1 key2:value2 key3:value3
 * *Limit* - records limit
 * *Unique ID column (must be auto-incremented)* - Column by agent does pagination (default - `id`)
 * *Collect since (days ago)* - When to pull data from (amount of days ago) - default from 3 days ago
@@ -104,6 +105,7 @@ Timestamp column name: timestamp_unix
 Timestamp column type (datetime, unix, unix_ms) [unix]: 
 Dimensions [[]]: AdType Country
 Additional properties []: key1:val1 key2:val2
+Tags []: key1:val1 key2:val2
 Limit [1000]: 
 Unique ID column (must be auto-incremented) [id]: 
 Collect since (days ago) [3]: 
@@ -123,6 +125,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Dimensions* | yes | `dimensions` | List of strings | Names of columns which will be used as dimensions, columns may be only string. These fields may be missing in a record
 *Timestamp* | yes | `timestamp` | Object | Names of columns which will be used as dimensions, columns may be only string
 *Additional properties* | no | `properties` | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
+*Tags* | no | `tags` | Object with key-value pairs | Tags
 *Collect since (days ago)* | no | `initial_offset` | Integer | When to pull data from (amount of days ago) - default 3 days ago
 *Unique ID column (must be auto-incremented)* | yes | `offset_column` | String | Column by witch agent does pagination
 *Limit* | no | `limit` | Integer | Records limit in a query
@@ -170,6 +173,7 @@ All properties are required
       "name": "timestamp_datetime"
     },
     "properties": {"key1": "val1", "key2":  "val2"},
+    "tags": {"key1": "val1", "key2":  "val2"},
     "offset_column": "id",
     "initial_offset": "0",
     "limit": 500,

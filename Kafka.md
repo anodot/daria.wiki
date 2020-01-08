@@ -118,6 +118,7 @@ All properties are required
 - *Required dimensions* - Names of properties delimited with spaces. If these fields are missing in a record, it goes to error stage. Format - `dimension1 dimension2`
 - *Optional dimensions* - Names of properties delimited with spaces. These fields may be missing in a record. Format - `dimension1 dimension2`
 - (Advanced) *Additional properties* - additional properties with static values to pass to Anodot as dimensions.  Format - `key1:value1 key2:value2 key3:value3`
+- (Advanced) *Tags* - tags.  Format - `key1:value1 key2:value2 key3:value3`
 - (Advanced) *Filter Condition* - Additional filtering to be applied on the data retrieved from kafka. See [Kafka Filtering](https://github.com/anodot/daria/wiki/Kafka---Filtering) page for details.
 
 If your JSON data has nested structure you can specify path to required field with `/` sign. For example:
@@ -165,6 +166,7 @@ Timestamp format string: yyyy-MM-dd'T'HH:mm:ss.SSSZ
 Required dimensions [[]]: dim1 dim2
 Optional dimensions [[]]:
 Additional properties []: key1:value1 key2:value2 key3:value3
+Tags []: key1:value1 key2:value2 key3:value3
 Created pipeline test
 ```
 
@@ -183,6 +185,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Dimensions* | yes | `dimensions` | Object | Dimensions object
 *Timestamp* | no | `timestamp` | Object | Timestamp object. When not specified kafka timestamp is used
 *Additional properties* | no | `properties` | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
+*Tags* | no | `tags` | Object with key-value pairs | Tags
 *Filtering* | no | `filter` | Object | Filtering config. Example 
 
 When editing pipelines only `pipeline_id` is required.
@@ -236,6 +239,7 @@ Property | Type | Description
       "name": "timestamp_string",
       "format": "M/d/yyyy H:mm:ss"
     },
-    "properties": {"key1": "value1", "key2": "value2", "key3": "value3"}
+    "properties": {"key1": "value1", "key2": "value2", "key3": "value3"},
+    "tags": {"key1": "value1", "key2": "value2", "key3": "value3"}
 }
 ```

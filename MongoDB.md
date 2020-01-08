@@ -100,6 +100,7 @@ configBean.maxBatchWaitTime | String | no | how many time to wait until batch wi
 - *Required dimensions* - Names of properties delimited with spaces. If these fields are missing in a record, it goes to error stage
 - *Optional dimensions* - Names of properties delimited with spaces. These fields may be missing in a record
 - (Advanced) Additional properties - additional properties with static values to pass to Anodot as dimensions. Format - key1:value1 key2:value2 key3:value3
+- (Advanced) Tags. Format - key1:value1 key2:value2 key3:value3
 
 If your JSON data has nested structure you can specify path to required field with `/` sign. For example:
 
@@ -146,6 +147,7 @@ Timestamp format string: yyyy-MM-dd'T'HH:mm:ss.SSSZ
 Required dimensions [[]]: transaction/type transaction/status
 Optional dimensions [[]]:
 Additional properties []: key1:value1 key2:value2 key3:value3
+Tags []: key1:value1 key2:value2 key3:value3
 Created pipeline test
 ```
 

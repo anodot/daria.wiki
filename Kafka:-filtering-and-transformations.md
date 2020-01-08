@@ -60,11 +60,11 @@ Result:
 ```json
 [
   {
-    "properties": {"country": "Australia", "country_code": "AU", "target_type": "counter", "what": "count"}
+    "properties": {"country": "Australia", "country_code": "AU", "target_type": "counter", "what": "count"},
     "value": 1
   },
   {
-    "properties": {"country": "Russia", "country_code": "RU", "target_type": "counter", "what": "count"}
+    "properties": {"country": "Russia", "country_code": "RU", "target_type": "counter", "what": "count"},
     "value": 1
   }
 ]

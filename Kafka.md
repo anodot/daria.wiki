@@ -106,7 +106,7 @@ All properties are required
 - *Measurement name* - `what` property for counting records
 - (Advanced) *Is 'what' property static?* - if yes, then what property is constant (Measurement name), if no - get value for what property from data
 - *Value columns with target types* - key-value pairs separated with spaces, format `column_name:target_type column2_name:target_type`. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation). If `what` property is not static - instead of an actual target type specify a property name where target type is stored
-- *Measurement properties names* - key-value pairs separated with spaces, format `column_name:what column2_name:whar2`. If not specified, the name of a property will be used. If `what` property is not static - instead of an actual `what` value specify a property name where it is stored.
+- *Measurement properties names* - key-value pairs separated with spaces, format `column_name:what column2_name:whar2`. If `what` property is not static - instead of an actual `what` value specify a property name where it is stored.
 - Timestamp config
     - Use kafka timestamp or take it from data it
     - *Timestamp property name*
@@ -181,9 +181,9 @@ Property | Required | Property name in config file | Value type in config file |
 *Count records?* | no | `count_records` | bool | to include the number of records as separate metric, default false
 *Measurement name* | no | `count_records_measurement_name` | String | `what` property for counting records
 *Value columns with target types* | yes | `values` | Object | Key-value pairs (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are gauge (average aggregation), counter (sum aggregation). If what property is not static - instead of an actual target type specify a property name where the target type is stored
-*Measurement properties names* | yes | `measurement_names` | Object | Key-value pairs (`property:name`). If not specified, the name of a property will be used. If what property is not static - instead of an actual what value specify a property name where it is stored.
+*Measurement properties names* | yes | `measurement_names` | Object | Key-value pairs (`property:name`). If what property is not static - instead of an actual what value specify a property name where it is stored.
 *Dimensions* | yes | `dimensions` | Object | Dimensions object
-*Timestamp* | no | `timestamp` | Object | Timestamp object. When not specified kafka timestamp is used
+*Timestamp* | yes | `timestamp` | Object | Timestamp object
 *Additional properties* | no | `properties` | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
 *Tags* | no | `tags` | Object with key-value pairs | Tags
 *Filtering* | no | `filter` | Object | Filtering config. Example 

@@ -65,7 +65,7 @@ Property | Type | Required | Description
 `version` | String | no | Kafka version. Allowed values: `0.10`, `0.11`, `2.0+`. Default - `2.0+`
 `conf.dataFormat` | String | no | Allowed values: `JSON`, `DELIMITED`, `AVRO`. Default - `JSON`
 `csv_mapping` | object | no | Names of columns for delimited data
-`conf.dataFormatConfig.avroSchemaSource` | String | no | Allowed values `SOURCE` (schema is present in data itself), `INLINE` (specify schema in `kafkaConfigBean.dataFormatConfig.avroSchema` parameter), `REGISTRY` (Confluent schema registry)
+`conf.dataFormatConfig.avroSchemaSource` | String | no | Allowed values `SOURCE` (schema is present in data itself), `INLINE` (specify schema in `conf.dataFormatConfig.avroSchema` parameter), `REGISTRY` (Confluent schema registry)
 `conf.dataFormatConfig.avroSchema` | Object | no | Avro schema (json object)
 `conf.dataFormatConfig.schemaRegistryUrls` | Array | no | Schema registry urls
 `conf.dataFormatConfig.schemaLookupMode` | String | no | How to look up a schema in the registry. Allowed values `SUBJECT`, `ID`, `AUTO`

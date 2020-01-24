@@ -71,6 +71,8 @@ Property | Type | Required | Description
 `conf.dataFormatConfig.schemaLookupMode` | String | no | How to look up a schema in the registry. Allowed values `SUBJECT`, `ID`, `AUTO`
 `conf.dataFormatConfig.subject` | String | no | Schema subject (specify if `schemaLookupMode` is `SUBJECT`)
 `conf.dataFormatConfig.schemaId` | String | no | Schema id (specify if `schemaLookupMode` is `ID`)
+`conf.keyDeserializer` | String | no | Key deserializer. Allowed values: `STRING`, `CONFLUENT` 
+`conf.valueDeserializer` | String | no | Value deserializer. Allowed values: `DEFAULT`, `CONFLUENT` 
 
 
 `conf.kafkaOptions` object:

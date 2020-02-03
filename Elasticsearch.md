@@ -1,3 +1,39 @@
+### Source config
+- *Cluster HTTP URIs* - specify multiple urls separated with coma
+- *Index* - ElasticSearch index to search in
+- *Query file path* - path to the file with search query
+- *Offset field* 
+- *Initial offset* - Offset value to use when the pipeline starts. Enter a constant, an Elasticsearch date math expression
+- *Query interval (seconds)* - Amount of time that the origin waits between queries
+
+#### Example
+```
+Choose source (influx, kafka, mongo, mysql, postgres, elastic): elastic
+Enter unique name for this source config: es
+Cluster HTTP URIs: http://es:9200
+Connecting to the source. Check again after 2 seconds...
+Successfully connected to the source
+Index []: test
+Query file path: query.json
+Offset field [timestamp]: 
+Initial offset [now-3d/d]: 
+Query interval (seconds) [1]: 
+```
+
+### Source file config
+Property | Type | Description
+---------|------|------------
+`type` | String | Specify source type. Value - `influx`
+`name` | String | Unique source name - also the config file name
+`config` | Object | Source configuration
+
+All properties are required
+
+#### `config` object properties:
+Property | Type | Required | Description
+---------|------|----------| -----------
+`conf.httpUris` | Array | Yes | ElasticSearch cluster urls 
+`conf.index` | String | No | 
 
 ### Pipeline config
 

@@ -4,6 +4,7 @@
 * [Creating pipelines](https://github.com/anodot/daria/wiki/Creating-pipelines)
 * [Release notes](https://github.com/anodot/daria/wiki/Release-notes)
 * [Test sources](https://github.com/anodot/daria/wiki/Test-sources)
+* [InfluxDB](https://github.com/anodot/daria/wiki/InfluxDB)
 * [Kafka](https://github.com/anodot/daria/wiki/Kafka)
     * [Kafka: authentication](https://github.com/anodot/daria/wiki/Kafka:-authentication)
     * [Kafka: data formats (JSON, CSV, AVRO)](https://github.com/anodot/daria/wiki/Kafka:-data-formats-(JSON,-CSV,-AVRO))

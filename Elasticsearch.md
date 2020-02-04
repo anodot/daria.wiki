@@ -1,9 +1,9 @@
 ### Source config
 - *Cluster HTTP URIs* - specify multiple urls separated with coma
-- *Index* - ElasticSearch index to search in
+- *Index* - Optional index to define the scope of the query. Enter an index name or a pattern
 - *Query file path* - path to the file with search query
 - *Offset field* 
-- *Initial offset* - Offset value to use when the pipeline starts. Enter a constant, an Elasticsearch date math expression
+- *Initial offset* - Offset value to use when the pipeline starts. Enter a constant or an Elasticsearch date math expression
 - *Query interval (seconds)* - Amount of time that the origin waits between queries
 
 #### Example
@@ -33,7 +33,52 @@ All properties are required
 Property | Type | Required | Description
 ---------|------|----------| -----------
 `conf.httpUris` | Array | Yes | ElasticSearch cluster urls 
-`conf.index` | String | No | 
+`query_file` | String | Yes | Path to the file with a search query
+`conf.index` | String | No | Optional index to define the scope of the query. Enter an index name or a pattern
+`query_interval_sec` | Integer | No | Amount of time that the origin waits between queries (seconds)
+`conf.offsetField` | String | No | Offset field
+`conf.initialOffset` | String | No | Offset value to use when the pipeline starts. Enter a constant or an Elasticsearch date math expression
+
+#### Example
+
+```json
+[
+  {
+    "type": "elastic",
+    "name": "test_elastic",
+    "config": {
+      "conf.httpUris": ["es:9200"],
+      "query_file": "/path/to/file",
+      "conf.index": "test*",
+      "query_interval_sec": 5,
+      "conf.offsetField": "timestamp",
+      "conf.initialOffset": "now-3d/d"
+    }
+  }
+]
+```
+
+### Elasticsearch Query
+Define the query that the origin uses to return data from Elasticsearch. You can define any valid Elasticsearch query. 
+*Important note:* aggregations are not supported 
+
+You must include both the offset field and the offset value in the Elasticsearch query. Use `${OFFSET}` to represent the offset value.
+
+For example, let's say that you configure the timestamp field as the offset field. 
+You include the offset field and offset value in the query to determine where to start reading data. 
+You use the Elasticsearch date math expression now-3d/d to set the initial offset value to three days before the current time
+
+Example of the query:
+```
+{
+  "sort": [{"timestamp": {"order": "asc"}}],
+  "query": {"range": {"timestamp": {"gt": ${OFFSET}}}}
+}
+```
+
+When you run the pipeline, the query returns all documents that have a timestamp field with a value greater than three days before the current time. The query sorts the results by timestamp.
+
+Scroll Timeout
 
 ### Pipeline config
 
@@ -44,12 +89,12 @@ Property | Type | Required | Description
 - *Value columns with target types* - key-value pairs separated with spaces, format `column_name:target_type column2_name:target_type`. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation). If `what` property is not static - instead of an actual target type specify a property name where target type is stored
 - *Measurement properties names* - key-value pairs separated with spaces, format `column_name:what column2_name:whar2`. If `what` property is not static - instead of an actual `what` value specify a property name where it is stored.
 - Timestamp config
-    - Use kafka timestamp or take it from data it
     - *Timestamp property name*
     - *Timestamp property type* `unix`
         - `string` (must specify format)
         - `unix_ms` (unix timestamp in milliseconds)
         - `unix` (unix timestamp in seconds)
+        - `datetime` date type in elasticsearch
     - *Timestamp format string* - if timestamp property type is string - specify format according to this [spec](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html). [Test here](http://www.sdfonlinetester.info)
 - *Required dimensions* - Names of properties delimited with spaces. If these fields are missing in a record, it goes to error stage. Format - `dimension1 dimension2`
 - *Optional dimensions* - Names of properties delimited with spaces. These fields may be missing in a record. Format - `dimension1 dimension2`
@@ -75,7 +120,7 @@ To specify these fields in pipeline config you can type `transaction/type` and `
 
 ```
 > agent pipeline create
-Choose source config (kafka_test) [kafka_test]: 
+Choose source config (elastic_test) [elastic_test]: 
 Pipeline ID (must be unique): test
 Count records? [y/N]: y
 Measurement name: transactions_count
@@ -88,7 +133,7 @@ Optional dimensions [[]]: location
 Created pipeline test
 >
 > agent pipeline create -a
-Choose source config (kafka_test): kafka_test
+Choose source config (elastic_test): elastic_test
 Pipeline ID (must be unique): test
 Count records? [y/N]: y
 Measurement name: transactions_count
@@ -152,7 +197,7 @@ All properties are required
 
 ```json
 {
-    "source": "kafka_source",
+    "source": "test_elastic",
     "pipeline_id": "test",
     "count_records_measurement_name": "clicks",
     "count_records": true,

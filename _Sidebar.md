@@ -12,3 +12,4 @@
     * [Kafka: filtering and transformations](https://github.com/anodot/daria/wiki/Kafka:-filtering-and-transformations)
 * [MongoDB](https://github.com/anodot/daria/wiki/MongoDB)
 * [MySQL, PostgreSQL](https://github.com/anodot/daria/wiki/MySQL,-PostgreSQL)
+* [Elasticsearch](https://github.com/anodot/daria/wiki/Elasticsearch)

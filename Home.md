@@ -152,6 +152,12 @@ docker-compose up -d
 
 To apply new changes you will probably need to recreate all pipelines. Execute command `agent update` which will do this automatically.
 
+
+### Breaking comaptibility
+
+If you upgrade to version `>=1.6.0` kafka pipelines will be deprecated. Whey will still be running but you won't be able to update them.
+You will need to delete pipelines, delete sources and recreate them again
+
 ## Monitoring
 When you create a destination, monitoring pipeline inside the agent is created. It pushes to Anodot some system metrics such as:
 * cpu_load

@@ -78,8 +78,6 @@ Example of the query:
 
 When you run the pipeline, the query returns all documents that have a timestamp field with a value greater than three days before the current time. The query sorts the results by timestamp.
 
-Scroll Timeout
-
 ### Pipeline config
 
 - *Pipeline ID* - unique pipeline identifier (use a human-readable name so you could easily use it further)

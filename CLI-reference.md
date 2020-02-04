@@ -37,8 +37,12 @@ Proxy password []:
 Destination configured
 ```
 
-***
-
+**Options**:
+- `-t`, `--token` TEXT
+- `--proxy` / `--no-proxy`
+- `--proxy-host` TEXT
+- `--proxy-user` TEXT
+- `--proxy-password` TEXT
 
 ## Source
 

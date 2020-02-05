@@ -164,7 +164,16 @@ agent pipeline stop PIPELINE_ID
 **Arguments**: `PIPELINE_ID ` - pipeline id, required argument
 
 
-### 10. Destination logs
+### 10. Force stop pipeline
+A pipeline can be force stopped only if it is in the STOPPING state
+
+```
+agent pipeline force-stop PIPELINE_ID
+```
+**Arguments**: `PIPELINE_ID ` - pipeline id, required argument
+
+
+### 11. Destination logs
 
 Enable destination response logs for a pipeline (for debugging purposes
   only)

@@ -140,12 +140,11 @@ kubectl exec -it streamsets-agent-0 -c agent bash
 Where `streamsets-agent-0` should be replaces with actual pod name
 
 ## How to upgrade
-To upgrade to latest docker images you need to stop and remove current containers, pull new images and create new containers.
+To upgrade to the latest docker images you need to stop and remove current containers, pull new images and create new containers.
 All pipelines will be automatically restarted after containers are recreated.
 
-Execute following commands in the directory where your `docker-compose.yml` lies:
+Execute the following commands in the directory where your `docker-compose.yml` lies:
 ```bash
-docker-compose down
 docker-compose pull
 docker-compose up -d
 ```
@@ -153,10 +152,10 @@ docker-compose up -d
 To apply new changes you will probably need to recreate all pipelines. Execute command `agent update` which will do this automatically.
 
 
-### Breaking comaptibility
+### Breaking compatibility
 
-If you upgrade to version `>=1.6.0` kafka pipelines will be deprecated. Whey will still be running but you won't be able to update them.
-You will need to delete pipelines, delete sources and recreate them again
+If you upgrade from version `<1.6.0` kafka pipelines will be deprecated. Whey will still be running but you won't be able to update them.
+You will need to delete pipelines, delete sources and recreate them with the new config according to the documentation
 
 ## Monitoring
 When you create a destination, monitoring pipeline inside the agent is created. It pushes to Anodot some system metrics such as:

@@ -246,6 +246,6 @@ Property | Type | Description
       "format": "M/d/yyyy H:mm:ss"
     },
     "properties": {"key1": "value1", "key2": "value2", "key3": "value3"},
-    "tags": {"key1": "value1", "key2": "value2", "key3": "value3"}
+    "tags": {"key1": ["value1"], "key2": ["value2"], "key3": ["value3"]}
 }
 ```

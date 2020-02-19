@@ -1,9 +1,8 @@
 ### Source config
 - *Cluster HTTP URIs* - specify multiple urls separated with coma
 - *Index* - Optional index to define the scope of the query. Enter an index name or a pattern
-- *Query file path* - path to the file with search query
-- *Offset field* 
-- *Initial offset* - Offset value to use when the pipeline starts. Enter a constant or an Elasticsearch date math expression
+- *Offset field* - must be of Elasticsearch type Date 
+- *Initial offset* - Offset value to use when the pipeline starts. Elasticsearch date math expression
 - *Query interval (seconds)* - Amount of time that the origin waits between queries
 
 #### Example
@@ -14,7 +13,6 @@ Cluster HTTP URIs: http://es:9200
 Connecting to the source. Check again after 2 seconds...
 Successfully connected to the source
 Index []: test
-Query file path: query.json
 Offset field [timestamp]: 
 Initial offset [now-3d/d]: 
 Query interval (seconds) [1]: 
@@ -33,7 +31,6 @@ All properties are required
 Property | Type | Required | Description
 ---------|------|----------| -----------
 `conf.httpUris` | Array | Yes | ElasticSearch cluster urls 
-`query_file` | String | Yes | Path to the file with a search query
 `conf.index` | String | No | Optional index to define the scope of the query. Enter an index name or a pattern
 `query_interval_sec` | Integer | No | Amount of time that the origin waits between queries (seconds)
 `conf.offsetField` | String | No | Offset field
@@ -48,7 +45,6 @@ Property | Type | Required | Description
     "name": "test_elastic",
     "config": {
       "conf.httpUris": ["es:9200"],
-      "query_file": "/path/to/file",
       "conf.index": "test*",
       "query_interval_sec": 5,
       "conf.offsetField": "timestamp",
@@ -81,6 +77,7 @@ When you run the pipeline, the query returns all documents that have a timestamp
 ### Pipeline config
 
 - *Pipeline ID* - unique pipeline identifier (use a human-readable name so you could easily use it further)
+- *Query file path* - path to the file with search query
 - *Count records?* - to include the number of records as separate metric, default `No`
 - *Measurement name* - `what` property for counting records
 - (Advanced) *Is 'what' property static?* - if yes, then what property is constant (Measurement name), if no - get value for what property from data
@@ -120,6 +117,7 @@ To specify these fields in pipeline config you can type `transaction/type` and `
 > agent pipeline create
 Choose source config (elastic_test) [elastic_test]: 
 Pipeline ID (must be unique): test
+Query file path: query.json
 Count records? [y/N]: y
 Measurement name: transactions_count
 Value columns with target types. Example - property:counter property2:gauge []: amount:gauge duration:gauge
@@ -133,6 +131,7 @@ Created pipeline test
 > agent pipeline create -a
 Choose source config (elastic_test): elastic_test
 Pipeline ID (must be unique): test
+Query file path: query.json
 Count records? [y/N]: y
 Measurement name: transactions_count
 Is `what` property static?: y
@@ -155,6 +154,7 @@ Property | Required | Property name in config file | Value type in config file |
 ---------|----------|------------------------------|---------------------------|------------
 *Source* | yes | source | String | Source config name
 *Pipeline ID* | yes | `pipeline_id` | String | Unique pipeline identifier (use human-readable name so you could easily use it further)
+*Query file path* | Yes | `query_file` | String | Path to the file with a search query
 *Static what* | no | `static_what` | bool | If measurement_name is static
 *Count records?* | no | `count_records` | bool | to include the number of records as separate metric, default false
 *Measurement name* | no | `count_records_measurement_name` | String | `what` property for counting records
@@ -196,6 +196,7 @@ All properties are required
 ```json
 {
     "source": "test_elastic",
+    "query_file": "/path/to/file",
     "pipeline_id": "test",
     "count_records_measurement_name": "clicks",
     "count_records": true,

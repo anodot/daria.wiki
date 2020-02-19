@@ -68,6 +68,7 @@ agent pipeline info PIPELINE_ID
 
 ## How to install
 #### Prerequisites
+- Required machine resources: 4CPU per 1000 eps 
 - Docker & docker-compose.
 - An active Anodot account; the data destination.
 

@@ -10,6 +10,7 @@
     * [Kafka: data formats (JSON, CSV, AVRO)](https://github.com/anodot/daria/wiki/Kafka:-data-formats-(JSON,-CSV,-AVRO))
     * [Kafka: distributing the load](https://github.com/anodot/daria/wiki/Kafka:-distributing-the-load)
     * [Kafka: filtering and transformations](https://github.com/anodot/daria/wiki/Kafka:-filtering-and-transformations)
+    * [Kafka: troubleshooting](https://github.com/anodot/daria/wiki/Kafka:-troubleshooting)
 * [MongoDB](https://github.com/anodot/daria/wiki/MongoDB)
 * [MySQL, PostgreSQL](https://github.com/anodot/daria/wiki/MySQL,-PostgreSQL)
 * [Elasticsearch](https://github.com/anodot/daria/wiki/Elasticsearch)

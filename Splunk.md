@@ -1,6 +1,6 @@
 Splunk forwarders can forward raw data to Anodot system over a plain TCP socket. Because they are forwarding to a non-Splunk system, they can send only raw data.
 
-By editing `outputs.conf`, `props.conf`, and `transforms.conf`, you can configure a heavy forwarder to route data conditionally to Anodot system, in the same way that it routes data conditionally to other Splunk instances. You can filter the data by `host`, `source`, or `source type`. You can also use regular expressions to further qualify the data. 
+By editing `outputs.conf`, `props.conf`, and `transforms.conf`, you can configure a heavy forwarder to route data conditionally to Anodot system, in the same way that it routes data conditionally to other Splunk instances. You can filter the data by `host`, `source`, or `source type`. You can also use regular expressions to further qualify the data. More details on Splunk fields could be found [here](#https://docs.splunk.com/Documentation/Splunk/8.0.2/Data/Aboutdefaultfields)
 
 # Splunk server configuration
 Example on how to forward data based on `source`:

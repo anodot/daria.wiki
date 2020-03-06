@@ -14,3 +14,5 @@
 * [MongoDB](https://github.com/anodot/daria/wiki/MongoDB)
 * [MySQL, PostgreSQL](https://github.com/anodot/daria/wiki/MySQL,-PostgreSQL)
 * [Elasticsearch](https://github.com/anodot/daria/wiki/Elasticsearch)
+* [TCP server](https://github.com/anodot/daria/wiki/TCP-server)
+* [Splunk](https://github.com/anodot/daria/wiki/Splunk)

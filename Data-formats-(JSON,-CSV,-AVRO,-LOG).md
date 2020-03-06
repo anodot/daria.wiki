@@ -135,3 +135,18 @@ Source config:
     }
 }
 ```
+
+# LOG
+Source config:
+```json
+{
+  "type": "tcp_server",
+  "name": "test_tcp_log",
+  "config": {
+    "conf.ports": ["9998"],
+    "conf.dataFormat": "LOG",
+    "grok_definition_file": "/path/to/file/with/grok/patterns",
+    "conf.dataFormatConfig.grokPattern": "%{TIMESTAMP:timestamp} %{WORD:Exchange} %{NUMBER:Clicks}"
+  }
+},
+```

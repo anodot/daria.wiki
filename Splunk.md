@@ -45,3 +45,6 @@ indexAndForward = 1
 More configuration examples on how to configure forwarders could be found here:
 https://docs.splunk.com/Documentation/Splunk/8.0.2/Forwarding/Forwarddatatothird-partysystemsd
 
+
+
+After configuring Splunk you can use [TCP server](https://github.com/anodot/daria/wiki/TCP-server) type of source to configure pipelines. Supported data formats: json, csv, avro, grok patterns

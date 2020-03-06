@@ -47,4 +47,4 @@ https://docs.splunk.com/Documentation/Splunk/8.0.2/Forwarding/Forwarddatatothird
 
 
 
-After configuring Splunk you can use [TCP server](https://github.com/anodot/daria/wiki/TCP-server) type of source to configure pipelines. Supported data formats: json, csv, avro, grok patterns
+After configuring Splunk you can use [TCP server](https://github.com/anodot/daria/wiki/TCP-server) type of source to configure pipelines. Supported data formats: json, csv, avro, grok patterns [Data formats config examples](https://github.com/anodot/daria/wiki/Data-formats-(JSON,-CSV,-AVRO,-LOG))

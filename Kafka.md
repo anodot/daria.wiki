@@ -9,7 +9,7 @@ Supported versions: Kafka  `0.10`, `0.11`, `2.0+`
 - *Number of threads* - default 1, number of threads to consume data 
 - *Initial offset* - values: EARLIEST, LATEST, TIMESTAMP
 - *Offset timestamp (unix timestamp in milliseconds)* - if initial offset is TIMESTAMP then specify it here
-- (advanced) *Data format*. Allowed values: `JSON`, `DELIMITED`, `AVRO`. Default - `JSON`
+- (advanced) *Data format*. Allowed values: `JSON`, `DELIMITED`, `AVRO`. Default - `JSON`. [Data formats config examples](https://github.com/anodot/daria/wiki/Data-formats-(JSON,-CSV,-AVRO,-LOG))
 - (advanced) *Change fields names* for `DELIMITED` data. Format - `key:val,key2:val2,key3:val3`
 - (advanced) *Schema file path* for `AVRO` format - specify file path with json schema  
 - (advanced) *Max Batch Size (records)* - how many records to send to further pipeline stages. Default - 1000 records

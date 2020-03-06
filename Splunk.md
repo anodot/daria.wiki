@@ -35,6 +35,9 @@ disabled=false
 blockOnCloning=false
 # timeout in seconds waiting for Agent to process data
 dropEventsOnQueueFull=3
+
+[tcpout]
+indexAndForward = 1
 ```
 
 5. Reload Splunk configuration by clicking "Refresh" on this page http://<splunk_host>:8000/en-US/debug/refresh

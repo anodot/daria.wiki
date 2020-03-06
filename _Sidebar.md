@@ -7,7 +7,6 @@
 * [InfluxDB](https://github.com/anodot/daria/wiki/InfluxDB)
 * [Kafka](https://github.com/anodot/daria/wiki/Kafka)
     * [Authentication](https://github.com/anodot/daria/wiki/Kafka:-authentication)
-    * [Data formats (JSON, CSV, AVRO)](https://github.com/anodot/daria/wiki/Kafka:-data-formats-(JSON,-CSV,-AVRO))
     * [Distributing the load](https://github.com/anodot/daria/wiki/Kafka:-distributing-the-load)
     * [Filtering and transformations](https://github.com/anodot/daria/wiki/Kafka:-filtering-and-transformations)
     * [Troubleshooting](https://github.com/anodot/daria/wiki/Kafka:-troubleshooting)
@@ -16,3 +15,4 @@
 * [Elasticsearch](https://github.com/anodot/daria/wiki/Elasticsearch)
 * [TCP server](https://github.com/anodot/daria/wiki/TCP-server)
 * [Splunk](https://github.com/anodot/daria/wiki/Splunk)
+* [Data formats (JSON, CSV, AVRO, LOG)](https://github.com/anodot/daria/wiki/Data-formats-(JSON,-CSV,-AVRO,-LOG))

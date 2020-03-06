@@ -47,7 +47,7 @@ Source config created
 
 Property | Type | Description
 ---------|------|------------
-`type` | String | Specify source type. Value - `influx`
+`type` | String | Specify source type. Value - `kafka`
 `name` | String | Unique source name - also the config file name
 `config` | Object | Source configuration
 

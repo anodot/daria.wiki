@@ -1,7 +1,7 @@
 
 ### Source config
 
-- *Data format*. Allowed values: `JSON`, `DELIMITED`, `AVRO`, `LOG`. Default - `JSON`
+- *Data format*. Allowed values: `JSON`, `DELIMITED`, `AVRO`, `LOG`. Default - `JSON`. [Data formats config examples](https://github.com/anodot/daria/wiki/Data-formats-(JSON,-CSV,-AVRO,-LOG))
 - *Grok pattern definitions file path* - Specify path to a file with predefined grok patterns
 - *Grok pattern* - Specify an actual grok pattern to parse the message
 - *Delimited format type (CSV, CUSTOM)* - `CSV` - default, comma-separated format

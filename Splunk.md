@@ -42,6 +42,32 @@ indexAndForward = 1
 
 5. Reload Splunk configuration by clicking "Refresh" on this page http://<splunk_host>:8000/en-US/debug/refresh
 
+6. Make sure that the Anodot agent port if open and reachable from Splunk server host.
+```yaml
+version: '3.1'
+
+services:
+  dc:
+    image: anodot/streamsets:latest
+    restart: on-failure
+    ports:
+      - "AGENT_PORT:AGENT_PORT"   
+```
+Example:
+
+```yaml
+version: '3.1'
+
+services:
+  dc:
+    image: anodot/streamsets:latest
+    restart: on-failure
+    ports:
+      - "38080:38080"   
+```
+
+Port `38080` should be used when configuring agent source.
+
 More configuration examples on how to configure forwarders could be found here:
 https://docs.splunk.com/Documentation/Splunk/8.0.2/Forwarding/Forwarddatatothird-partysystemsd
 

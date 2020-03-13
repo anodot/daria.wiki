@@ -73,4 +73,33 @@ https://docs.splunk.com/Documentation/Splunk/8.0.2/Forwarding/Forwarddatatothird
 
 
 
-After configuring Splunk you can use [TCP server](https://github.com/anodot/daria/wiki/TCP-server) type of source to configure pipelines. Supported data formats: json, csv, avro, grok patterns [Data formats config examples](https://github.com/anodot/daria/wiki/Data-formats-(JSON,-CSV,-AVRO,-LOG))
+After configuring Splunk you can configure pipelines [config spec](https://github.com/anodot/daria/wiki/Splunk). Supported data formats: json, csv, avro, grok patterns [Data formats config examples](https://github.com/anodot/daria/wiki/Data-formats-(JSON,-CSV,-AVRO,-LOG))
+
+To test the connection, you can use built in tcp server when creating the source.
+Example:
+```
+agent source create
+Choose source (influx, kafka, mongo, mysql, postgres, elastic, splunk): splunk
+Enter unique name for this source config: splunk_test
+Port: 9998
+Do you want to run a TCP server for testing the connection? [y/N]: y
+Accepting connections on port 9998
+To stop the server and continue pipeline configuration press ctrl+C
+Connected by ('127.0.0.1', 56248)
+Received 76.49.127.23 - lang8083 [06/Mar/2020:13:12:27 +0000] "PATCH /integrated HTTP/1.0" 304 28932
+Received 76.49.127.23 - lang8083 [06/Mar/2020:13:12:27 +0000] "PATCH /integrated HTTP/1.0" 304 28932
+Connection closed
+Accepting connections on port 9998
+To stop the server and continue pipeline configuration press ctrl+C
+Connected by ('127.0.0.1', 56250)
+Received 76.49.127.23 - yeyr2983 [06/Mar/2020:13:12:27 +0000] "PATCH /integrated HTTP/1.0" 304 28932
+Received 76.49.127.23 - yeyr2983 [06/Mar/2020:13:12:27 +0000] "PATCH /integrated HTTP/1.0" 304 28932
+Connection closed
+Accepting connections on port 9998
+To stop the server and continue pipeline configuration press ctrl+C
+^CStopped
+Data format (JSON, DELIMITED, AVRO, LOG) [JSON]: LOG
+Grok pattern definitions file path []: 
+Grok pattern: %{COMMONAPACHELOG}
+Source config created
+```

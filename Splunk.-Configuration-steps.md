@@ -78,7 +78,7 @@ After configuring Splunk you can configure pipelines [config spec](https://githu
 To test the connection, you can use built in tcp server when creating the source.
 Example:
 ```
-agent source create
+> agent source create
 Choose source (influx, kafka, mongo, mysql, postgres, elastic, splunk): splunk
 Enter unique name for this source config: splunk_test
 Port: 9998

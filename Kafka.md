@@ -1,4 +1,4 @@
-Supported versions: Kafka  `0.10`, `0.11`, `2.0+`
+Supported versions: Kafka  `0.10`, `0.11`, `1.0+`, `2.0+`
 
 ### Source config
 

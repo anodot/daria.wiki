@@ -1,6 +1,6 @@
 
 ### Source config
-
+- *Port*
 - *Data format*. Allowed values: `JSON`, `DELIMITED`, `AVRO`, `LOG`. Default - `JSON`. [Data formats config examples](https://github.com/anodot/daria/wiki/Data-formats-(JSON,-CSV,-AVRO,-LOG))
 - *Grok pattern definitions file path* - Specify path to a file with predefined grok patterns
 - *Grok pattern* - Specify an actual grok pattern to parse the message
@@ -15,15 +15,15 @@
 
 ```
 > agent source create
-Choose source (influx, kafka, mongo, mysql, postgres, elastic, tcp_server): tcp_server
-Enter unique name for this source config: tcp
+Choose source (influx, kafka, mongo, mysql, postgres, elastic, splunk): splunk
+Enter unique name for this source config: splunk
 Ports: 9999
 Data format (JSON, DELIMITED, AVRO, LOG) [JSON]: 
 Source config created
 
 > agent source create
-Choose source (influx, kafka, mongo, mysql, postgres, elastic, tcp_server): tcp_server
-Enter unique name for this source config: tcp_server
+Choose source (influx, kafka, mongo, mysql, postgres, elastic, splunk): splunk
+Enter unique name for this source config: splunk
 Ports: 9998
 Data format (JSON, DELIMITED, AVRO, LOG) [JSON]: LOG
 Grok pattern definitions file path []: 
@@ -31,11 +31,9 @@ Grok pattern: %{COMMONAPACHELOG}
 Source config created
 
 > agent source create
-Choose source (influx, kafka, mongo, mysql, postgres, elastic, tcp_server): tcp_server
-Enter unique name for this source config: tcp_csv
+Choose source (influx, kafka, mongo, mysql, postgres, elastic, splunk): splunk
+Enter unique name for this source config: splunk_csv
 Ports: 9996
-DE
-Error: invalid choice: DE. (choose from JSON, DELIMITED, AVRO, LOG)
 Data format (JSON, DELIMITED, AVRO, LOG) [JSON]: DELIMITED
 Delimited format type (CSV, CUSTOM): CUSTOM
 Custom delimiter character: |
@@ -76,8 +74,8 @@ Property | Type | Required | Description
 #### Example
 ```json
 {
-    "type": "tcp_server",
-    "name": "test_tcp_csv",
+    "type": "splunk_server",
+    "name": "test_splunk_csv",
     "config": {
       "conf.ports": ["9997"],
       "conf.dataFormat": "DELIMITED",
@@ -128,7 +126,7 @@ To specify these fields in pipeline config you can type `transaction/type` and `
 
 ```
 > agent pipeline create
-Choose source config (tcp_test) [tcp_test]: 
+Choose source config (splunk_test) [splunk_test]: 
 Pipeline ID (must be unique): test
 Count records? [y/N]: y
 Measurement name: transactions_count
@@ -141,7 +139,7 @@ Optional dimensions [[]]: location
 Created pipeline test
 >
 > agent pipeline create -a
-Choose source config (tcp_test): tcp_test
+Choose source config (tcp_test): splunk_test
 Pipeline ID (must be unique): test
 Count records? [y/N]: y
 Measurement name: transactions_count
@@ -212,8 +210,8 @@ Property | Type | Description
 
 ```json
   {
-    "source": "test_tcp_csv",
-    "pipeline_id": "test_tcp_csv",
+    "source": "test_splunk_csv",
+    "pipeline_id": "test_splunk_csv",
     "values": {"Clicks": "gauge"},
     "measurement_names": {"Clicks": "clicks"},
     "dimensions": {

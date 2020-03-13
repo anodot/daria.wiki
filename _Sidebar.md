@@ -5,7 +5,8 @@
 * [Release notes](https://github.com/anodot/daria/wiki/Release-notes)
 * [Test sources](https://github.com/anodot/daria/wiki/Test-sources)
 * [InfluxDB](https://github.com/anodot/daria/wiki/InfluxDB)
-* [Kafka](https://github.com/anodot/daria/wiki/Kafka)
+* Kafka
+    * [Config list](https://github.com/anodot/daria/wiki/Kafka)
     * [Authentication](https://github.com/anodot/daria/wiki/Kafka:-authentication)
     * [Distributing the load](https://github.com/anodot/daria/wiki/Kafka:-distributing-the-load)
     * [Filtering and transformations](https://github.com/anodot/daria/wiki/Kafka:-filtering-and-transformations)
@@ -13,6 +14,7 @@
 * [MongoDB](https://github.com/anodot/daria/wiki/MongoDB)
 * [MySQL, PostgreSQL](https://github.com/anodot/daria/wiki/MySQL,-PostgreSQL)
 * [Elasticsearch](https://github.com/anodot/daria/wiki/Elasticsearch)
-* [Splunk. Configuration steps](https://github.com/anodot/daria/wiki/Splunk.-Configuration-steps)
-    * [Configs](https://github.com/anodot/daria/wiki/Splunk)
+* Splunk
+    * [How to configure](https://github.com/anodot/daria/wiki/Splunk.-Configuration-steps)
+    * [Config list](https://github.com/anodot/daria/wiki/Splunk)
 * [Data formats (JSON, CSV, AVRO, LOG)](https://github.com/anodot/daria/wiki/Data-formats-(JSON,-CSV,-AVRO,-LOG))

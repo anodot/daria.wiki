@@ -13,6 +13,6 @@
 * [MongoDB](https://github.com/anodot/daria/wiki/MongoDB)
 * [MySQL, PostgreSQL](https://github.com/anodot/daria/wiki/MySQL,-PostgreSQL)
 * [Elasticsearch](https://github.com/anodot/daria/wiki/Elasticsearch)
-* [TCP server](https://github.com/anodot/daria/wiki/TCP-server)
-* [Splunk](https://github.com/anodot/daria/wiki/Splunk)
+* [Splunk. Configuration steps](https://github.com/anodot/daria/wiki/Splunk.-Configuration-steps)
+    * [Configs](https://github.com/anodot/daria/wiki/Splunk)
 * [Data formats (JSON, CSV, AVRO, LOG)](https://github.com/anodot/daria/wiki/Data-formats-(JSON,-CSV,-AVRO,-LOG))

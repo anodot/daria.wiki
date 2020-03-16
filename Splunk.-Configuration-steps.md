@@ -77,7 +77,7 @@ After configuring Splunk you can configure pipelines [config spec](https://githu
 
 # Testing the connection
 
-To test connection form Splunk server to Anodot agent, [Anodot TCP client command-line application](#https://github.com/anodot/daria/releases/tag/1.9.1) can be used.
+To test connection form Splunk server to Anodot agent, [Anodot TCP client command-line application](https://github.com/anodot/daria/releases/tag/1.9.1) can be used.
 
 1. Download and Start Anodot TCP client 
 ```

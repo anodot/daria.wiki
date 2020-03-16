@@ -77,7 +77,26 @@ After configuring Splunk you can configure pipelines [config spec](https://githu
 
 # Testing the connection
 
-To test the connection, you can use built in tcp server when creating the source.
+To test connection form Splunk server to Anodot agent, [Anodot TCP client command-line application](#https://github.com/anodot/daria/releases/tag/1.9.1) can be used.
+
+1. Download and Start Anodot TCP client 
+```
+./anodot_tcp_client_darwin_amd64.uu --host 76.49.127.23 --port 8080
+Connecting to 76.49.127.23:8080...
+message sent
+message sent
+```
+
+2. On agent side, use built-in TCP server and observer messages in the console (described in step 3)
+```
+2020.03.16 10:14:32 Anodot TCP test message
+2020.03.16 10:14:34 Anodot TCP test message
+2020.03.16 10:14:36 Anodot TCP test message
+2020.03.16 10:14:38 Anodot TCP test message
+``` 
+
+3. Once the connection from Splunk sever to Anodot agent can be successfully established, proceed with pipeline creation
+
 Example:
 ```
 > agent source create

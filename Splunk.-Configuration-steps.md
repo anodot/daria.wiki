@@ -30,7 +30,7 @@ TCP server on the agent will listen to port `38080`. This port number should be 
 
 3. Now let's test the connection between the Splunk server and the agent. You can download our test client here [Anodot TCP client command-line application](https://github.com/anodot/daria/releases/tag/1.9.1)
 
-3.1 Download and Start Anodot TCP client on your Splunk server
+- Download and Start Anodot TCP client on your Splunk server
 ```
 ./anodot_tcp_client_darwin_amd64.uu --host 76.49.127.23 --port 38080
 Connecting to 76.49.127.23:38080...
@@ -38,7 +38,7 @@ message sent
 message sent
 ```
 
-3.2 On agent side, use `nc` tool for starting a simple TCP server which will output messages to the console
+- On agent side, use `nc` tool for starting a simple TCP server which will output messages to the console
 ```
 docker exec -it anodot-sdc bash -c "nc -l -p 38080 -v"
 listening on [::]:38080 ...
@@ -55,19 +55,18 @@ Splunk forwarders can forward raw data to Anodot system over a plain TCP socket.
 
 By editing `outputs.conf`, `props.conf`, and `transforms.conf`, you can configure a heavy forwarder to route data conditionally to Anodot system, in the same way, that it routes data conditionally to other Splunk instances. You can filter the data by `host`, `source`, or `source type`. You can also use regular expressions to further qualify the data. More details on Splunk fields could be found [here](#https://docs.splunk.com/Documentation/Splunk/8.0.2/Data/Aboutdefaultfields)
 
-# Splunk server configuration
 Example on how to forward data based on `source`:
 
-4.1 Navigate to `$SPLUNK_HOME/etc/system/local`
+- Navigate to `$SPLUNK_HOME/etc/system/local`
 
 
-4.2 Edit (or create if missing) `props.conf` file
+- Edit (or create if missing) `props.conf` file
 ```
 [source::<source_name>]
 TRANSFORMS-anodot-log = anodot-log
 ```
 
-4.3 Edit (or create if missing) `transforms.conf` file
+- Edit (or create if missing) `transforms.conf` file
 
 ```
 [anodot-log]
@@ -76,7 +75,7 @@ DEST_KEY=_TCP_ROUTING
 FORMAT=Anodot
 ```
 
-4.4 Edit (or create if missing) `outputs.conf` file
+- Edit (or create if missing) `outputs.conf` file
 ```
 [tcpout]
 defaultGroup=nothing

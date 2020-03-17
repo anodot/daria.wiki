@@ -81,6 +81,7 @@ services:
   dc:
     image: anodot/streamsets:latest
     restart: on-failure
+    container_name: anodot-sdc
     environment:
       SDC_JAVA_OPTS: "${SDC_JAVA_OPTS} -Xmx1024m -Xms1024m -server"
     volumes:

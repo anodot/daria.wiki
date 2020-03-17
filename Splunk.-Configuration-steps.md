@@ -1,6 +1,6 @@
 1. Install agent [How to install](https://github.com/anodot/daria/wiki#how-to-install)
 
-2. Make sure that the Anodot agent port if open and reachable from Splunk server host.
+2. Make sure that the Anodot agent port is open and reachable from Splunk server host.
 ```yaml
 version: '3.1'
 

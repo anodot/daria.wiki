@@ -132,6 +132,8 @@ We will have three measurements in the result, messages count `request_count`, a
 
 Here you can find the list of supported patterns [grok patterns list](https://streamsets.com/documentation/datacollector/latest/help/datacollector/UserGuide/Apx-GrokPatterns/GrokPatterns_title.html)
 
+### Creating custom patterns
+
 Also, you can create your own custom patterns and combine them together to parse messages.
 You do that in a separate file and later specify that file path in the source configuration.
 Content of this file will look like this:

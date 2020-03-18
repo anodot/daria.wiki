@@ -33,7 +33,7 @@ Grok pattern: %{IP:client} %{WORD:method} %{URIPATHPARAM:request} %{NUMBER:bytes
 ```
 
 In the source config file:
-```
+```json
 {
   "type": "splunk",
   "name": "log",
@@ -133,3 +133,57 @@ We will have three measurements in the result, messages count `request_count`, a
 Here you can find the list of supported patterns [grok patterns list](https://streamsets.com/documentation/datacollector/latest/help/datacollector/UserGuide/Apx-GrokPatterns/GrokPatterns_title.html)
 
 Also, you can create your own custom patterns and combine them together to parse messages.
+You do that in a separate file and later specify that file path in the source configuration.
+Content of this file will look like this:
+
+```
+<PATTERN NAME> <grok pattern>
+<PATTERN NAME2> <grok pattern>
+```
+
+### Example:
+
+Let's parse this log message:
+
+```
+Jan 23 2020 06:25:43 mailserver14 message-id=<20130101142543.5828399CCAF@mailserver14.example.com>
+```
+
+We don't have a predefined pattern for this kind of datetime and here we have and id `BEF25A72965` for which we want to use regex.
+We create a file `custom_patterns.txt` inside the agent container. Content of this file will be:
+```
+FULL_YEAR \d{4}
+TIMESTAMP %{MONTH} %{MONTHDAY} %{FULL_YEAR} %{TIME}
+SERVER_ID [a-zA-Z0-9]+
+```
+
+Now in the source config:
+```
+Data format (JSON, DELIMITED, AVRO, LOG) [JSON]: LOG
+Custom grok patterns file path []: /path/to/custom_patterns.txt
+Grok pattern: %{TIMESTAMP:timestamp} %{SERVER_ID:server_id} %{GREEDYDATA:message}
+```
+
+Source config file example:
+```json
+{
+  "type": "splunk",
+  "name": "log",
+  "config": {
+    "conf.dataFormat": "LOG",
+    "grok_definition_file": "/path/to/custom_patterns.txt",
+    "conf.dataFormatConfig.grokPattern": "%{TIMESTAMP:timestamp} %{SERVER_ID:server_id} %{GREEDYDATA:message}"
+  }
+}
+```
+
+After grok pattern transformation the message will look like this:
+```json
+{
+  "timestamp": "Jan 23 2020 06:25:43",
+  "server_id": "mailserver14",
+  "message": "message-id=<20130101142543.5828399CCAF@mailserver14.example.com>"
+}
+```
+
+You can test your patterns with this tool: [grok debbuger](https://grokdebug.herokuapp.com/)

@@ -147,5 +147,7 @@ Source config:
     "grok_definition_file": "/path/to/file/with/grok/patterns",
     "conf.dataFormatConfig.grokPattern": "%{TIMESTAMP:timestamp} %{WORD:Exchange} %{NUMBER:Clicks}"
   }
-},
+}
 ```
+
+More info on parsing logs: [How to parse logs with grok patterns](https://github.com/anodot/daria/wiki/Parsing-log-messages-with-grok-patterns)

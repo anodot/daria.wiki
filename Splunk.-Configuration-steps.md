@@ -108,7 +108,10 @@ connect to [::ffff:172.24.0.3]:38080 from ip-172-24-0-1.ec2.internal:38080 ([::f
 ```
 
 
-After configuring Splunk you can configure pipelines [config spec](https://github.com/anodot/daria/wiki/Splunk). Supported data formats: json, csv, avro, grok patterns [Data formats config examples](https://github.com/anodot/daria/wiki/Data-formats-(JSON,-CSV,-AVRO,-LOG))
+After configuring Splunk you can configure pipelines [config spec](https://github.com/anodot/daria/wiki/Splunk).
+Supported data formats: json, csv, avro, log [Data formats config examples](https://github.com/anodot/daria/wiki/Data-formats-(JSON,-CSV,-AVRO,-LOG)
+
+[How to parse logs with grok patterns](https://github.com/anodot/daria/wiki/Parsing-log-messages-with-grok-patterns)
 
 
 

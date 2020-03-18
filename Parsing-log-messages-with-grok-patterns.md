@@ -28,7 +28,7 @@ The grok pattern will be:
 So in the source configuration, you will have:
 ```
 Data format (JSON, DELIMITED, AVRO, LOG) [JSON]: LOG
-Grok pattern definitions file path []: 
+Custom grok patterns file path []: 
 Grok pattern: %{IP:client} %{WORD:method} %{URIPATHPARAM:request} %{NUMBER:bytes} %{NUMBER:duration} %{NONNEGINT:timestamp}
 ```
 

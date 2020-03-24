@@ -74,7 +74,7 @@ agent pipeline info PIPELINE_ID
 ## How to install
 #### Prerequisites
 - Required machine resources: 4CPU per 1000 eps 
-- Docker & docker-compose.
+- Docker & docker-compose. [Docker installation](https://docs.docker.com/install/) [docker-compose installation](https://docs.docker.com/compose/install)
 - An active Anodot account; the data destination.
 
 1. Make sure docker is running.

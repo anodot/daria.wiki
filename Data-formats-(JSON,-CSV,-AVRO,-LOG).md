@@ -13,16 +13,33 @@ Source config:
 
 # Delimited (CSV)
 
+Message example:
+```
+1512867600000,host1,us,0.56,5.6
+```
+
 ### Default CSV format (delimiter - `,`)
 Source config:
 ```json
 {
     "type": "kafka",
-    "name": "source_name",
+    "name": "csv_source",
     "config": {
         "conf.dataFormat": "DELIMITED",
-        "csv_mapping": {"0": "first_column_name", "1": "second_column_name"}
+        "csv_mapping": {"0": "timestamp", "1": "host_name", "2": "region", "3": "cpu_usage", "5": "mem_usage"}
     }
+}
+```
+
+And then in pipeline config:
+```json
+{
+    "source": "csv_source",
+    "pipeline_id": "csv_pipeline",
+    "dimensions": {
+        "required": ["host_name", "region"]
+    },
+    "values": {"cpu_usage": "gauge", "mem_usage": "gauge"}
 }
 ```
 

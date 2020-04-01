@@ -111,7 +111,7 @@ All properties are required
 - *Count records?* - to include the number of records as separate metric, default `No`
 - *Measurement name* - `what` property for counting records
 - (Advanced) *Is 'what' property static?* - if yes, then what property is constant (Measurement name), if no - get value for what property from data
-- *Value columns with target types* - key-value pairs separated with spaces, format `column_name:target_type column2_name:target_type`. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation). If `what` property is not static - instead of an actual target type specify a property name where target type is stored
+- *Value columns with target types* - key-value pairs separated with spaces, format `column_name:target_type column2_name:target_type`. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation). If `what` property is not static - specified target type will be used for all metrics, or specify a property name where target type is stored
 - *Measurement properties names* - key-value pairs separated with spaces, format `column_name:what column2_name:whar2`. If `what` property is not static - instead of an actual `what` value specify a property name where it is stored.
 - Timestamp config
     - Use kafka timestamp or take it from data it
@@ -183,7 +183,7 @@ Property | Required | Property name in config file | Value type in config file |
 ---------|----------|------------------------------|---------------------------|------------
 *Source* | yes | source | String | Source config name
 *Pipeline ID* | yes | `pipeline_id` | String | Unique pipeline identifier (use human-readable name so you could easily use it further)
-*Static what* | no | `static_what` | bool | If measurement_name is static
+*Static what* | no | `static_what` | bool | If measurement_name is static. Default `true`
 *Count records?* | no | `count_records` | bool | to include the number of records as separate metric, default false
 *Measurement name* | no | `count_records_measurement_name` | String | `what` property for counting records
 *Value columns with target types* | yes | `values` | Object | Key-value pairs (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are gauge (average aggregation), counter (sum aggregation). If what property is not static - instead of an actual target type specify a property name where the target type is stored

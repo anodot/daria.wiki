@@ -1,5 +1,5 @@
 # Running counters
-If the value of your metrics is an increasing counter you can specify `running_counter` as a target type
+If the value of your metrics is an increasing counter you can specify `running_counter` as a target type.
 Agent will count the difference between values. 
 
 The state is stored in memory and is not persistent between restarts of the pipeline
@@ -41,7 +41,7 @@ The state is stored in memory and is not persistent between restarts of the pipe
   },
   {
       "timestamp": 1584545459,
-      "value": 63,
+      "value": 52,
       "properties": {
           "what": "packets_sent",
           "host": "host134",

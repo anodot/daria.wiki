@@ -1,5 +1,10 @@
 Supported versions: MySQL 5.7+, MySQL 8.0+, PostgreSQL 9.4+
 
+### Data requirements
+To query data from MySQL or PostgreSQL table it must have a unique auto-incremented ID column. It will be used as an offset to do pagination.
+
+To collect data, the agent periodically executes this query: `SELECT * FROM {table_name} WHERE {offset_column} > {offset} AND ({condition}) LIMIT {limit}`.
+
 ### Source CLI config
 
 * *Connection string* - format: `mysql://user@host:port/database`, `postgresql://user@host:port/database`

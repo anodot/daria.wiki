@@ -7,10 +7,15 @@
 * [Troubleshooting](#troubleshooting)
 
 ## Main concepts
+### Agent structure
+![agent structure](https://github.com/anodot/daria/blob/master/docs/img/system_description.png)
+
+### Config structure
 - **Source** - This is where you want your data to be pulled from. Available sources: `mongo`, `kafka`, `influx`, `mysql`, `postgres`
 - **Destination** - Where to put your data. Available destinations: *http client* - Anodot rest API endpoint
 - **Pipeline** - pipelines connect sources and destinations with data processing and transformation stages
 
+![CLI config structure](https://github.com/anodot/daria/blob/master/docs/img/CLI_config_structure.png)
 
 #### What pipelines do:
 
@@ -69,7 +74,7 @@ agent pipeline info PIPELINE_ID
 ## How to install
 #### Prerequisites
 - Required machine resources: 4CPU per 1000 eps 
-- Docker & docker-compose.
+- Docker & docker-compose. [Docker installation](https://docs.docker.com/install/) [docker-compose installation](https://docs.docker.com/compose/install)
 - An active Anodot account; the data destination.
 
 1. Make sure docker is running.

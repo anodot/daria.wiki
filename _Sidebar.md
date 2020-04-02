@@ -13,7 +13,9 @@
     * [Troubleshooting](https://github.com/anodot/daria/wiki/Kafka:-troubleshooting)
 * [MongoDB](https://github.com/anodot/daria/wiki/MongoDB)
 * [MySQL, PostgreSQL](https://github.com/anodot/daria/wiki/MySQL,-PostgreSQL)
-* [Elasticsearch](https://github.com/anodot/daria/wiki/Elasticsearch)
+* Elasticsearch
+    * [Elasticsearch](https://github.com/anodot/daria/wiki/Elasticsearch)
+    * [Authentication](https://github.com/anodot/daria/wiki/Elasticsearch-authentication)
 * Splunk
     * [How to configure](https://github.com/anodot/daria/wiki/Splunk.-Configuration-steps)
     * [Config list](https://github.com/anodot/daria/wiki/Splunk)

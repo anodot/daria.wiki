@@ -20,8 +20,8 @@ Supported versions: Kafka  `0.10`, `0.11`, `1.0+`, `2.0+`
 ```
 > agent source create
 Choose source (mongo, kafka, influx): kafka
-Enter unique name for this source config: kafka_test
-Kafka broker connection string: kafka:9092
+Enter unique name for this source config: kafka_test_topic
+Kafka broker connection string: kafka:9092,kafka2:9092
 Topic list: test_topic
 Number of threads [1]: 5
 Initial offset (EARLIEST, LATEST, TIMESTAMP) [EARLIEST]:

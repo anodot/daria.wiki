@@ -1,5 +1,8 @@
 Supported versions: MySQL 5.7+, MySQL 8.0+, PostgreSQL 9.4+
 
+### System requirements
+4 CPU and 2.5 Gb RAM for 2000 records per second.
+
 ### Data requirements
 To query data from MySQL or PostgreSQL table it must have a unique auto-incremented ID column. It will be used as an offset to do pagination.
 

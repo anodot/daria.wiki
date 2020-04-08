@@ -70,10 +70,14 @@ agent pipeline info PIPELINE_ID
     3. Reset pipeline origin `agent pipeline reset PIPELINE_ID`
     4. Run pipeline again
 
+## Required machine resources
+Standard requirement: 4CPU 8Gb RAM - can handle 40 pipelines and 4000 eps
+
+**For Kafka agent** it is recommended to have 4CPU per 1000 eps to be able to process data in real-time during high loads
+
 
 ## How to install
 #### Prerequisites
-- Required machine resources: 4CPU per 1000 eps 
 - Docker & docker-compose. [Docker installation](https://docs.docker.com/install/) [docker-compose installation](https://docs.docker.com/compose/install)
 - An active Anodot account; the data destination.
 

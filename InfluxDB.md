@@ -1,5 +1,9 @@
 Supported versions: InfluxDB 1.0+
 
+Influx integration requires write access to store state of pipelines (last processed timestamp). It can be stored in the same DB as a source data or in a separate database installed, for example alongside the agent.
+
+Data is written to measurement name `agent_timestamps` with tag `pipeline_id` and a field `last_timestamp`. Example: `agent_timestamps,pipeline_id=<pipeline_id> last_timestamp=<timestamp>`
+
 ### Source CLI config
 
 * *InfluxDB API url* - ex. `http://influx:8086` or `https://influx:8086`

@@ -160,7 +160,7 @@ All properties are required
     "source": "test_mysql",
     "pipeline_id": "test_mysql_file_short",
     "table": "test",
-    "values": ["Clicks", "Impressions"],
+    "values": {"Clicks": "gauge","Impressions": "gauge"},
     "target_types": ["gauge", "gauge"],
     "dimensions": ["AdSize", "Country"],
     "timestamp": {
@@ -173,7 +173,7 @@ All properties are required
     "source": "test_mysql",
     "pipeline_id": "test_mysql_file_full",
     "table": "test",
-    "values": ["Clicks", "Impressions"],
+    "values": {"Clicks": "gauge","Impressions": "gauge"},
     "target_types": ["gauge", "gauge"],
     "count_records": true,
     "dimensions": ["AdSize", "Country"],

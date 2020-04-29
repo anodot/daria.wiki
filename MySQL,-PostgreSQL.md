@@ -4,8 +4,8 @@ Supported versions: MySQL 5.7+, MySQL 8.0+, PostgreSQL 9.4+
 4 CPU and 2.5 Gb RAM for 2000 records per second.
 
 ### Data requirements
-To query data from MySQL or PostgreSQL table it must have a unique auto-incremented ID column. Within a single metric, data should be both sorted by **ID** and **timestamp** in ASC way. Offset column will be used as an offset to do pagination.
-
+* To query data from MySQL or PostgreSQL table it must have a unique auto-incremented ID column. Within a single metric, data should be both sorted by **ID** and **timestamp** in ASC way. Offset column will be used as an offset to do pagination.
+* **timestamp** column should have timezone information or be stored in the UTC timezone. 
 
 To collect data, the agent periodically executes this query: `SELECT * FROM {table_name} WHERE {offset_column} > {offset} AND ({condition}) LIMIT {limit}`.
 

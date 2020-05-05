@@ -10,7 +10,7 @@ Supported versions: MongoDB 3.0+
 - *Database*
 - *Collection*
 - *Offset type* - `OBJECTID`, `STRING` or `DATE`. Default - `OBJECTID`
-- *Initial offset* - Amount of days ago or specific date (format `YYYY-MM-DD HH:mm:ss`) when to start pulling data from (default 3 days ago). 
+- *Initial offset* - Number of days ago or specific date (format `YYYY-MM-DD HH:mm:ss`) when to start pulling data from (default 3 days ago). 
 - *Offset field* - default `_id`
 - *Batch size* - how many records to send to further pipeline stages. Default - 1000 records
 - *Max batch wait time (seconds)* - how many time to wait until batch will reach it's size. Default - 5 seconds

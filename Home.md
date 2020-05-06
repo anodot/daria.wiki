@@ -71,10 +71,7 @@ agent pipeline info PIPELINE_ID
     4. Run pipeline again
 
 ## Required machine resources
-Standard requirement: 4CPU 8Gb RAM - can handle 40 pipelines and 2000 eps
-
-**For Kafka agent** it is recommended to have 4CPU per 1000 eps to be able to process data in real-time during high loads
-
+Standard requirement: 8vCPU 20Gb RAM
 
 ## How to install
 #### Prerequisites

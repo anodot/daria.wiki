@@ -14,3 +14,21 @@ services:
 ### Source config
 - *Directory path* - path to the directory inside the container (in the example above it's `/home/dir-name`)
 - *File name pattern* - File which names match this pattern (GLOB) will read 
+
+File config example:
+```json
+[
+  {
+    "type": "directory",
+    "name": "test_dir_json",
+    "config": {
+      "conf.spoolDir": "/home/test-directory-collector",
+      "conf.filePattern": "*.csv",
+      "conf.dataFormat": "DELIMITED",
+      "csv_mapping": {"0": "first_column_name", "1": "second_column_name"},
+      "conf.dataFormatConfig.csvFileFormat": "CUSTOM",
+      "conf.dataFormatConfig.csvCustomDelimiter": "|"
+    }
+  }
+]
+```

@@ -13,7 +13,7 @@ services:
 
 ### Source config
 - *Directory path* - path to the directory inside the container (in the example above it's `/home/dir-name`)
-- *File name pattern* - File which names match this pattern (GLOB) will read 
+- *File name pattern* - File which names match this pattern (GLOB) the agent will read 
 
 File config example:
 ```json

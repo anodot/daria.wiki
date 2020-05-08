@@ -229,7 +229,8 @@ Property | Type | Description
 #### Example
 
 ```json
-{
+[
+  {
     "source": "kafka_source",
     "pipeline_id": "test",
     "count_records_measurement_name": "clicks",
@@ -247,5 +248,6 @@ Property | Type | Description
     },
     "properties": {"key1": "value1", "key2": "value2", "key3": "value3"},
     "tags": {"key1": ["value1"], "key2": ["value2"], "key3": ["value3"]}
-}
+  }
+]
 ```

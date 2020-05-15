@@ -22,20 +22,24 @@
 
 ### 1. Data destination config.
 *Anodot API token* - You can copy it from Settings > API tokens > Data Collection in your Anodot account.
-Also here you can configure proxy for connecting to Anodot
+Also here you can configure proxy for connecting to Anodot. For directory pipelines you need also to use api key [Instructions](https://support.anodot.com/hc/en-us/articles/360002631114-Token-Management-#AccessKeys)
+
 ```
 agent destination
 ```
 Example:
+
 ```
 > agent destination
-Anodot api token: tokenhere
+Anodot api data collection token: tokenhere
 Use proxy for connecting to Anodot? [y/N]: y
 Proxy uri: http://squid:3181
 Proxy username []:
 Proxy password []:
+Anodot api key []: apikey
 Destination configured
 ```
+
 
 **Options**:
 - `-t`, `--token` TEXT

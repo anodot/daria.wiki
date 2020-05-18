@@ -1,6 +1,6 @@
 This collector can read files from a directory. Files must be present on the same machine where agent is installed.
 
-To make allow the agent to read the files you need to map the directory with container's volumes. Example:
+To allow the agent to read the files you need to map the directory with container's volumes. Example:
 ```yaml
 services:
   dc:

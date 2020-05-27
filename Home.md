@@ -31,12 +31,12 @@ For directory pipelines you need also to use api key [Instructions](https://supp
 
 ```
 > agent destination
-Anodot api data collection token: tokenhere
+Anodot data collection token: tokenhere
 Use proxy for connecting to Anodot? [y/N]: y
 Proxy uri: http://squid:3181
 Proxy username []:
 Proxy password []:
-Anodot api key []: apikey
+Anodot access key []: apikey
 Destination configured
 ```
 

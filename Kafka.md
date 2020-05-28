@@ -123,7 +123,7 @@ All properties are required
     - *Timestamp format string* - if timestamp property type is string - specify format according to this [spec](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html). [Test here](http://www.sdfonlinetester.info)
 - *Required dimensions* - Names of properties delimited with spaces. If these fields are missing in a record, it goes to error stage. Format - `dimension1 dimension2`
 - *Optional dimensions* - Names of properties delimited with spaces. These fields may be missing in a record. Format - `dimension1 dimension2`
-- *Consumer group name*  - A Kafka consumer group that will be used to retrieve data
+- *Consumer group name*  - Kafka consumer group that will be used to retrieve data
 - (Advanced) *Additional properties* - additional properties with static values to pass to Anodot as dimensions.  Format - `key1:value1 key2:value2 key3:value3`
 - (Advanced) *Tags* - tags.  Format - `key1:value1 key2:value2 key3:value3`
 - (Advanced) *Filter Condition* - Additional filtering to be applied on the data retrieved from kafka. See [Kafka Filtering](https://github.com/anodot/daria/wiki/Kafka---Filtering) page for details.
@@ -194,6 +194,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Dimensions* | yes | `dimensions` | Object | Dimensions object
 *Timestamp* | yes | `timestamp` | Object | Timestamp object
 *Additional properties* | no | `properties` | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
+*Consumer group name* | yes | conf.consumerGroup | String | Kafka consumer group that is used to retrieve data
 *Tags* | no | `tags` | Object with key-value pairs | Tags
 *Filtering* | no | `filter` | Object | Filtering config. Example 
 

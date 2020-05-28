@@ -43,19 +43,19 @@ Destination configured
 
 Now you can check that Monitoring pipeline is running and some monitoring data is coming to Anodot
 
-2. Create source
+2. Create a source
 
 ```
 agent source create
 ```
 
-3. Create pipeline
+3. Create a pipeline
 
 ```
 agent pipeline create
 ```
 
-4. Run pipeline
+4. Run the pipeline
 
 ```
 agent pipeline start PIPELINE_ID
@@ -68,7 +68,7 @@ agent pipeline info PIPELINE_ID
 ```
 
 6. If errors occur - check the troubleshooting section
-    1. fix errors
+    1. Fix errors
     2. Stop the pipeline `agent pipeline stop PIPELINE_ID`
     3. Reset pipeline origin `agent pipeline reset PIPELINE_ID`
     4. Run pipeline again

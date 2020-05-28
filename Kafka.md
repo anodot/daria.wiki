@@ -123,6 +123,7 @@ All properties are required
     - *Timestamp format string* - if timestamp property type is string - specify format according to this [spec](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html). [Test here](http://www.sdfonlinetester.info)
 - *Required dimensions* - Names of properties delimited with spaces. If these fields are missing in a record, it goes to error stage. Format - `dimension1 dimension2`
 - *Optional dimensions* - Names of properties delimited with spaces. These fields may be missing in a record. Format - `dimension1 dimension2`
+- *Consumer group name*  - A Kafka consumer group that will be used to retrieve data
 - (Advanced) *Additional properties* - additional properties with static values to pass to Anodot as dimensions.  Format - `key1:value1 key2:value2 key3:value3`
 - (Advanced) *Tags* - tags.  Format - `key1:value1 key2:value2 key3:value3`
 - (Advanced) *Filter Condition* - Additional filtering to be applied on the data retrieved from kafka. See [Kafka Filtering](https://github.com/anodot/daria/wiki/Kafka---Filtering) page for details.
@@ -156,6 +157,7 @@ Timestamp property name: time
 Timestamp property type (string, unix, unix_ms) [unix]: unix_ms
 Required dimensions [[]]: transaction/type transaction/status
 Optional dimensions [[]]: location
+Consumer group name [agent_kafka]:
 Created pipeline test
 >
 > agent pipeline create -a
@@ -171,6 +173,7 @@ Timestamp property type (string, unix, unix_ms) [unix]: string
 Timestamp format string: yyyy-MM-dd'T'HH:mm:ss.SSSZ
 Required dimensions [[]]: dim1 dim2
 Optional dimensions [[]]:
+Consumer group name [agent_kafka]:
 Additional properties []: key1:value1 key2:value2 key3:value3
 Tags []: key1:value1 key2:value2 key3:value3
 Created pipeline test

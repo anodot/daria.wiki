@@ -26,7 +26,7 @@
 
 #### Basic flow
 
-1. Create a destination. To get Anodot API token, open your Anodot account, go to Settings > API tokens > Data Collection -> Copy. Also you can configure a proxy for connecting to Anodot.
+1. Create a destination. To get Anodot API token, open your Anodot account, go to Settings > API tokens > Data Collection > Copy. Also you can configure a proxy for connecting to Anodot.
 For directory pipelines you need to use api key [Instructions](https://support.anodot.com/hc/en-us/articles/360002631114-Token-Management-#AccessKeys)
 
 ```

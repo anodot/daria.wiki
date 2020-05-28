@@ -194,7 +194,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Dimensions* | yes | `dimensions` | Object | Dimensions object
 *Timestamp* | yes | `timestamp` | Object | Timestamp object
 *Additional properties* | no | `properties` | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
-*Consumer group name* | yes | conf.consumerGroup | String | Kafka consumer group that is used to retrieve data
+*Consumer group name* | yes | `conf.consumerGroup` | String | Kafka consumer group that is used to retrieve data
 *Tags* | no | `tags` | Object with key-value pairs | Tags
 *Filtering* | no | `filter` | Object | Filtering config. Example 
 

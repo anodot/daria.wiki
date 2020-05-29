@@ -64,7 +64,7 @@ spec:
         app.kubernetes.io/name: streamsets-agent
     spec:
       containers:
-      - image: anodot/streamsets:latest
+      - image: anodot/streamsets:1.13.2
         imagePullPolicy: IfNotPresent
         livenessProbe:
           failureThreshold: 3
@@ -108,7 +108,7 @@ spec:
           value: http://localhost:18630
         - name: ANODOT_API_URL
           value: https://api.anodot.com:443
-        image: anodot/daria:1.3.7
+        image: anodot/daria:1.13.2
         imagePullPolicy: IfNotPresent
         name: agent
         resources: {}

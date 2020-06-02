@@ -128,8 +128,8 @@ All properties are required
 - (Advanced) *Tags* - tags.  Format - `key1:value1 key2:value2 key3:value3`
 - (Advanced) *Filter Condition* - Additional filtering to be applied on the data retrieved from kafka. See [Kafka Filtering](https://github.com/anodot/daria/wiki/Kafka---Filtering) page for details.
 
-If your JSON data has nested structure you can specify path to required field with `/` sign. For example:
-
+If your JSON data has nested structure you can specify path to required field with `/` sign.
+#### JSON example
 ```json
 
     {

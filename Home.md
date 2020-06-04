@@ -80,8 +80,13 @@ Standard requirement: 8vCPU 20Gb RAM
 - Docker & docker-compose. [Docker installation](https://docs.docker.com/install/) [docker-compose installation](https://docs.docker.com/compose/install)
 - An active Anodot account; the data destination.
 
-1. Make sure docker is running.
-2. Here is the example of docker-compose config. Save it at as `docker-compose.yaml` to the destination folder:
+### Install with shell script
+1. Download [agent.zip](https://github.com/anodot/daria/files/4729665/agent.zip)
+2. `unzip agent.zip`
+3. Run `./agent.sh run`
+
+### Install with `docker-compose`
+1. Here is the example of docker-compose config. Save it at as `docker-compose.yaml` to the destination folder:
 ```yaml
 version: '3.1'
 
@@ -133,6 +138,12 @@ docker-compose up -d
 
 ## How to access the agent
 
+### Script installation
+
+```
+./agent.sh run
+```
+
 ### Docker Compose installation
 
 Attach to docker container with agent and that's all - you can use CLI
@@ -153,14 +164,26 @@ Where `streamsets-agent-0` should be replaces with actual pod name
 To upgrade to the latest docker images you need to stop and remove current containers, pull new images and create new containers.
 All pipelines will be automatically restarted after containers are recreated.
 
+### Script installation
+```
+./agent.sh upgrade
+agent update
+```
+
+### Docker Compose installation
 Execute the following commands in the directory where your `docker-compose.yml` lies:
 ```bash
 docker-compose pull
 docker-compose up -d
+docker attach anodot-agent
+agent update
 ```
 
-To apply new changes you will probably need to recreate all pipelines. Execute command `agent update` which will do this automatically.
-
+### Kubernetes installation
+1. Set version tag for **both** images
+2. Apply kubernetes config
+3. Attach to the agent container
+4. Execute command `agent update`
 
 ### Breaking compatibility
 

@@ -1,111 +1,3 @@
-## EmptyDir volumes (not persistent)
-
-```yaml
-apiVersion: extensions/v1beta1
-kind: Deployment
-metadata:
-  labels:
-    app.kubernetes.io/instance: monitoring
-    app.kubernetes.io/managed-by: Tiller
-    app.kubernetes.io/name: streamsets-agent
-  name: streamsets-agent
-  namespace: data-collector
-spec:
-  progressDeadlineSeconds: 600
-  replicas: 1
-  selector:
-    matchLabels:
-      app.kubernetes.io/instance: monitoring
-      app.kubernetes.io/name: streamsets-agent
-  strategy:
-    rollingUpdate:
-      maxSurge: 25%
-      maxUnavailable: 25%
-    type: RollingUpdate
-  template:
-    metadata:
-      labels:
-        app.kubernetes.io/instance: monitoring
-        app.kubernetes.io/name: streamsets-agent
-    spec:
-      containers:
-      - image: anodot/streamsets:latest
-        imagePullPolicy: IfNotPresent
-        livenessProbe:
-          failureThreshold: 3
-          httpGet:
-            path: /
-            port: 18630
-            scheme: HTTP
-          periodSeconds: 10
-          successThreshold: 1
-          timeoutSeconds: 1
-        name: streamsets
-        ports:
-        - containerPort: 18630
-          name: http
-          protocol: TCP
-        readinessProbe:
-          failureThreshold: 3
-          httpGet:
-            path: /
-            port: 18630
-            scheme: HTTP
-          periodSeconds: 10
-          successThreshold: 1
-          timeoutSeconds: 1
-        resources:
-          limits:
-            cpu: 3
-            memory: 7Gi
-          requests:
-            cpu: 2
-            memory: 6Gi
-        env:
-        - name: SDC_JAVA_OPTS
-          value: -Xmx4096m -Xms4096m -server
-        volumeMounts:
-        - mountPath: /data
-          name: sdc-data
-      - command:
-        - sh
-        - -c
-        - 'while true; do echo "The app is running with streamset_url: $STREAMSETS_URL
-          and anodot_api as: $ANODOT_API_URL"; sleep 600; done'
-        env:
-        - name: STREAMSETS_URL
-          value: http://localhost:18630
-        - name: ANODOT_API_URL
-          value: https://api.anodot.com:443
-        image: anodot/daria:latest
-        imagePullPolicy: IfNotPresent
-        name: agent
-        volumeMounts:
-        - mountPath: /sdc-data
-          name: sdc-data
-        - mountPath: /usr/src/app/data
-          name: agent-data
-        resources:
-          limits:
-            cpu: 500m
-            memory: 2Gi
-          requests:
-            cpu: 500m
-            memory: 1Gi
-        terminationMessagePath: /dev/termination-log
-        terminationMessagePolicy: File
-      dnsPolicy: ClusterFirst
-      restartPolicy: Always
-      securityContext: {}
-      terminationGracePeriodSeconds: 30
-      volumes:
-      - emptyDir: {}
-        name: sdc-data
-      - emptyDir: {}
-        name: agent-data
-
-```
-
 ## StatefulSet with persistent volumes
 1. Create `PersistentVolume`
 ```yaml
@@ -172,7 +64,7 @@ spec:
         app.kubernetes.io/name: streamsets-agent
     spec:
       containers:
-      - image: anodot/streamsets:latest
+      - image: anodot/streamsets:1.13.2
         imagePullPolicy: IfNotPresent
         livenessProbe:
           failureThreshold: 3
@@ -216,7 +108,7 @@ spec:
           value: http://localhost:18630
         - name: ANODOT_API_URL
           value: https://api.anodot.com:443
-        image: anodot/daria:1.3.7
+        image: anodot/daria:1.13.2
         imagePullPolicy: IfNotPresent
         name: agent
         resources: {}

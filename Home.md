@@ -26,35 +26,36 @@
 
 #### Basic flow
 
-1. Create a destination (with Anodot API token, you can copy it from Settings > API tokens > Data Collection in your Anodot account). Also here you can configure proxy for connecting to Anodot. You can also configure a proxy server for connecting to Anodot
-For directory pipelines you need also to use api key [Instructions](https://support.anodot.com/hc/en-us/articles/360002631114-Token-Management-#AccessKeys)
+1. Create a destination. To get Anodot API token, open your Anodot account, go to Settings > API tokens > Data Collection > Copy. Also, you can configure a proxy to connect to Anodot.
+For directory pipelines you need to use api key [Instructions](https://support.anodot.com/hc/en-us/articles/360002631114-Token-Management-#AccessKeys)
 
 ```
 > agent destination
-Anodot api data collection token: tokenhere
+Destination url [https://api.anodot.com]:
+Anodot data collection token: tokenhere
 Use proxy for connecting to Anodot? [y/N]: y
 Proxy uri: http://squid:3181
 Proxy username []:
 Proxy password []:
-Anodot api key []: apikey
+Anodot access key []: apikey
 Destination configured
 ```
 
 Now you can check that Monitoring pipeline is running and some monitoring data is coming to Anodot
 
-2. Create source
+2. Create a source
 
 ```
 agent source create
 ```
 
-3. Create pipeline
+3. Create a pipeline
 
 ```
 agent pipeline create
 ```
 
-4. Run pipeline
+4. Run the pipeline
 
 ```
 agent pipeline start PIPELINE_ID
@@ -67,7 +68,7 @@ agent pipeline info PIPELINE_ID
 ```
 
 6. If errors occur - check the troubleshooting section
-    1. fix errors
+    1. Fix errors
     2. Stop the pipeline `agent pipeline stop PIPELINE_ID`
     3. Reset pipeline origin `agent pipeline reset PIPELINE_ID`
     4. Run pipeline again

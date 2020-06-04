@@ -4,7 +4,7 @@ Supported versions: MySQL 5.7+, MySQL 8.0+, PostgreSQL 9.4+
 4 CPU and 2.5 Gb RAM for 2000 records per second.
 
 ### Data requirements
-* To query data from MySQL or PostgreSQL table it must have a unique auto-incremented ID column. Within a single metric, data should be both sorted by **ID** and **timestamp** in ASC way. Offset column will be used as an offset to do pagination.
+* To query data from MySQL or PostgreSQL table it must have a unique auto-incremented ID column. Within a single metric, data should be both sorted by **ID** and **timestamp** in ASC way. ID column will be used as an offset to do pagination.
 * **timestamp** column should have timezone information or be stored in the UTC timezone. 
 
 To collect data, the agent periodically executes this query: `SELECT * FROM {table_name} WHERE {offset_column} > {offset} AND ({condition}) LIMIT {limit}`.
@@ -14,7 +14,6 @@ To collect data, the agent periodically executes this query: `SELECT * FROM {tab
 * *Connection string* - format: `mysql://user@host:port/database`, `postgresql://user@host:port/database`
 * *Username*
 * *Password*
-* *Query interval (seconds)* - default 10 seconds
 
 #### Example:
 
@@ -25,7 +24,6 @@ Enter unique name for this source config: mysql_source
 Connection string: mysql://root@mysql:3306/test
 Username []: 
 Password []:
-Query interval (seconds) [10]: 
 Source config created
 ```
 
@@ -46,7 +44,6 @@ Property | Type | Description
 `hikariConfigBean.useCredentials` | Bool | If true - use username and password for authentication (default false)
 `hikariConfigBean.username` | String | Username
 `hikariConfigBean.password` | String | Password
-`conf.pagination.query_interval` | Integer | default 10 seconds
 
 `connection_string` is required
 
@@ -60,7 +57,6 @@ Property | Type | Description
     "connection_string": "mysql://root@mysql:3306/test",
     "hikariConfigBean.username": "",
     "hikariConfigBean.password": "",
-    "query_interval": "10",
     "hikariConfigBean.useCredentials": false
   }
 }
@@ -78,6 +74,7 @@ Property | Type | Description
     - `unix_ms` (unix timestamp in milliseconds)
     - `unix` (unix timestamp in seconds)
 * *Dimensions* - Names of columns delimited with spaces.
+* *Query interval*  - Amount of time to wait before executing the next query
 * (Advanced) *Additional properties* - additional properties with static values to pass to Anodot as dimensions.  Format - key1:value1 key2:value2 key3:value3
 * (Advanced) *Tags*. Format - key1:value1 key2:value2 key3:value3
 * *Limit* - records limit
@@ -99,6 +96,7 @@ Value columns with target types. Example - column:counter column2:gauge []: Clic
 Timestamp column name: timestamp_unix
 Timestamp column type (datetime, unix, unix_ms) [unix]: 
 Dimensions [[]]: AdType Country
+Query interval (in seconds) [10]:
 Limit [1000]: 
 Unique ID column (must be auto-incremented) [id]: 
 Collect since (days ago) [3]: 
@@ -113,6 +111,7 @@ Value columns with target types. Example - column:counter column2:gauge []: Clic
 Timestamp column name: timestamp_unix
 Timestamp column type (datetime, unix, unix_ms) [unix]: 
 Dimensions [[]]: AdType Country
+Query interval (in seconds) [10]:
 Additional properties []: key1:val1 key2:val2
 Tags []: key1:val1 key2:val2
 Limit [1000]: 
@@ -132,6 +131,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Values* | yes | `values` | object | Key-value pairs. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation). If `what` property is not static - instead of an actual target type specify a property name where the target type is stored
 *Count records?* | no | `count_records` | Bool | to include amount of records as separate metric, default `false`
 *Dimensions* | yes | `dimensions` | List of strings | Names of columns which will be used as dimensions, columns may be only string. These fields may be missing in a record
+*Query interval* | no | `queryInterval` | Int | Amount of time to wait before executing the next query,
 *Timestamp* | yes | `timestamp` | Object | Names of columns which will be used as dimensions, columns may be only string
 *Additional properties* | no | `properties` | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
 *Tags* | no | `tags` | Object with key-value pairs | Tags

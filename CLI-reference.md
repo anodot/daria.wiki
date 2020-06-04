@@ -14,7 +14,8 @@
     * [Reset pipeline offset](#7-reset-pipeline-offset)
     * [Start pipeline](#8-start-pipeline)
     * [Stop pipeline](#9-stop-pipeline)
-    * [Destination logs](#10-destination-logs)
+    * [Force stop pipeline](#10-force-stop-pipeline)
+    * [Destination logs](#11-destination-logs)
 * [Update](#update)
 
 
@@ -31,12 +32,12 @@ Example:
 
 ```
 > agent destination
-Anodot api data collection token: tokenhere
+Anodot data collection token: tokenhere
 Use proxy for connecting to Anodot? [y/N]: y
 Proxy uri: http://squid:3181
 Proxy username []:
 Proxy password []:
-Anodot api key []: apikey
+Anodot access key []: apikey
 Destination configured
 ```
 

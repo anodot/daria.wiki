@@ -24,7 +24,7 @@
 3. Values are converted to floating point numbers
 4. Timestamps are converted to UNIX timestamp in seconds
 
-#### Basic flow
+### Basic flow
 
 1. Create a destination.
 
@@ -40,11 +40,14 @@ Anodot access key []: apikey
 Destination configured
 ```
 You can connect to Anodot application using a proxy. To do that, specify proxy uri, username and password.
+
 Destination url is a url of an Anodot application where all data will be transferred.
+
 To get Anodot data collection token, open your Anodot account, go to Settings > API tokens > Data Collection > Copy.
+
 For directory pipelines you will need to use Anodot access key. Please follow the [instructions](https://support.anodot.com/hc/en-us/articles/360002631114-Token-Management-#AccessKeys) to get it.
 
-Now you can check that Monitoring pipeline is running and some monitoring data is coming to Anodot
+Now you can check the Monitoring pipeline is running and monitoring data is being passed to Anodot
 
 2. Create a source
 

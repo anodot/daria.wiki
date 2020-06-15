@@ -47,7 +47,7 @@ To get Anodot data collection token, open your Anodot account, go to Settings > 
 
 For directory pipelines you will need to use Anodot access key. Please follow the [instructions](https://support.anodot.com/hc/en-us/articles/360002631114-Token-Management-#AccessKeys) to get it.
 
-Now you can check the Monitoring pipeline is running and monitoring data is being passed to Anodot
+After the destination is created you can check the Monitoring pipeline is running and monitoring data is being passed to Anodot
 
 2. Create a source
 

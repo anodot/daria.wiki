@@ -76,4 +76,4 @@ When you run the pipeline, the query returns all documents that have a timestamp
 
 
 ### Pipeline config
-[Pipeline config](https://github.com/anodot/daria/wiki/Pipeline-configuration-(Elasticsearch,-Directory,-Splunk).md)
+[Pipeline config](https://github.com/anodot/daria/wiki/Pipeline-configuration-(Elasticsearch,-MongoDb,-Splunk).md)

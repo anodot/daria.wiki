@@ -174,3 +174,55 @@ instead of a static target type:
 ]
 
 ```
+
+# Metrics in JSON array
+**Input data**
+```json
+{
+  "time":"1584545458",
+  "host":"host134",
+  "metrics": [
+    {"name": "packets_in", "value": 12342212},
+    {"name": "packets_out", "value": 1223333}
+  ]
+}
+```
+**Pipeline configuration**
+```json
+[
+    {
+        "source": "kafka_source",
+        "pipeline_id": "test",
+        "values": {"value": "gauge"},
+        "measurement_names": {"value": "name"},
+        "static_what": false,
+        "values_array_path": "metrics",
+        "dimensions": {"required": ["host"]},
+        "timestamp": {"type": "unix", "name": "time"}
+    }
+]
+```
+
+**Result**
+```json
+[
+  {
+      "timestamp": 1584545458,
+      "value": 12342212,
+      "properties": {
+          "what": "packets_out",
+          "host": "host134",
+          "target_type": "counter"
+      }  
+  },
+  {
+      "timestamp": 1584545458,
+      "value": 1223333,
+      "properties": {
+          "what": "packets_in",
+          "host": "host134",
+          "target_type": "counter"
+      }  
+  }
+]
+```

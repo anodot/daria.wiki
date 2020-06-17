@@ -87,4 +87,4 @@ Property | Type | Required | Description
 
 
 ### Pipeline config
-[Pipeline config](https://github.com/anodot/daria/wiki/Pipeline-configuration-(Elasticsearch,-Directory,-Splunk).md)
+[Pipeline config](https://github.com/anodot/daria/wiki/Pipeline-configuration-(Elasticsearch,-MongoDb,-Splunk).md)

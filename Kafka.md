@@ -191,6 +191,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Static what* | no | `static_what` | bool | If measurement_name is static. Default `true`
 *Count records?* | no | `count_records` | bool | to include the number of records as separate metric, default false
 *Values array path* | no | `values_array_path` | Values array path
+*Values array filter metrics* | no | `values_array_filter_metrics` | Values array filter metrics
 *Measurement name* | no | `count_records_measurement_name` | String | `what` property for counting records
 *Value columns with target types* | yes | `values` | Object | Key-value pairs (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are `gauge` (average aggregation), `counter` (sum aggregation), `running_counter`. If what property is not static - instead of an actual target type specify a property name where the target type is stored
 *Measurement properties names* | yes | `measurement_names` | Object | Key-value pairs (`property:name`). If what property is not static - instead of an actual what value specify a property name where it is stored.

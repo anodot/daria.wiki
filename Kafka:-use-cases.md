@@ -183,7 +183,8 @@ instead of a static target type:
   "host":"host134",
   "metrics": [
     {"name": "packets_in", "value": 12342212},
-    {"name": "packets_out", "value": 1223333}
+    {"name": "packets_out", "value": 1223333},
+    {"name": "metric_avg", "value": 1223333}
   ]
 }
 ```
@@ -197,6 +198,7 @@ instead of a static target type:
         "measurement_names": {"value": "name"},
         "static_what": false,
         "values_array_path": "metrics",
+        "values_array_filter_metrics": ["packets_in", "packets_out"],
         "dimensions": {"required": ["host"]},
         "timestamp": {"type": "unix", "name": "time"}
     }

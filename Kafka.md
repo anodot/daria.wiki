@@ -200,7 +200,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Additional properties* | no | `properties` | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
 *Tags* | no | `tags` | Object with key-value pairs | Tags
 *Filtering* | no | `filter` | Object | Filtering config
-*Override source* | no | Object | Values from here will override the same source config values for the pipeline source
+*Override source* | no | `override_source` | Object | Values from here will override the same source config values for the pipeline source
 
 When editing pipelines only `pipeline_id` is required.
 

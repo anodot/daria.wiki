@@ -198,13 +198,13 @@ Property | Required | Property name in config file | Value type in config file |
 *Dimensions* | yes | `dimensions` | Object | Dimensions object
 *Timestamp* | yes | `timestamp` | Object | Timestamp object
 *Additional properties* | no | `properties` | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
-*Consumer group name* | yes | `"override_source": {"conf.consumerGroup"}` | String | Kafka consumer group that is used to retrieve data
+
 *Tags* | no | `tags` | Object with key-value pairs | Tags
 *Filtering* | no | `filter` | Object | Filtering config. Example 
 
 When editing pipelines only `pipeline_id` is required.
 
-#### `Value` object properties:
+#### `value` object properties:
 Property | Type | Description
 ---------|------|------------
 `type` | String | `property` or `constant`
@@ -212,7 +212,7 @@ Property | Type | Description
 
 All properties are required
 
-#### `Timestamp` object properties:
+#### `timestamp` object properties:
 Property | Type | Description
 ---------|------|------------
 `type` | String | `string`, `unix` or `unix_ms`
@@ -221,7 +221,7 @@ Property | Type | Description
 
 Required properties are `type` and `name`
 
-#### `Dimensions` object properties:
+#### `dimensions` object properties:
 Property | Type | Description
 ---------|------|------------
 `required` | List of strings | These properties are always present in a record
@@ -229,10 +229,15 @@ Property | Type | Description
 
 All properties are required
 
-#### `Filter` object properties:
+#### `filter` object properties:
 Property | Type | Description
 ---------|------|------------
 `condition` | String | filtering condition. Example `"Country" = "USA"`
+
+#### `override_source` object properties:
+Property | Type | Description
+---------|------|------------
+`conf.consumerGroup` | String | Kafka consumer group that is used to retrieve data
 
 #### Example
 

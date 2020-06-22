@@ -175,6 +175,11 @@ Where `streamsets-agent-0` should be replaced with the actual pod name
 To upgrade to the latest docker images you need to stop and remove current containers, pull new images and create new containers.
 All pipelines will be automatically restarted after containers are recreated.
 
+### Breaking compatibility
+- If you upgrade from version `<1.15.0` execute `agent destination` command before running `agent update`
+- If you upgrade from version `<1.6.0` kafka pipelines will be deprecated. Whey will still be running but you won't be able to update them.
+You will need to delete pipelines, delete sources and recreate them with the new config according to the documentation
+
 ### Script installation
 ```
 ./agent.sh upgrade
@@ -196,10 +201,6 @@ agent update
 3. Attach to the agent container
 4. Execute command `agent update`
 
-### Breaking compatibility
-- If you upgrade from version `<1.15.0` execute `agent destination` command before running `agent update`
-- If you upgrade from version `<1.6.0` kafka pipelines will be deprecated. Whey will still be running but you won't be able to update them.
-You will need to delete pipelines, delete sources and recreate them with the new config according to the documentation
 
 ## Monitoring
 When you create a destination, monitoring pipeline inside the agent is created. It pushes to Anodot some system metrics such as:

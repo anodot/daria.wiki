@@ -160,7 +160,7 @@ docker-compose up -d
 Attach to docker container with agent and that's all - you can use CLI
 
 ```
-docker attach anodot-agent
+docker exec -it anodot-agent bash
 ```
 
 ### Kubernetes installation
@@ -169,7 +169,7 @@ docker attach anodot-agent
 kubectl exec -it streamsets-agent-0 -c agent bash
 ```
 
-Where `streamsets-agent-0` should be replaces with actual pod name
+Where `streamsets-agent-0` should be replaced with the actual pod name
 
 ## How to upgrade
 To upgrade to the latest docker images you need to stop and remove current containers, pull new images and create new containers.
@@ -186,7 +186,7 @@ Execute the following commands in the directory where your `docker-compose.yml` 
 ```bash
 docker-compose pull
 docker-compose up -d
-docker attach anodot-agent
+docker exec -it anodot-agent bash
 agent update
 ```
 
@@ -197,8 +197,8 @@ agent update
 4. Execute command `agent update`
 
 ### Breaking compatibility
-
-If you upgrade from version `<1.6.0` kafka pipelines will be deprecated. Whey will still be running but you won't be able to update them.
+- If you upgrade from version `<1.15.0` execute `agent destination` command before running `agent update`
+- If you upgrade from version `<1.6.0` kafka pipelines will be deprecated. Whey will still be running but you won't be able to update them.
 You will need to delete pipelines, delete sources and recreate them with the new config according to the documentation
 
 ## Monitoring

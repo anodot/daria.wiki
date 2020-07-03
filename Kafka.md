@@ -186,33 +186,25 @@ Created pipeline test
 ### Pipeline File config
 
 #### Properties list
-Property | Required | Property name in config file | Value type in config file | Description
----------|----------|------------------------------|---------------------------|------------
-*Source* | yes | source | String | Source config name
-*Pipeline ID* | yes | `pipeline_id` | String | Unique pipeline identifier (use human-readable name so you could easily use it further)
-*Static what* | no | `static_what` | bool | If measurement_name is static. Default `true`
-*Count records?* | no | `count_records` | bool | to include the number of records as separate metric, default false
-*Values array path* | no | `values_array_path` | Values array path
-*Values array filter metrics* | no | `values_array_filter_metrics` | Values array filter metrics
-*Measurement name* | no | `count_records_measurement_name` | String | `what` property for counting records
-*Value columns with target types* | yes | `values` | Object | Key-value pairs (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are `gauge` (average aggregation), `counter` (sum aggregation), `running_counter`. If what property is not static - instead of an actual target type specify a property name where the target type is stored
-*Measurement properties names* | yes | `measurement_names` | Object | Key-value pairs (`property:name`). If what property is not static - instead of an actual what value specify a property name where it is stored.
-*Dimensions* | yes | `dimensions` | Object | Dimensions object
-*Timestamp* | yes | `timestamp` | Object | Timestamp object
-*Additional properties* | no | `properties` | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
-*Tags* | no | `tags` | Object with key-value pairs | Tags
-*Filtering* | no | `filter` | Object | Filtering config
-*Override source* | no | `override_source` | Object | Values from here will override the same source config values for the pipeline source
+Property | Required | Value type in config file | Description
+---------|----------|---------------------------|------------
+`source` | yes | String | Source config name
+`pipeline_id` | yes | String | Unique pipeline identifier (use human-readable name so you could easily use it further)
+`static_what` | no | bool | If measurement_name is static. Default `true`
+`count_records` | no | bool | to include the number of records as separate metric, default false
+`values_array_path` | no | Values array path
+`values_array_filter_metrics` | no | Values array filter metrics
+`count_records_measurement_name` | no | String | `what` property for counting records
+`values` | yes | Object | Key-value pairs (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are `gauge` (average aggregation), `counter` (sum aggregation), `running_counter`. If what property is not static - instead of an actual target type specify a property name where the target type is stored
+`measurement_names` | yes | Object | Key-value pairs (`property:name`). If what property is not static - instead of an actual what value specify a property name where it is stored.
+`dimensions` | yes | Object | Dimensions object
+`timestamp` | yes | Object | Timestamp object
+`properties` | no | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
+`tags` | no | Object with key-value pairs | Tags
+`filter` | no | Object | Filtering config
+`override_source` | no | Object | Values from here will override the same source config values for the pipeline source
 
 When editing pipelines only `pipeline_id` is required.
-
-#### `value` object properties:
-Property | Type | Description
----------|------|------------
-`type` | String | `property` or `constant`
-`value` | String | property name or constant value
-
-All properties are required
 
 #### `timestamp` object properties:
 Property | Type | Description

@@ -90,14 +90,6 @@ Property | Required | Property name in config file | Value type in config file |
 
 When editing pipelines only `pipeline_id` is required.
 
-#### `Value` object properties:
-Property | Type | Description
----------|------|------------
-`type` | String | `property` or `constant`
-`value` | String | property name or constant value
-
-All properties are required
-
 #### `Timestamp` object properties:
 Property | Type | Description
 ---------|------|------------

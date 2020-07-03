@@ -13,6 +13,7 @@ Enter unique name for this source config: sage_source
 Sage API URL: https://ui.sage/mage/api/search
 Sage API token: verylongtokenhere
 Source config created
+```
 
 ### Source file config
 
@@ -96,7 +97,7 @@ Created pipeline test
 ### Pipeline File config
 
 #### Properties list
-Property | Required |  Value type in config file | Description
+Property | Required |  Value type | Description
 ---------|----------|----------------------------|------------
 `source` | yes | String | Source config name
 `pipeline_id`| yes | String | Unique pipeline identifier (use human-readable name so you could easily use it further)
@@ -109,8 +110,8 @@ Property | Required |  Value type in config file | Description
 `values` | yes | Object | Key-value pairs (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are `gauge` (average aggregation), `counter` (sum aggregation), `running_counter`. If what property is not static - instead of an actual target type specify a property name where the target type is stored
 `measurement_names` | yes | Object | Key-value pairs (`property:name`). If what property is not static - instead of an actual what value specify a property name where it is stored.
 `dimensions` | yes | Array | Dimensions names
-`properties`| no | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
-`tags` | no | Object with key-value pairs | Tags
+`properties`| no | Object | Additional properties with static values to pass to Anodot as dimensions. Object with key-value pairs 
+`tags` | no | Object | Tags. Object with key-value pairs 
 
 When editing pipelines only `pipeline_id` is required.
 

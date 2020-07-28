@@ -87,7 +87,7 @@ Property | Required | Property name in config file | Value type in config file |
   "query": "match[]={__name__!=\"\"}",
   "days_to_backfill": 3,
   "interval": 10,
-  "pipeline_id": "vv",
-  "source": "test_victoria"
+  "pipeline_id": "victoria_test",
+  "source": "victoria_test"
 }]
 ```

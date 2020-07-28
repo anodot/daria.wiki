@@ -29,9 +29,9 @@ All properties are required
 #### `config` object properties:
 Property | Type | Required | Description
 ---------|------|----------| -----------
-url      |String| yes.     | VictoriaMetrics URL, e.g. `mongodb://mongo:27017`
-username | String | no     | username
-password | String | no     | password
+url      |String| yes     | VictoriaMetrics URL, e.g. `mongodb://mongo:27017`
+username | String | yes     | username
+password | String | yes     | password
 
 **Example**
 ```json

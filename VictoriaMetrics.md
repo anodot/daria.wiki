@@ -11,7 +11,7 @@
 Choose source (influx, kafka, mongo, mysql, postgres, elastic, splunk, directory, sage, victoria): victoria
 Enter unique name for this source config: victoria_test
 VictoriaMetrics API URL: http://victoriametrics:8428
-VictoriaMetrics username []: usernama
+VictoriaMetrics username []: username
 VictoriaMetrics password []: password
 Source config created
 ```

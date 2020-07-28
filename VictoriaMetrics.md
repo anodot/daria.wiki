@@ -1,0 +1,93 @@
+### Source config
+
+- *VictoriaMetrics API URL* - a URL to access VictoriaMetrics, example `http://victoriametrics:8428`
+- *Username*
+- *Password*
+
+#### Example:
+
+```
+> agent source create
+Choose source (influx, kafka, mongo, mysql, postgres, elastic, splunk, directory, sage, victoria): victoria
+Enter unique name for this source config: victoria_test
+VictoriaMetrics API URL: http://victoriametrics:8428
+VictoriaMetrics username []: usernama
+VictoriaMetrics password []: password
+Source config created
+```
+
+### Source file config
+
+Property | Type | Description
+---------|------|------------
+`type` | String | Specify source type. Value - `victoria`
+`name` | String | Unique source name - also the config file name
+`config` | Object | Source configuration
+
+All properties are required
+
+#### `config` object properties:
+Property | Type | Required | Description
+---------|------|----------| -----------
+url      |String| yes.     | VictoriaMetrics URL, e.g. `mongodb://mongo:27017`
+username | String | no     | username
+password | String | no     | password
+
+**Example**
+```json
+[
+  {
+  "name": "test_ victoria",
+  "type": "victoria",
+  "config": {
+    "url": "http://victoriametrics:8428",
+    "username": "",
+    "password": ""
+  }
+}
+]
+```
+### Pipeline CLI config
+
+
+* *Pipeline ID* - unique pipeline identifier (use a human-readable name so you could easily use it further)
+* *Query* - Query to export data from VictoriaMetrics
+* *Collect since (days ago)* - Collect data starting N days ago
+* *Query interval (in seconds)* - Query data every N seconds
+
+#### Example:
+
+```
+> agent pipeline create
+Choose source config (victoria_test) [victoria_test]: 
+Pipeline ID (must be unique): victoria_test
+Query to export data from VictoriaMetrics: match[]={__name__!=""}
+Collect since (days ago) []: 3
+Query interval (in seconds): 10
+Created pipeline victoria_test
+Would you like to see the result data preview? [Y/n]: n
+```
+
+### Pipeline File config
+
+#### Properties list
+Property | Required | Property name in config file | Value type in config file | Description
+---------|----------|------------------------------|---------------------------|------------
+*Source* | yes      | `source`                       | String                    | Source config name
+*Pipeline ID* | yes | `pipeline_id`                | String                    | Unique pipeline identifier (use human-readable name so you could easily use it further)
+*Query*  | yes      | `query`                      | String                    | Query to export data from VictoriaMetrics
+*Collect since* | yes | `days_to_backfill`         | Integer                   | Collect data starting N days ago
+*Query interval* | yes | `interval`                | Integer                   | Query data every N seconds
+
+#### Examples
+
+**Simple**:
+```json
+[{
+  "query": "match[]={__name__!=\"\"}",
+  "days_to_backfill": 3,
+  "interval": 10,
+  "pipeline_id": "vv",
+  "source": "test_victoria"
+}]
+```

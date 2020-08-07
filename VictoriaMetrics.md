@@ -61,7 +61,7 @@ password | String | yes     | password
 > agent pipeline create
 Choose source config (victoria_test) [victoria_test]: 
 Pipeline ID (must be unique): victoria_test
-Query to export data from VictoriaMetrics: match[]={__name__!=""}
+Query to export data from VictoriaMetrics: {__name__!=""}
 Collect since (days ago) []: 3
 Query interval (in seconds): 10
 Created pipeline victoria_test
@@ -75,7 +75,7 @@ Property | Required | Property name in config file | Value type in config file |
 ---------|----------|------------------------------|---------------------------|------------
 *Source* | yes      | `source`                       | String                    | Source config name
 *Pipeline ID* | yes | `pipeline_id`                | String                    | Unique pipeline identifier (use human-readable name so you could easily use it further)
-*Query*  | yes      | `query`                      | String                    | Query to export data from VictoriaMetrics
+*Query*  | yes      | `query`                      | String                    | Query to export timeseries from VictoriaMetrics, query may contain any [timeseries selector](https://prometheus.io/docs/prometheus/latest/querying/basics/#time-series-selectors)
 *Collect since* | yes | `days_to_backfill`         | Integer                   | Collect data starting N days ago
 *Query interval* | yes | `interval`                | Integer                   | Query data every N seconds
 

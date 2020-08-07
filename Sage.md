@@ -53,8 +53,8 @@ All properties are required
 
 - *Pipeline ID* - unique pipeline identifier (use a human-readable name so you could easily use it further)
 - *Query file path* - path to a file with sage query. It's recommended to put it to `/usr/src/app/data/sage_queries/` directory
-_ *Delay, minutes* - default 0, how many time to wait until data is ready
-_ *Interval, minutes* - how often to make a query
+- *Delay, minutes* - default 0, how many time to wait until data is ready
+- *Interval, minutes* - how often to make a query
 - *Number of days to backfill* - default 0
 - *Count records?* - to include the number of records as separate metric, default `No`
 - *Measurement name* - `what` property for counting records

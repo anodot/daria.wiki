@@ -17,6 +17,7 @@
 * Elasticsearch
     * [Elasticsearch](https://github.com/anodot/daria/wiki/Elasticsearch)
     * [Authentication](https://github.com/anodot/daria/wiki/Elasticsearch-authentication)
+* [VictoriaMetrics](https://github.com/anodot/daria/wiki/VictoriaMetrics)
 * Splunk
     * [How to configure](https://github.com/anodot/daria/wiki/Splunk.-Configuration-steps)
     * [Config list](https://github.com/anodot/daria/wiki/Splunk)

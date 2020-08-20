@@ -7,12 +7,14 @@
 #### Example:
 
 ```
-> agent source create
+> agent source create -a
 Choose source (influx, kafka, mongo, mysql, postgres, elastic, splunk, directory, sage, victoria): victoria
 Enter unique name for this source config: victoria_test
 VictoriaMetrics API URL: http://victoriametrics:8428
 VictoriaMetrics username []: username
 VictoriaMetrics password []: password
+Verify ssl certificate? Y/n: 
+Query timeout (in seconds) [15]:
 Source config created
 ```
 
@@ -30,8 +32,10 @@ All properties are required
 Property | Type | Required | Description
 ---------|------|----------| -----------
 url      |String| yes     | VictoriaMetrics URL, e.g. `mongodb://mongo:27017`
-username | String | yes     | username
-password | String | yes     | password
+username | String | no     | username
+password | String | no     | password
+verify_ssl | Integer | no  | 0 or 1 representing a boolean, either to verify ssl certificate when connecting via https or not, 1 (true) by default
+query_timeout | Integer | no | VictoriaMetrics query timeout, 15 by default
 
 **Example**
 ```json

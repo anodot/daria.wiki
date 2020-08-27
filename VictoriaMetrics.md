@@ -4,7 +4,7 @@
 - *Username*
 - *Password*
 - *Verify ssl certificate?* - should the ssl certificate be verified when using https
-- *Query timeout* - Victoria metrics query timeout
+- *Query timeout* - VictoriaMetrics query timeout
 
 #### Example:
 

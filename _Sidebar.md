@@ -17,11 +17,11 @@
 * Elasticsearch
     * [Elasticsearch](https://github.com/anodot/daria/wiki/Elasticsearch)
     * [Authentication](https://github.com/anodot/daria/wiki/Elasticsearch-authentication)
-* [VictoriaMetrics](https://github.com/anodot/daria/wiki/VictoriaMetrics)
 * Splunk
     * [How to configure](https://github.com/anodot/daria/wiki/Splunk.-Configuration-steps)
     * [Config list](https://github.com/anodot/daria/wiki/Splunk)
 * [Directory (Files)](https://github.com/anodot/daria/wiki/Directory-(Files))
 * [Sage](https://github.com/anodot/daria/wiki/Sage)
+* [VictoriaMetrics](https://github.com/anodot/daria/wiki/VictoriaMetrics)
 * [Data formats (JSON, CSV, AVRO, LOG)](https://github.com/anodot/daria/wiki/Data-formats-(JSON,-CSV,-AVRO,-LOG))
 * [How to parse logs with grok patterns](https://github.com/anodot/daria/wiki/Parsing-log-messages-with-grok-patterns)

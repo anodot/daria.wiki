@@ -57,9 +57,11 @@ query_timeout | Integer | no | VictoriaMetrics query timeout in seconds, 15 by d
 
 
 * *Pipeline ID* - unique pipeline identifier (use a human-readable name so you could easily use it further)
-* *Query* - Query to export data from VictoriaMetrics
+* *Query* - Query to export data from VictoriaMetrics.
 * *Collect since (days ago)* - Collect data starting N days ago
 * *Query interval (in seconds)* - Query data every N seconds
+
+Example of a query: {__name__=~"log.*"}[10s] - this query will return all metrics which names start with log and are in the range of 10 seconds before the specified timestamp (the timestamp is passed as a part of a query request sent to VictoriaMetrics)
 
 #### Example:
 

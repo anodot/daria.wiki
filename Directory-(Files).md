@@ -188,6 +188,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Timestamp* | yes | `timestamp` | Object | Timestamp object
 *Additional properties* | no | `properties` | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
 *Flush bucket size* | yes | `flush_bucket_size` | String | Valid values: `1m`, `5m`, `1h`, `1d`, `1w`. A bucket to flush after processing a single file
+*Timezone* | no | `timezone` | String | A timezone of a timestamp field if its type is string, e.g. Europe/London, default UTC
 
 When editing pipelines only `pipeline_id` is required.
 

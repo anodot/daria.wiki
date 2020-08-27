@@ -4,6 +4,10 @@
 * [Creating pipelines](https://github.com/anodot/daria/wiki/Creating-pipelines)
 * [Release notes](https://github.com/anodot/daria/wiki/Release-notes)
 * [Test sources](https://github.com/anodot/daria/wiki/Test-sources)
+* [Directory (Files)](https://github.com/anodot/daria/wiki/Directory-(Files))
+* Elasticsearch
+    * [Elasticsearch](https://github.com/anodot/daria/wiki/Elasticsearch)
+    * [Authentication](https://github.com/anodot/daria/wiki/Elasticsearch-authentication)
 * [InfluxDB](https://github.com/anodot/daria/wiki/InfluxDB)
 * Kafka
     * [Config list](https://github.com/anodot/daria/wiki/Kafka)
@@ -14,14 +18,10 @@
     * [Troubleshooting](https://github.com/anodot/daria/wiki/Kafka:-troubleshooting)
 * [MongoDB](https://github.com/anodot/daria/wiki/MongoDB)
 * [MySQL, PostgreSQL](https://github.com/anodot/daria/wiki/MySQL,-PostgreSQL)
-* Elasticsearch
-    * [Elasticsearch](https://github.com/anodot/daria/wiki/Elasticsearch)
-    * [Authentication](https://github.com/anodot/daria/wiki/Elasticsearch-authentication)
+* [Sage](https://github.com/anodot/daria/wiki/Sage)
 * Splunk
     * [How to configure](https://github.com/anodot/daria/wiki/Splunk.-Configuration-steps)
     * [Config list](https://github.com/anodot/daria/wiki/Splunk)
-* [Directory (Files)](https://github.com/anodot/daria/wiki/Directory-(Files))
-* [Sage](https://github.com/anodot/daria/wiki/Sage)
 * [VictoriaMetrics](https://github.com/anodot/daria/wiki/VictoriaMetrics)
 * [Data formats (JSON, CSV, AVRO, LOG)](https://github.com/anodot/daria/wiki/Data-formats-(JSON,-CSV,-AVRO,-LOG))
 * [How to parse logs with grok patterns](https://github.com/anodot/daria/wiki/Parsing-log-messages-with-grok-patterns)

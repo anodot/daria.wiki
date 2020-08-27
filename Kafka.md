@@ -204,6 +204,7 @@ Property | Required | Value type in config file | Description
 `tags` | no | Object with key-value pairs | Tags
 `filter` | no | Object | Filtering config
 `override_source` | no | Object | Values from here will override the same source config values for the pipeline source
+`timezone` | no | String | A timezone of a timestamp field if its type is string, e.g. Europe/London, default UTC
 
 When editing pipelines only `pipeline_id` is required.
 

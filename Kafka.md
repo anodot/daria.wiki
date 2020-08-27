@@ -117,13 +117,14 @@ All properties are required
 - *Value columns with target types* - key-value pairs separated with spaces, format `column_name:target_type column2_name:target_type`. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation), `running_counter`. If `what` property is not static - specified target type will be used for all metrics, or specify a property name where target type is stored
 - *Measurement properties names* - key-value pairs separated with spaces, format `column_name:what column2_name:whar2`. If `what` property is not static - instead of an actual `what` value specify a property name where it is stored.
 - Timestamp config
-    - Use kafka timestamp or take it from data it
+    - Use kafka timestamp or take it from data
     - *Timestamp property name*
     - *Timestamp property type* `unix`
         - `string` (must specify format)
         - `unix_ms` (unix timestamp in milliseconds)
         - `unix` (unix timestamp in seconds)
-    - *Timestamp format string* - if timestamp property type is string - specify format according to this [spec](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html). [Test here](http://www.sdfonlinetester.info)
+    - *Timestamp format string* - if the timestamp property type is string - specify format according to this [spec](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html). [Test here](http://www.sdfonlinetester.info)
+    - *Timezone* - if the timestamp property type is string you can specify a timezone for it (e.g. Europe/London), UTC by default.
 - *Required dimensions* - Names of properties delimited with spaces. If these fields are missing in a record, it goes to error stage. Format - `dimension1 dimension2`
 - *Optional dimensions* - Names of properties delimited with spaces. These fields may be missing in a record. Format - `dimension1 dimension2`
 - *Consumer group name*  - Kafka consumer group that will be used to retrieve data

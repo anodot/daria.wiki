@@ -3,6 +3,8 @@
 - *VictoriaMetrics API URL* - a URL to access VictoriaMetrics, example `http://victoriametrics:8428`
 - *Username*
 - *Password*
+- *Verify ssl certificate?* - should the ssl certificate be verified when using https
+- *Query timeout* - Victoria metrics query timeout
 
 #### Example:
 

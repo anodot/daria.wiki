@@ -175,6 +175,7 @@ Value columns with target types. Example - property:counter property2:gauge []: 
 Measurement names. Example -  property:what property2:what2 []: value:name 
 Timestamp property name: time
 Timestamp property type (string, unix, unix_ms) [unix]: string
+Timezone (UTC): Europe/Berlin
 Timestamp format string: yyyy-MM-dd'T'HH:mm:ss.SSSZ
 Required dimensions [[]]: dim1 dim2
 Optional dimensions [[]]:

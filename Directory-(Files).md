@@ -110,7 +110,8 @@ File config example:
         - `unix_ms` (unix timestamp in milliseconds)
         - `unix` (unix timestamp in seconds)
         - `datetime` date type in elasticsearch
-    - *Timestamp format string* - if timestamp property type is string - specify format according to this [spec](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html). [Test here](http://www.sdfonlinetester.info)
+    - *Timestamp format string* - if timestamp property type is string - specify format according to this [spec]
+    - *Timezone* - if the timestamp property type is string you can specify a timezone for it (e.g. Europe/London), UTC by default.(https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html). [Test here](http://www.sdfonlinetester.info)
 - *Required dimensions* - Names of properties delimited with spaces. If these fields are missing in a record, it goes to error stage. Format - `dimension1 dimension2`
 - *Optional dimensions* - Names of properties delimited with spaces. These fields may be missing in a record. Format - `dimension1 dimension2`
 - (Advanced) *Additional properties* - additional properties with static values to pass to Anodot as dimensions.  Format - `key1:value1 key2:value2 key3:value3`

@@ -111,3 +111,18 @@ Property | Required | Property name in config file | Value type in config file |
   "source": "victoria_test"
 }]
 ```
+
+**Advanced**:
+```json
+[{
+  "query": "match[]={__name__!=\"\"}",
+  "days_to_backfill": 3,
+  "interval": 10,
+  "pipeline_id": "victoria_test",
+  "source": "victoria_test",
+  "aggregated_metric_name": "my_metric",
+  "delay": 10,
+  "properties": { "version": "1.10" },
+  "tags": { "env": "prod" }
+}]
+```

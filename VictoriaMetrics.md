@@ -76,17 +76,34 @@ Created pipeline victoria_test
 Would you like to see the result data preview? [Y/n]: n
 ```
 
+```agent pipeline create -a
+Choose source config (victoria_test):
+Pipeline ID (must be unique): victoria_pipeline
+Query to export data from VictoriaMetrics: {__name__!=""}
+Aggregated metric name: my_metric
+Collect since (days ago) [0]: 3
+Query interval (in seconds): 100
+Delay (in minutes) [0]: 
+Additional properties []: key1:value1 key2:value2
+Tags []: key1:value1 key2:value2
+Created pipeline victoria_pipeline
+Would you like to see the result data preview? [Y/n]: n
+```
+
 ### Pipeline File config
 
 #### Properties list
 Property | Required | Property name in config file | Value type in config file | Description
 ---------|----------|------------------------------|---------------------------|------------
-*Source* | yes      | `source`                       | String                    | Source config name
+*Source* | yes      | `source`                     | String                    | Source config name
 *Pipeline ID* | yes | `pipeline_id`                | String                    | Unique pipeline identifier (use human-readable name so you could easily use it further)
 *Query*  | yes      | `query`                      | String                    | Query to export timeseries from VictoriaMetrics, query may contain any [timeseries selector](https://prometheus.io/docs/prometheus/latest/querying/basics/#time-series-selectors)
-*Collect since* | yes | `days_to_backfill`         | Integer                   | Collect data starting N days ago
-*Query interval* | yes | `interval`                | Integer                   | Query data every N seconds
-
+*Aggregated metric name* | no | `aggregated_metric_name` | String              | The name that will be applied to query results that aggregate multiple metrics (for example increase() or rate() functions)
+*Collect since*     | yes | `days_to_backfill`     | Integer                   | Collect data starting N days ago
+*Query interval*    | yes | `interval`             | Integer                   | Query data every N seconds
+*Delay*             | no  | `delay`                | Integer                   | Collect data with a specified delay, e.g. the pipeline will retrieve data until `now -(minus) delay`, it will not fetch the latest data immediately
+*Additional properties* | no | `properties`        | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
+*Tags*              | no  |`tags`                  | Object with key-value pairs | Tags
 #### Examples
 
 **Simple**:

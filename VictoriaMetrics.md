@@ -55,12 +55,6 @@ query_timeout | Integer | no | VictoriaMetrics query timeout in seconds, 15 by d
 ```
 ### Pipeline CLI config
 
-
-* *Pipeline ID* - unique pipeline identifier (use a human-readable name so you could easily use it further)
-* *Query* - Query to export data from VictoriaMetrics.
-* *Collect since (days ago)* - Collect data starting N days ago
-* *Query interval (in seconds)* - Query data every N seconds
-
 Example of a query: {\_\_name__=~"log.*"}[10s] - this query will return all metrics which names start with log and are in the range of 10 seconds before the specified timestamp (the timestamp is passed as a part of a query request sent to VictoriaMetrics)
 
 #### Example:
@@ -97,7 +91,7 @@ Property | Required | Property name in config file | Value type in config file |
 ---------|----------|------------------------------|---------------------------|------------
 *Source* | yes      | `source`                     | String                    | Source config name
 *Pipeline ID* | yes | `pipeline_id`                | String                    | Unique pipeline identifier (use human-readable name so you could easily use it further)
-*Query*  | yes      | `query`                      | String                    | Query to export timeseries from VictoriaMetrics, query may contain any [timeseries selector](https://prometheus.io/docs/prometheus/latest/querying/basics/#time-series-selectors)
+*Query*  | yes      | `query`                      | String                    | Query to export data from VictoriaMetrics, query may contain any [PromQL selector](https://prometheus.io/docs/prometheus/latest/querying/basics/#querying-prometheus)
 *Aggregated metric name* | no | `aggregated_metric_name` | String              | The name that will be applied to query results that aggregate multiple metrics (for example increase() or rate() functions)
 *Collect since*     | yes | `days_to_backfill`     | Integer                   | Collect data starting N days ago
 *Query interval*    | yes | `interval`             | Integer                   | Query data every N seconds

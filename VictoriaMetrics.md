@@ -70,7 +70,8 @@ Created pipeline victoria_test
 Would you like to see the result data preview? [Y/n]: n
 ```
 
-```agent pipeline create -a
+```
+> agent pipeline create -a
 Choose source config (victoria_test):
 Pipeline ID (must be unique): victoria_pipeline
 Query to export data from VictoriaMetrics: {__name__!=""}

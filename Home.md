@@ -2,6 +2,7 @@
 
 * [Main concepts](#main-concepts])
 * [How to install](#how-to-install)
+* [How to upgrade](#how-to-upgrade)
 * [How to access the agent](#how-to-access-the-agent)
 * [Monitoring](#monitoring)
 * [Troubleshooting](#troubleshooting)
@@ -90,7 +91,7 @@ Standard requirement: 8vCPU 20Gb RAM
 _Note: if you're going to work with the agent using REST API, you need to forward the 80 port from the agent docker container to your host machine. To do that uncomment the `ports` paragraph in the docker-compose.yaml file for the agent service (either taken from the [Install using docker compose](https://github.com/anodot/daria/wiki#install-using-docker-compose) section or downloaded as a part of the agent.zip archive from [Install using the shell script](https://github.com/anodot/daria/wiki#install-using-the-shell-script)). You can change the target port form 8080 to any other port if needed_
 
 ### Install using the shell script
-1. Download [agent.zip](https://github.com/anodot/daria/files/4792396/agent.zip)
+1. Download [agent.zip](https://github.com/anodot/daria/files/5195890/agent.zip)
 2. Run `unzip agent.zip`
 3. Run `./agent.sh run`
 
@@ -116,24 +117,29 @@ services:
     restart: always
     environment:
       STREAMSETS_URL: 'http://dc:18630'
-      ANODOT_API_URL: 'https://api.anodot.com'
     stdin_open: true
     tty: true
     depends_on:
       - dc
-#    ports:
-#      - 8080:80
-
+    ports:
+      - 8080:80
     volumes:
       - sdc-data:/sdc-data
-      - agent-data:/usr/src/app/data
+
+  db:
+    image: postgres
+    restart: always
+    environment:
+      POSTGRES_USER: agent
+      POSTGRES_PASSWORD: agent
+      POSTGRES_DB: agent
+    volumes:
+      - /var/lib/postgresql/data
 
 volumes:
   sdc-data:
   agent-data:
 ```
-Change `ANODOT_API_URL` if you use a different environment (for example POC).
-
 Increase Java heap size in `SDC_JAVA_OPTS` if you plan to run a lot of pipelines.
 
 Make sure to provide persistent volumes to the agent. Persistent volumes will be used to recover from the server restart and resume pipeline work from the last offset.
@@ -176,6 +182,10 @@ To upgrade to the latest docker images you need to stop and remove current conta
 All pipelines will be automatically restarted after containers are recreated.
 
 ### Breaking compatibility
+- If you upgrade from version `<2.0.0`:
+    - Install a postgres database alongside the agent (refer to docker-compose or kubernetes installation instructions)
+    - Follow instructions below
+    - Execute `python src/scripts/migrate-to-db.py` before `agent pipeline update`
 - If you upgrade from version `<1.15.0` execute `agent destination` command before running `agent update`
 - If you upgrade from version `<1.6.0` kafka pipelines will be deprecated. Whey will still be running but you won't be able to update them.
 You will need to delete pipelines, delete sources and recreate them with the new config according to the documentation
@@ -183,7 +193,7 @@ You will need to delete pipelines, delete sources and recreate them with the new
 ### Script installation
 ```
 ./agent.sh upgrade
-agent update
+agent pipeline update
 ```
 
 ### Docker Compose installation
@@ -192,14 +202,19 @@ Execute the following commands in the directory where your `docker-compose.yml` 
 docker-compose pull
 docker-compose up -d
 docker exec -it anodot-agent bash
-agent update
+alembic upgrade head
+agent pipeline update
 ```
 
 ### Kubernetes installation
 1. Set version tag for **both** images
 2. Apply kubernetes config
 3. Attach to the agent container
-4. Execute command `agent update`
+4. Run
+```bash
+alembic upgrade head
+agent pipeline update
+```
 
 
 ## Monitoring

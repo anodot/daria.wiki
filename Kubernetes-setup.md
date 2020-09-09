@@ -1,3 +1,6 @@
+# TODO: add db container
+Please contact developers if you need to install with kubernetes
+
 ## StatefulSet with persistent volumes
 1. Create `PersistentVolume`
 ```yaml

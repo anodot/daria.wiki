@@ -1,5 +1,6 @@
 * [Home](https://github.com/anodot/daria/wiki)
 * [CLI refernce](https://github.com/anodot/daria/wiki/CLI-reference)
+* [API](https://github.com/anodot/daria/blob/master/agent/src/agent/api/docs/routes/index.md)
 * [Kubernetes setup](https://github.com/anodot/daria/wiki/Kubernetes-setup)
 * [Creating pipelines](https://github.com/anodot/daria/wiki/Creating-pipelines)
 * [Release notes](https://github.com/anodot/daria/wiki/Release-notes)

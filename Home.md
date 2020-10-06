@@ -80,6 +80,18 @@ agent pipeline info PIPELINE_ID
     3. Reset pipeline origin `agent pipeline reset PIPELINE_ID`
     4. Run pipeline again
 
+## Available integrations
+- Directory (Files) - `directory`
+- Elasticsearch - `elastic`
+- InfluxDB - `influx`
+- Kafka - `kafka`
+- MongoDB - `mongo`
+- MySQL - `mysql`
+- PostgreSQL - `postgres`
+- Sage - `sage`
+- Splunk - `splunk`
+- VictoriaMetrics - `victoria`
+
 ## Required machine resources
 Standard requirement: 8vCPU 20Gb RAM
 

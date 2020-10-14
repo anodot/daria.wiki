@@ -175,16 +175,18 @@ docker-compose up -d
 
 ### Docker Compose installation
 
-Attach to docker container with agent and that's all - you can use CLI
+Attach to docker container with the agent and run database migrations
 
 ```
 docker exec -it anodot-agent bash
+alembic upgrade head
 ```
 
 ### Kubernetes installation
 
 ```shell script
 kubectl exec -it streamsets-agent-0 -c agent bash
+alembic upgrade head
 ```
 
 Where `streamsets-agent-0` should be replaced with the actual pod name

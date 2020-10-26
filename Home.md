@@ -105,7 +105,7 @@ _Note: if you're going to work with the agent using REST API, you need to forwar
 ### Install using the shell script
 1. Download [agent.zip](https://github.com/anodot/daria/files/5195890/agent.zip)
 2. Run `unzip agent.zip`
-3. Run `./agent.sh run`
+3. Run `./agent.sh install`
 
 ### Install using `docker-compose`
 1. Here is the example of docker-compose config. Save it at as `docker-compose.yaml` to the destination folder:

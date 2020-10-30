@@ -3,12 +3,6 @@ Supported versions: MySQL 5.7+, MySQL 8.0+, PostgreSQL 9.4+
 ### System requirements
 4 CPU and 2.5 Gb RAM for 2000 records per second.
 
-### Data requirements
-* To query data from MySQL or PostgreSQL table it must have a unique auto-incremented ID column. Within a single metric, data should be both sorted by **ID** and **timestamp** in ASC way. ID column will be used as an offset to do pagination.
-* **timestamp** column should have timezone information or be stored in the UTC timezone. 
-
-To collect data, the agent periodically executes this query: `SELECT * FROM {table_name} WHERE {offset_column} > {offset} AND ({condition}) LIMIT {limit}`.
-
 ### Source CLI config
 
 * *Connection string* - format: `mysql://user@host:port/database`, `postgresql://user@host:port/database`
@@ -65,8 +59,11 @@ Property | Type | Description
 ### Pipeline CLI config
 
 * *Pipeline ID* - unique pipeline identifier (use a human-readable name so you could easily use it further)
-* *Table* - Table name. Also, this is added as dimension `table_name` to result
-* *Count records?* - to include the number of records as separate metric, default `No`
+* *Query* - query. Please always add `{TIMESTAMP_CONDITION}` constant to the where clause so agent can make queries based on timestamp 
+* *Delay*, minutes - default 0, how many time to wait until data is ready
+* *Interval*, seconds - how often to make a query
+* *Collect since (days ago)* - default 0
+* *Count records?* - to include the number of records as a separate metric, default `No`
 * *Value columns with target types* - key-value pairs separated with spaces, format `column_name:target_type column2_name:target_type`. Target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation)
 - *Timestamp column name*
 - *Timestamp column type* - default :code:`unix`
@@ -74,15 +71,8 @@ Property | Type | Description
     - `unix_ms` (unix timestamp in milliseconds)
     - `unix` (unix timestamp in seconds)
 * *Dimensions* - Names of columns delimited with spaces.
-* *Query interval*  - Amount of time to wait before executing the next query
 * (Advanced) *Additional properties* - additional properties with static values to pass to Anodot as dimensions.  Format - key1:value1 key2:value2 key3:value3
 * (Advanced) *Tags*. Format - key1:value1 key2:value2 key3:value3
-* *Limit* - records limit
-* *Unique ID column (must be auto-incremented)* - Column by agent does pagination (default - `id`)
-* *Collect since (days ago)* - When to pull data from (amount of days ago) - default from 3 days ago
-* (Advanced) *Condition* - Filtering condition
-
-Pipeline forms a query `SELECT * FROM {table_name} WHERE {timestamp_name or offset column} > {offset} AND ({condition}) LIMIT {limit}`.
 
 #### Example:
 
@@ -90,34 +80,32 @@ Pipeline forms a query `SELECT * FROM {table_name} WHERE {timestamp_name or offs
 > agent pipeline create
 Choose source config (test_mysql) [test_mysql]: 
 Pipeline ID (must be unique): test
-Table name: test
+Query: SELECT * FROM server_info WHERE Country="USA" AND {TIMESTAMP_CONDITION}
+Query interval (in seconds): 60 
+Collect since (days ago) [0]: 
+Delay (in minutes) [0]: 
+Timestamp property name [time]: 
+Timestamp property type (datetime, unix, unix_ms) [datetime]: 
 Count records? [y/N]: n
 Value columns with target types. Example - column:counter column2:gauge []: Clicks:gauge Impressions:gauge
-Timestamp column name: timestamp_unix
-Timestamp column type (datetime, unix, unix_ms) [unix]: 
 Dimensions [[]]: AdType Country
-Query interval (in seconds) [10]:
-Limit [1000]: 
-Unique ID column (must be auto-incremented) [id]: 
-Collect since (days ago) [3]: 
 Created pipeline test
 >
 > agent pipeline create -a
 Choose source config (test_mysql) [test_mysql]: 
 Pipeline ID (must be unique): test_a
-Table name: test
+Query: SELECT * FROM server_info WHERE Country="USA" AND {TIMESTAMP_CONDITION} 
+Query interval (in seconds): 60 
+Collect since (days ago) [0]: 
+Delay (in minutes) [0]: 
+Timestamp property name [time]: 
+Timestamp property type (datetime, unix, unix_ms) [datetime]: 
 Count records? [y/N]: y
 Value columns with target types. Example - column:counter column2:gauge []: Clicks:gauge Impressions:gauge
-Timestamp column name: timestamp_unix
-Timestamp column type (datetime, unix, unix_ms) [unix]: 
 Dimensions [[]]: AdType Country
 Query interval (in seconds) [10]:
 Additional properties []: key1:val1 key2:val2
 Tags []: key1:val1 key2:val2
-Limit [1000]: 
-Unique ID column (must be auto-incremented) [id]: 
-Collect since (days ago) [3]: 
-Condition: Country="USA"
 ```
 
 ### Pipeline File config
@@ -127,18 +115,16 @@ Property | Required | Property name in config file | Value type in config file |
 ---------|----------|------------------------------|---------------------------|------------
 *Source* | yes | source | String | Source config name
 *Pipeline ID* | yes | `pipeline_id` | String | Unique pipeline identifier (use human-readable name so you could easily use it further)
-*Table name* | yes | `table` | String | 
+*Query* | yes | `query` | String | Query. Please always add `{TIMESTAMP_CONDITION}` constant to the where clause so agent can make queries based on timestamp 
+*Collect since*     | yes | `days_to_backfill`     | Integer                   | Collect data starting N days ago
+*Query interval*    | yes | `interval`             | Integer                   | Query data every N seconds
+*Delay*             | no  | `delay`                | Integer                   | Collect data with a specified delay, e.g. the pipeline will retrieve data until `now -(minus) delay`, it will not fetch the latest data immediately
 *Values* | yes | `values` | object | Key-value pairs. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation). If `what` property is not static - instead of an actual target type specify a property name where the target type is stored
 *Count records?* | no | `count_records` | Bool | to include amount of records as separate metric, default `false`
 *Dimensions* | yes | `dimensions` | List of strings | Names of columns which will be used as dimensions, columns may be only string. These fields may be missing in a record
-*Query interval* | no | `queryInterval` | Int | Amount of time to wait before executing the next query,
 *Timestamp* | yes | `timestamp` | Object | Names of columns which will be used as dimensions, columns may be only string
 *Additional properties* | no | `properties` | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
 *Tags* | no | `tags` | Object with key-value pairs | Tags
-*Collect since (days ago)* | no | `initial_offset` | Integer | When to pull data from (amount of days ago) - default 3 days ago
-*Unique ID column (must be auto-incremented)* | yes | `offset_column` | String | Column by witch agent does pagination
-*Limit* | no | `limit` | Integer | Records limit in a query
-*Condition* | no | `condition` | String | Filtering condition
 
 When editing pipelines only `pipeline_id` is required.
 
@@ -159,7 +145,6 @@ All properties are required
   {
     "source": "test_mysql",
     "pipeline_id": "test_mysql_file_short",
-    "table": "test",
     "values": {"Clicks": "gauge","Impressions": "gauge"},
     "target_types": ["gauge", "gauge"],
     "dimensions": ["AdSize", "Country"],
@@ -167,12 +152,12 @@ All properties are required
       "type": "unix_ms",
       "name": "timestamp_unix_ms"
     },
-    "initial_offset": "3"
+    "interval": 86400,
+    "query": "SELECT * FROM test WHERE {TIMESTAMP_CONDITION} AND Country = 'USA'"
   },
   {
     "source": "test_mysql",
     "pipeline_id": "test_mysql_file_full",
-    "table": "test",
     "values": {"Clicks": "gauge","Impressions": "gauge"},
     "target_types": ["gauge", "gauge"],
     "count_records": true,
@@ -183,10 +168,8 @@ All properties are required
     },
     "properties": {"key1": "val1", "key2":  "val2"},
     "tags": {"key1": "val1", "key2":  "val2"},
-    "offset_column": "id",
-    "initial_offset": "0",
-    "limit": 500,
-    "condition": "Country = \"USA\""
+    "interval": 86400,
+    "query": "SELECT * FROM test WHERE {TIMESTAMP_CONDITION} AND Country = 'USA'"
   }
 ]
 ```

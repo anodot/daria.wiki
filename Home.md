@@ -202,7 +202,7 @@ All pipelines will be automatically restarted after containers are recreated.
     - Follow instructions below
     - Execute `python /usr/src/app/agent/src/scripts/migrate-to-db.py` before `agent pipeline update`
 - If you upgrade from version `<1.15.0` execute `agent destination` command before running `agent update`
-- If you upgrade from version `<1.6.0` kafka pipelines will be deprecated. Whey will still be running but you won't be able to update them.
+- If you upgrade from version `<1.6.0` kafka pipelines will be deprecated. They will still be running but you won't be able to update them.
 You will need to delete pipelines, delete sources and recreate them with the new config according to the documentation
 
 ### Script installation

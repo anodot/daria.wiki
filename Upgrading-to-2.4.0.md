@@ -1,4 +1,4 @@
-- When upgrading from a version `> 2.0.0`:
+- When upgrading from a version `> 2.0.1`:
     - Run docker exec -i `anodot-agent alembic upgrade head`
     - Run docker exec -i `anodot-agent python src/agent/scripts/upgrade/2.4.0-create_default_streamsets.py`
 - When upgrading from a version `< 2.0.0`:

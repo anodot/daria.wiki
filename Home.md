@@ -197,7 +197,7 @@ All pipelines will be automatically restarted after containers are recreated.
 
 ### Breaking compatibility
 - If you upgrade from version `<2.0.0`:
-    - It is recommended to upgrade to 1.18.3 first 
+    - It is recommended to upgrade to 1.18.1 first 
     - Install a postgres database alongside the agent (refer to docker-compose or kubernetes installation instructions)
     - Follow instructions below
     - Execute `python /usr/src/app/agent/src/scripts/migrate-to-db.py` before `agent pipeline update`

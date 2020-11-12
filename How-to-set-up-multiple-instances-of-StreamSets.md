@@ -31,4 +31,4 @@ volumes:
 
 You have to do these steps for every new StreamSets instance.
 
-If you have more than one StreamSets added to the agent, it will automatically create pipelines in different instances so that the load is balanced between them.
+If you have more than one StreamSets added to the agent, it will automatically create new pipelines in different instances so that the load is balanced between them.

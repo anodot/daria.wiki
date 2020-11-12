@@ -30,4 +30,5 @@ volumes:
 4. In the agent docker container run `agent streamsets add`, enter the URL of the StreamSets you created previously and specify the port 18630, e.g. `http://streamsets-2:18630` (_you can forward any port to the StreamSets container port 18630_); keep user and pass default values if you didn't change it in StreamSets.
 
 You have to do these steps for every new StreamSets instance.
+
 If you have more than one StreamSets added to the agent, it will automatically create pipelines in different instances so that the load is balanced between them.

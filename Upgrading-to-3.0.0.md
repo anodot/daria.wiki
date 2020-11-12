@@ -1,6 +1,6 @@
 - When upgrading from a version `> 2.0.1`:
-    - Run docker exec -i `anodot-agent alembic upgrade head`
-    - Run docker exec -i `anodot-agent python src/agent/scripts/upgrade/2.4.0-create_default_streamsets.py`
+    - Run `docker exec -i anodot-agent alembic upgrade head`
+    - Run `docker exec -i anodot-agent python src/agent/scripts/upgrade/2.4.0-create_default_streamsets.py`
 - When upgrading from a version `< 2.0.0`:
     - Upgrade to the 1.18.1 first
     - Install a postgres database alongside the agent (refer to the docker-compose or kubernetes installation instructions)

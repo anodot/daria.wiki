@@ -45,7 +45,7 @@ StreamSets instance added to the agent
 ```
 
 Here's the diagram of how StreamSets, agent and Anodot communicate
-![](https://raw.githubusercontent.com/anodot/daria/2af7046c2f873888822463d88a6430322ab3aa35/docs/img/streamsets_diagram.jpg)
+![](https://raw.githubusercontent.com/anodot/daria/0cda8e5ab43eb3a41200cdafe6ad2807028fcd34/docs/img/streamsets_diagram.png)
 
 You have to do these steps for every new StreamSets instance.
 

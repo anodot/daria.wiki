@@ -32,7 +32,7 @@ volumes:
   - in the agent docker container run `agent streamsets add`:
   - enter the URL of the StreamSets you created and specify port 18630 (_you can forward any port to the StreamSets in the container_)
   - keep user and pass default values if you didn't change it in StreamSets
-  - enter the agent URL via which StreamSets can access agent
+  - enter the agent URL via which StreamSets can access the agent
 
 Example:
 ```

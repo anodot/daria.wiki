@@ -44,6 +44,9 @@ Agent external URL [http://anodot-agent]: http://anodot-agent:8080
 StreamSets instance added to the agent
 ```
 
+Here's the diagram of how StreamSets, agent and Anodot communicate
+![](https://raw.githubusercontent.com/anodot/daria/1b3e6726d810cd08792c51a7e948f7ac46137350/docs/img/streamsets_diagram.png)
+
 You have to do these steps for every new StreamSets instance.
 
 If you have more than one StreamSets added to the agent, the agent will automatically create new pipelines in different instances so that the load is balanced between them.

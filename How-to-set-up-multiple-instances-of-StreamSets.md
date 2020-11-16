@@ -2,7 +2,7 @@ If you want to run pipelines on multiple instances of StreamSets you must have a
 - docker;
 - docker-compose;
 - access to `https://app.anodot.com` or a specific subdomain where your account is created;
-- access to the agent container by the URL that is set in the AGENT_URL env variable, see docker-compose.yaml below;
+- access to the agent container by the URL (you'll specify it when adding a StreamSets instance to the agent);
 - a URL that is accessible to the agent on port 18630.
 
 When the requirements above are satisfied, follow these steps:
@@ -21,7 +21,6 @@ services:
     environment:
       SDC_JAVA_OPTS: "${SDC_JAVA_OPTS} -Xmx10240m -Xms10240m -server"
       SDC_CONF_RUNNER_THREAD_POOL_SIZE: "2000"
-      # AGENT_URL: "http://anodot-agent"
     volumes:
       - sdc-data:/data
 

@@ -28,7 +28,7 @@ volumes:
   sdc-data:
 ```
 3. Run `docker-compose up -d` from the directory where that file is located.
-4. In the agent docker container run `agent streamsets add`, enter the URL of the StreamSets you created and specify the port 18630, e.g. `http://streamsets-2:18630` (_you can forward any port to the StreamSets container port 18630_); keep user and pass default values if you didn't change it in StreamSets.
+4. In the agent docker container run `agent streamsets add`, enter the URL of the StreamSets you created and specify port 18630, e.g. `http://streamsets-2:18630` (_you can forward any port to the StreamSets container port 18630_); keep user and pass default values if you didn't change it in StreamSets.
 
 You have to do these steps for every new StreamSets instance.
 

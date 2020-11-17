@@ -2,7 +2,7 @@ If you want to run pipelines on multiple instances of StreamSets you must have a
 - docker;
 - docker-compose;
 - access to `https://app.anodot.com` or a specific subdomain where your account is created;
-- access to the agent container by URL (you'll specify it when adding a StreamSets instance to the agent);
+- access to the agent container by a URL;
 - a URL that is accessible to the agent on port 18630.
 
 When the requirements above are satisfied, follow these steps:

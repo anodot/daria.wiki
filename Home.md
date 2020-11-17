@@ -4,6 +4,7 @@
 * [How to install](#how-to-install)
 * [How to upgrade](#how-to-upgrade)
 * [How to access the agent](#how-to-access-the-agent)
+* [How to set up multiple instances of StreamSets](https://github.com/anodot/daria/wiki/How-to-set-up-multiple-instances-of-StreamSets)
 * [Monitoring](#monitoring)
 * [Troubleshooting](#troubleshooting)
 

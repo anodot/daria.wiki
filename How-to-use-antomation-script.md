@@ -12,7 +12,7 @@ After doing these steps you can run the script using a command
 When you run the script for the first time, it will create the `checksums` directory in the `ANTOMATION_WORKDIR` where checksums of all files will be saved. Thus, when you run the script multiple times, only sources and pipelines, whose configs changed, will be updated
 
 
-Example:
+###Example
 
 ```
 cd /opt/agent/

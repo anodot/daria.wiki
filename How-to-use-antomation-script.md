@@ -6,7 +6,7 @@ In order to use this script you need to:
 3. In the agent docker-compose file bind the created directory to a directory in the container (see the `volume` section in the example docker-compose file)
 4. Set absolute path to the bound directory in the `ANTOMATION_WORKDIR` environment variable (see the `environment` section in the example docker-compose file)
 
-After doing these steps you can run the script using a command
+After doing these steps you can run the script using the command
 
 `python /usr/src/app/src/agent/scripts/antomation/populate_sources_and_pipelines.py`
 

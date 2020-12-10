@@ -1,4 +1,4 @@
-The script `populate_sources_and_pipelines.py` (usually it's located in the `/usr/src/app/src/agent/scripts/antomation/` directory) automatically creates or updates sources and pipelines using config files that are located in `sources` and `pipelines` directories.
+The script `populate_sources_and_pipelines.py` (it's located in the `/usr/src/app/src/agent/scripts/antomation/` directory) automatically creates or updates sources and pipelines using config files that are located in `sources` and `pipelines` directories.
 
 In order to use this script you need to:
 1. Create a main directory with `sources` and `pipelines` subdirectories anywhere on your system

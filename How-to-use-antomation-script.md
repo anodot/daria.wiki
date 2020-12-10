@@ -20,6 +20,8 @@ mkdir antomation
 cd antomation
 mkdir sources
 mkdir pipelines
+cp /some/path/to/sources/* /opt/agent/antomation/sources/
+cp /some/path/to/pipelines/* /opt/agent/antomation/pipelines/
 ```
 
 Example of a configuration in a docker-compose file:

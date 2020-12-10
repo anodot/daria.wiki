@@ -9,10 +9,20 @@ In order to use this script you need to:
 After doing these steps you can run the script using a command
 `python /usr/src/app/src/agent/scripts/antomation/populate_sources_and_pipelines.py`.
 
-When you run the script for the first time, it will create `checksums` directory in the `ANTOMATION_WORKDIR` where checksums of all files will be saved. Thus, when you run the script multiple times, only sources and pipelines, whose configs changed, will be updated
+When you run the script for the first time, it will create the `checksums` directory in the `ANTOMATION_WORKDIR` where checksums of all files will be saved. Thus, when you run the script multiple times, only sources and pipelines, whose configs changed, will be updated
 
 
-Example docker-compose agent config:
+Example:
+
+```
+cd /opt/agent/
+mkdir antomation
+cd antomation
+mkdir sources
+mkdir pipelines
+```
+
+Example of a configuration in a docker-compose file:
 ```
 agent:
     # ... other settings ...

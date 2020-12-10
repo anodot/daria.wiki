@@ -8,7 +8,8 @@ In order to use this script you need to:
 
 After doing these steps you can run the script using a command
 
-`python /usr/src/app/src/agent/scripts/antomation/populate_sources_and_pipelines.py`.
+`python /usr/src/app/src/agent/scripts/antomation/populate_sources_and_pipelines.py`
+
 
 When you run the script for the first time, it will create the `checksums` directory in the `ANTOMATION_WORKDIR` where checksums of all files will be saved. Thus, when you run the script multiple times, only sources and pipelines, whose configs changed, will be updated
 

@@ -4,6 +4,7 @@
 * [How to install](#how-to-install)
 * [How to upgrade](#how-to-upgrade)
 * [How to access the agent](#how-to-access-the-agent)
+* [How to set up multiple instances of StreamSets](https://github.com/anodot/daria/wiki/How-to-set-up-multiple-instances-of-StreamSets)
 * [Monitoring](#monitoring)
 * [Troubleshooting](#troubleshooting)
 
@@ -196,13 +197,19 @@ To upgrade to the latest docker images you need to stop and remove current conta
 All pipelines will be automatically restarted after containers are recreated.
 
 ### Breaking compatibility
-- If you upgrade from version `<2.0.0`:
-    - It is recommended to upgrade to 1.18.3 first 
-    - Install a postgres database alongside the agent (refer to docker-compose or kubernetes installation instructions)
-    - Follow instructions below
-    - Execute `python /usr/src/app/agent/src/scripts/migrate-to-db.py` before `agent pipeline update`
-- If you upgrade from version `<1.15.0` execute `agent destination` command before running `agent update`
-- If you upgrade from version `<1.6.0` kafka pipelines will be deprecated. Whey will still be running but you won't be able to update them.
+- When upgrading from a version `>2.0.1`:
+    - Run `docker exec -i anodot-agent alembic upgrade head`
+    - Run `docker exec -i anodot-agent python src/agent/scripts/upgrade/3.0.0-create_default_streamsets.py`
+    - Run `docker exec -i anodot-agent agent pipeline update`
+- When upgrading from a version `<2.0.0`:
+    - Upgrade to the 1.18.1 first
+    - Install a postgres database alongside the agent (refer to the docker-compose or kubernetes installation instructions)
+    - Run `docker exec -i anodot-agent alembic upgrade head`
+    - Run `docker exec -i anodot-agent python src/agent/scripts/migrate-to-db.py`
+    - Run `docker exec -i anodot-agent python src/agent/scripts/upgrade/3.0.0-create_default_streamsets.py`
+    - Run `docker exec -i anodot-agent agent pipeline update`
+- If you upgrade from a version `<1.15.0` execute `agent destination` command before running `agent update`
+- If you upgrade from a version `<1.6.0` kafka pipelines will be deprecated. They will still be running but you won't be able to update them.
 You will need to delete pipelines, delete sources and recreate them with the new config according to the documentation
 
 ### Script installation

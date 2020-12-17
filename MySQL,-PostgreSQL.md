@@ -10,7 +10,7 @@ Supported versions: MySQL 5.7+, MySQL 8.0+, PostgreSQL 9.4+
 * *Password*
 
 #### Example:
-
+- no password
 ```
 > agent source create
 Choose source (influx, kafka, mongo, mysql): mysql
@@ -18,6 +18,16 @@ Enter unique name for this source config: mysql_source
 Connection string: mysql://root@mysql:3306/test
 Username []: 
 Password []:
+Source config created
+```
+- use password (**do not specify username in the connection string**)
+```
+> agent source create
+Choose source (influx, kafka, mongo, mysql): mysql
+Enter unique name for this source config: mysql_source
+Connection string: mysql://mysql:3306/test
+Username []: root
+Password []: password
 Source config created
 ```
 
@@ -43,6 +53,7 @@ Property | Type | Description
 
 
 #### Example
+- No password
 ```json
 {
   "name": "mysql_source",
@@ -52,6 +63,19 @@ Property | Type | Description
     "hikariConfigBean.username": "",
     "hikariConfigBean.password": "",
     "hikariConfigBean.useCredentials": false
+  }
+}
+```
+- use password (**do not specify username in the connection string**)
+```json
+{
+  "name": "mysql_source",
+  "type": "mysql",
+  "config": {
+    "connection_string": "mysql://mysql:3306/test",
+    "hikariConfigBean.username": "root",
+    "hikariConfigBean.password": "password",
+    "hikariConfigBean.useCredentials": true
   }
 }
 ```

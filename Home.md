@@ -119,7 +119,7 @@ services:
     restart: on-failure
     container_name: anodot-sdc
     environment:
-      SDC_JAVA_OPTS: "${SDC_JAVA_OPTS} -Xmx1024m -Xms1024m -server"
+      SDC_JAVA_OPTS: "${SDC_JAVA_OPTS} -Xmx4096m -Xms4096m -server"
     volumes:
       - sdc-data:/data
 

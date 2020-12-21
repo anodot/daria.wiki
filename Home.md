@@ -4,6 +4,7 @@
 * [How to install](#how-to-install)
 * [How to upgrade](#how-to-upgrade)
 * [How to access the agent](#how-to-access-the-agent)
+* [Basic flow](#basic-flow)
 * [How to set up multiple instances of StreamSets](https://github.com/anodot/daria/wiki/How-to-set-up-multiple-instances-of-StreamSets)
 * [Monitoring](#monitoring)
 * [Troubleshooting](#troubleshooting)
@@ -26,60 +27,6 @@
 3. Values are converted to floating point numbers
 4. Timestamps are converted to UNIX timestamp in seconds
 
-### Basic flow
-
-1. Create a destination.
-
-```
-> agent destination
-Use proxy for connecting to Anodot? [y/N]: y
-Proxy uri: http://squid:3181
-Proxy username []:
-Proxy password []:
-Destination url [https://api.anodot.com]:
-Anodot data collection token: tokenhere
-Anodot access key []: apikey
-Destination configured
-```
-You can connect to Anodot application using a proxy. To do that, specify proxy uri, username and password.
-
-Destination url is a url of an Anodot application where all data will be transferred.
-
-To get Anodot data collection token, open your Anodot account, go to Settings > API tokens > Data Collection > Copy.
-
-For directory pipelines you will need to use Anodot access key. Please follow the [instructions](https://support.anodot.com/hc/en-us/articles/360002631114-Token-Management-#AccessKeys) to get it.
-
-After the destination is created you can check the Monitoring pipeline is running and monitoring data is being passed to Anodot
-
-2. Create a source
-
-```
-agent source create
-```
-
-3. Create a pipeline
-
-```
-agent pipeline create
-```
-
-4. Run the pipeline
-
-```
-agent pipeline start PIPELINE_ID
-```
-
-5. Check pipeline status
-
-```
-agent pipeline info PIPELINE_ID
-```
-
-6. If errors occur - check the troubleshooting section
-    1. Fix errors
-    2. Stop the pipeline `agent pipeline stop PIPELINE_ID`
-    3. Reset pipeline origin `agent pipeline reset PIPELINE_ID`
-    4. Run pipeline again
 
 ## Available integrations
 - Directory (Files) - `directory`
@@ -94,7 +41,7 @@ agent pipeline info PIPELINE_ID
 - VictoriaMetrics - `victoria`
 
 ## Required machine resources
-Standard requirement: 8vCPU 20Gb RAM
+Standard requirement: 8vCPU 12 RAM
 
 ## How to install
 #### Prerequisites
@@ -237,6 +184,71 @@ agent pipeline update
 alembic upgrade head
 agent pipeline update
 ```
+
+### Basic flow
+
+1. Add a streamsets instance
+```
+root@agent:/usr/src/app# agent streamsets add
+Enter streamsets url: http://dc:18630
+Username [admin]: 
+Password [admin]: 
+Agent external URL [http://anodot-agent]: 
+```
+
+2. Create a destination.
+
+```
+> agent destination
+Use proxy for connecting to Anodot? [y/N]: y
+Proxy uri: http://squid:3181
+Proxy username []:
+Proxy password []:
+Destination url [https://api.anodot.com]: https://api.anodot.com
+Anodot data collection token: tokenhere
+Anodot access key: apikey
+Destination configured
+```
+You can connect to Anodot application using a proxy. To do that, specify proxy uri, username and password.
+
+Destination url is a url of an Anodot application where all data will be transferred.
+
+To get Anodot data collection token, open your Anodot account, go to Settings > API tokens > Data Collection > Copy.
+
+Add Anodot access key. Please follow the [instructions](https://support.anodot.com/hc/en-us/articles/360002631114-Token-Management-#AccessKeys) to get it.
+
+After the destination is created you can check the Monitoring pipeline is running and monitoring data is being passed to Anodot
+
+3. Create a source
+
+```
+agent source create
+```
+
+4. Create a pipeline
+
+```
+agent pipeline create
+```
+
+5. Run the pipeline
+
+```
+agent pipeline start PIPELINE_ID
+```
+
+6. Check pipeline status
+
+```
+agent pipeline info PIPELINE_ID
+```
+
+7. If errors occur - check the troubleshooting section
+    1. Fix errors
+    2. Stop the pipeline `agent pipeline stop PIPELINE_ID`
+    3. Reset pipeline origin `agent pipeline reset PIPELINE_ID`
+    4. Run pipeline again
+
 
 
 ## Monitoring

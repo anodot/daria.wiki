@@ -27,5 +27,9 @@ Suggested alerts:
 * pipeline_outgoing_records drop and no data
 
 
+### How to disable sending metrics
+Set an environmental variable `MONITORING_SEND_TO_CLIENT=false` for the agent container
+
+
 ### Monitoring the agent with Prometheus
 You can add the agent as a target for Prometheus. Metric are available on http://<agent-host>/metrics

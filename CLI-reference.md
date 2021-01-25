@@ -1,4 +1,10 @@
 * [Destination](#destination)
+* [Streamsets](#streamsets)
+  * [Create streamsets](#1-create-streamsets)
+  * [Edit streamsets](2-edit-streamsets)
+  * [List all streamsets](#3-list-all-streamsets)
+  * [Delete streamsets](#4-delete-streamsets)
+  * [Balance pipelines between streamsets](#5-balance-pipelines-between-streamsets)
 * [Source](#source)
     * [Create source](#1-create-source)
     * [Edit source](2-edit-source)
@@ -16,7 +22,8 @@
     * [Stop pipeline](#9-stop-pipeline)
     * [Force stop pipeline](#10-force-stop-pipeline)
     * [Destination logs](#11-destination-logs)
-* [Update](#update)
+    * [Update pipeline](#12-update-pipeline)
+    * [Force delete pipeline](#13-force-delete-pipeline)
 
 
 ## Destination
@@ -32,12 +39,13 @@ Example:
 
 ```
 > agent destination
-Anodot data collection token: tokenhere
 Use proxy for connecting to Anodot? [y/N]: y
 Proxy uri: http://squid:3181
 Proxy username []:
 Proxy password []:
-Anodot access key []: apikey
+Destination url [https://app.anodot.com]:
+Anodot api data collection token: tokenhere
+Anodot access key: apikey
 Destination configured
 ```
 
@@ -49,9 +57,59 @@ Destination configured
 - `--proxy-user` TEXT
 - `--proxy-password` TEXT
 
+
+## Streamsets
+
+Streamsets is an engine which runs pipelines.
+You can install multiple streamsets instances on different hosts and they will be used by the agent to run pipelines
+
+
+
+### 1. Add streamsets
+```
+agent streamsets add [OPTIONS]
+```
+**Options**:
+- `--url` TEXT
+- `--username` TEXT
+- `--password` TEXT
+- `--agent-ext-url` TEXT
+
+
+### 2. Edit streamsets
+```
+agent streamsets edit [OPTIONS] URL
+```
+**Arguments**: `URL` - streamsets url, required argument
+
+
+### 3. List all streamsets
+```
+agent streamsets list
+```
+
+
+### 4. Delete streamsets
+```
+agent streamsets delete URL
+```
+
+**Arguments**: `URL` - streamsets url, required argument
+
+
+### 5. Balance pipelines between streamsets
+Splits existing pipelines evenly between all streamsets so every streamsets instance runs the same number of pipelines 
+
+```
+agent streamsets balance
+```
+
+***
+
+
 ## Source
 
-Data sources management. Available types: `mongo`, `kafka`, `influx`
+Data sources management
 
 
 ### 1. Create source
@@ -190,8 +248,18 @@ agent pipeline destination-logs [OPTIONS] PIPELINE_ID
 - `--enable / --disable`
 
 
-## Update
-Run this command after updating the images. It recreates all pipelines to apply changes
+### 12. Update pipeline
+Recreates a pipeline with existing configuration
 ```
-agent update
+agent pipeline update PIPELINE_ID
 ```
+**Arguments**: `PIPELINE_ID ` - pipeline id, required argument
+
+
+### 13. Force delete pipeline
+Delete everything about pipeline if safe delete failed
+
+```
+agent pipeline force-delete PIPELINE_ID
+```
+**Arguments**: `PIPELINE_ID ` - pipeline id, required argument

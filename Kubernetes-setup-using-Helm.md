@@ -1,3 +1,4 @@
+**Supported helm version**: helm2
 
 1. Install PostgreSQL database
 
@@ -49,8 +50,6 @@ env:
 - name: AGENT_DB_PASSWORD
   value: 'postgres'
 - name: AGENT_DB
-  value: 'agent'
-- name: HOSTNAME
   value: 'agent'
 
 ```

@@ -190,7 +190,8 @@ When editing pipelines only `pipeline_id` is required.
 
 **Advanced**:
 ```json
-{
+[
+  {
     "source": "test_influx",
     "pipeline_id": "test_influx_file_full",
     "measurement_name": "cpu_test",
@@ -201,9 +202,10 @@ When editing pipelines only `pipeline_id` is required.
     },
     "target_type": "gauge",
     "properties": {"key1": "value1", "key2": "value2", "key3": "value3"},
-    "tags": {"key1": "value1", "key2": "value2", "key3": "value3"},
+    "tags": {"key1": ["value1"], "key2": ["value2"], "key3": ["value3"]},
     "delay": "10m",
     "interval": "300",
     "filtering": "zone == 'GF'"
   }
+]
 ```

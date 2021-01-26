@@ -97,7 +97,7 @@ Property | Type | Description
 * *Dimensions* - Names of columns delimited with spaces.
 * (Advanced) *Additional properties* - additional properties with static values to pass to Anodot as dimensions.  Format - key1:value1 key2:value2 key3:value3
 * (Advanced) *Tags*. Format - key1:value1 key2:value2 key3:value3
-* (Advanced) *Use schema* - should the pipeline use schema to send metrics to Anodot
+* (Advanced) *Use schema* - should the pipeline use schema to send metrics to Anodot. Default - true
 
 #### Example:
 

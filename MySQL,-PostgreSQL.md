@@ -97,7 +97,7 @@ Property | Type | Description
 * *Dimensions* - Names of columns delimited with spaces.
 * (Advanced) *Additional properties* - additional properties with static values to pass to Anodot as dimensions.  Format - key1:value1 key2:value2 key3:value3
 * (Advanced) *Tags*. Format - key1:value1 key2:value2 key3:value3
-* (Advanced) *Use schema* - send metrics using Anodot schema or use older protocol
+* (Advanced) *Use schema* - should the pipeline use schema to send metrics to Anodot
 
 #### Example:
 
@@ -151,6 +151,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Timestamp* | yes | `timestamp` | Object | Names of columns which will be used as dimensions, columns may be only string
 *Additional properties* | no | `properties` | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
 *Tags* | no | `tags` | Object with key-value pairs | Tags
+*Use schema* | no | `use_schema` | Boolean | Should the pipeline use schema to send metrics to Anodot. Default - true
 
 When editing pipelines only `pipeline_id` is required.
 
@@ -179,7 +180,8 @@ All properties are required
       "name": "timestamp_unix_ms"
     },
     "interval": 86400,
-    "query": "SELECT * FROM test WHERE {TIMESTAMP_CONDITION} AND Country = 'USA'"
+    "query": "SELECT * FROM test WHERE {TIMESTAMP_CONDITION} AND Country = 'USA'",
+    "use_schema": true
   },
   {
     "source": "test_mysql",

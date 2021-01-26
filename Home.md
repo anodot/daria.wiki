@@ -146,14 +146,14 @@ All pipelines will be automatically restarted after containers are recreated.
 ### Breaking compatibility
 - When upgrading from a version `>2.0.1`:
     - Run `docker exec -i anodot-agent alembic upgrade head`
-    - Run `docker exec -i anodot-agent python src/agent/scripts/upgrade/3.0.0-create_default_streamsets.py`
+    - Sequentially run scripts from `src/agent/scripts/upgrade/` directory using the command `docker exec -i anodot-agent python src/agent/scripts/upgrade/<script_name>` (don't run scripts which version is less or equal your current agent version)
     - Run `docker exec -i anodot-agent agent pipeline update`
 - When upgrading from a version `<2.0.0`:
     - Upgrade to the 1.18.1 first
     - Install a postgres database alongside the agent (refer to the docker-compose or kubernetes installation instructions)
     - Run `docker exec -i anodot-agent alembic upgrade head`
     - Run `docker exec -i anodot-agent python src/agent/scripts/migrate-to-db.py`
-    - Run `docker exec -i anodot-agent python src/agent/scripts/upgrade/3.0.0-create_default_streamsets.py`
+    - Sequentially run scripts from `src/agent/scripts/upgrade/` directory using the command `docker exec -i anodot-agent python src/agent/scripts/upgrade/<script_name>` (don't run scripts which version is less or equal your current agent version)
     - Run `docker exec -i anodot-agent agent pipeline update`
 - If you upgrade from a version `<1.15.0` execute `agent destination` command before running `agent update`
 - If you upgrade from a version `<1.6.0` kafka pipelines will be deprecated. They will still be running but you won't be able to update them.

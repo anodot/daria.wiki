@@ -97,6 +97,7 @@ Property | Type | Description
 * *Dimensions* - Names of columns delimited with spaces.
 * (Advanced) *Additional properties* - additional properties with static values to pass to Anodot as dimensions.  Format - key1:value1 key2:value2 key3:value3
 * (Advanced) *Tags*. Format - key1:value1 key2:value2 key3:value3
+* (Advanced) *Use schema* - send metrics using Anodot schema or use older protocol
 
 #### Example:
 
@@ -130,6 +131,7 @@ Dimensions [[]]: AdType Country
 Query interval (in seconds) [10]:
 Additional properties []: key1:val1 key2:val2
 Tags []: key1:val1 key2:val2
+Use schema? [Y/n]: y
 ```
 
 ### Pipeline File config

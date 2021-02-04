@@ -8,7 +8,7 @@
 * [Data formats (JSON, CSV, AVRO, LOG)](https://github.com/anodot/daria/wiki/Data-formats-(JSON,-CSV,-AVRO,-LOG))
 * [How to parse logs with grok patterns](https://github.com/anodot/daria/wiki/Parsing-log-messages-with-grok-patterns)
 * [Automated pipelines creation](https://github.com/anodot/daria/wiki/Automated-pipelines-creation)
-* Inteegrations
+* Integrations
     * [Directory (Files)](https://github.com/anodot/daria/wiki/Directory-(Files))
     * Elasticsearch
         * [Elasticsearch](https://github.com/anodot/daria/wiki/Elasticsearch)

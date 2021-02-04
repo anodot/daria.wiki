@@ -34,7 +34,8 @@ Result:
 
 ## Set dimensions by applying a function to a value
 
-Another option is to specify a resulting dimension name and the function which result will be set into this dimension. Example:
+Another option is to specify a resulting dimension name and the function which result will be set into this dimension.
+
 Input data:
 ```json
 [
@@ -46,3 +47,13 @@ Transformation:
 title,"str:regExCapture(name, '(.+)\\s-\\s(.+)\\s-\\s(.+)', 2)"
 ```
 This code means that the dimension `title` will be created (if it doesn't exist), and the function regExCapture() will be applied to the field `name` and the second match, which is `memory.consumption`, will be set to the `title` dimension
+
+Result:
+```json
+[
+  {
+    "properties": {"name": "host01 - memory.consumption - avg.day", "title": "memory.consumption", "what": "value"},
+    "value": 3438.5
+  }
+]
+```

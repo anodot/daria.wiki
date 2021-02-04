@@ -37,4 +37,4 @@ To specify negation wrap expression in parentheses and put `!` in the beginning
 ```
 
 # Transformations
-See [Transofmrations](https://github.com/anodot/daria/wiki/Transformations) page
+See [transofmrations](https://github.com/anodot/daria/wiki/Transformations) page

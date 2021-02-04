@@ -35,3 +35,6 @@ To specify negation wrap expression in parentheses and put `!` in the beginning
 ```
 "status" == "success" && !("info/type" matches "[a-z]+")
 ```
+
+# Transformations
+See [Transofmrations](https://github.com/anodot/daria/wiki/Transformations) page

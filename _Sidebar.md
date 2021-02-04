@@ -24,6 +24,7 @@
     * [How to configure](https://github.com/anodot/daria/wiki/Splunk.-Configuration-steps)
     * [Config list](https://github.com/anodot/daria/wiki/Splunk)
 * [VictoriaMetrics](https://github.com/anodot/daria/wiki/VictoriaMetrics)
+* [Zabbix](https://github.com/anodot/daria/wiki/Zabbix)
 * [Data formats (JSON, CSV, AVRO, LOG)](https://github.com/anodot/daria/wiki/Data-formats-(JSON,-CSV,-AVRO,-LOG))
 * [How to parse logs with grok patterns](https://github.com/anodot/daria/wiki/Parsing-log-messages-with-grok-patterns)
 * [Automated pipelines creation](https://github.com/anodot/daria/wiki/Automated-pipelines-creation)

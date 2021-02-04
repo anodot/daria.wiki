@@ -205,7 +205,7 @@ Would you like to see the result data preview? [Y/n]: n
 }
 ```
 
-Pipeline with the name `zabbix` was created, it will use the query from the `query.json` file, it will fetch only the data that was added to Zabbix after the pipeline was created as we specified `Collect since: 0`. It will fetch data every 5 minutes for the last 5 mins (300 sec). Value for every measurement will be taken from the `value` field, and the measurement name will be taken from `what` field, as we specified `value:what`. But as this field does not exist in the original data, we created a transform file.
+Pipeline with the name `zabbix` was created, it will use the query from the `query.json` file. It will fetch data in batches of 5 minutes (300 sec). Value for every measurement will be taken from the history `value` field, and the measurement name will be taken from the `what` field, as we specified `value:what`. But as this field does not exist in the original data, we created a transform file.
 
 *transform.csv*
 ```

@@ -219,7 +219,7 @@ The first line means the field named `content-provider` will be added to the ori
 So now we have the field named `what`, and the measurement name will be taken from it according to `Measurement properties names. Example -  property:measure property2:measure2 []: value:what`
 
 The resulting data that will be sent to Anodot will look like this:
-``` `
+```
 {
     "timestamp": 1612427672,
     "properties": {

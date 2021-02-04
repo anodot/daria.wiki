@@ -1,5 +1,3 @@
-# Transformations
-
 All transformations are specified in a CSV file. In each row, you specify a result dimension, value, and condition. Rules are applied in the order they appear in the file.
 
 ### Example:

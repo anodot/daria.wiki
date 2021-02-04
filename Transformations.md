@@ -1,3 +1,5 @@
+## Set a dimension depending on a condition
+
 All transformations are specified in a CSV file. In each row, you specify a result dimension, value, and condition. Rules are applied in the order they appear in the file.
 
 ### Example:
@@ -29,3 +31,18 @@ Result:
   }
 ]
 ```
+
+## Set a dimension by applying a function to a value
+
+Another option is to specify a resulting dimension name and the function which result will be set into this dimension. Example:
+Input data:
+```json
+[
+  {"name": "host01 - memory.consumption - avg.day", "value": 3438.5},
+]
+```
+Transformation:
+```
+title,"str:regExCapture(name, '(.+)\\s-\\s(.+)\\s-\\s(.+)', 2)"
+```
+This code means that the dimension `title` will be created (if it doesn't exist), and the function regExCapture() will be applied to the field `name` and the second match, which is `memory.consumption`, will be set to the `title` dimension

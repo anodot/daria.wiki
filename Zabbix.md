@@ -170,7 +170,7 @@ Example of the history data:
 ```
 
 Requirements:
-- the `name` field contains `content provider`, `measurement name` and `service provider` separated by dashes. So measurement name and dimensions should be extracted from this field. Measurement name is on position 2, the rest are dimensions
+- the `name` field contains `content provider`, `measurement name` and `service provider` separated by dashes. So measurement name and dimensions should be extracted from this field. Measurement name is at position 2, the rest are dimensions
 - `server` dimension should be taken from the `host` field of `hosts`
 
 ```query.json

@@ -1,0 +1,135 @@
+### Source config
+
+- *URL* - the URL of the Zabbix server in format scheme://host:port
+- *Zabbix user* - user name to authenticate on the Zabbix server
+- *Zabbix password* - password to authenticate on the Zabbix server
+- (advanced) *Query timeout* - How much time to wait until for the response from Zabbix server when querying data. Default - 300 sec
+
+#### Example:
+
+```
+> agent source create -a
+Choose source (mongo, kafka, ... zabbix): zabbix
+Enter unique name for this source config: zabbix_source
+Zabbix URL []: http://zabbix-web:8080
+Zabbix username []: Admin
+Zabbix password []: zabbix
+Query timeout (in seconds) [300]: 90
+Source config created
+```
+
+### Source file config
+
+Property | Type | Description
+---------|------|------------
+`type` | String | Specify source type. Value - `kafka`
+`name` | String | Unique source name - also the config file name
+`config` | Object | Source configuration
+
+All properties are required
+
+#### `config` object properties:
+Property | Type | Required
+---------|------|---------
+`url` | String | yes
+`user` | String | yes
+`password` | String | yes
+`query_timeout` | Integer | no
+
+
+#### Example
+```json
+{
+    "name": "zabbix_source",
+    "type": "zabbix",
+    "config": {
+      "url": "http://zabbix-web:8080",
+      "user": "Admin",
+      "password": "zabbix"
+    }
+}
+```
+
+
+### Pipeline config
+
+- *Pipeline ID* - unique pipeline identifier (use a human-readable name so you could easily use it further)
+- *File with query params* - path to the file that contains zabbix query params
+- *Collect since (days ago)* - collect data from Zabbix starting from N days ago
+- *Query interval (in seconds)* - query data every N seconds
+- *Count records?* - to include the number of records as a separate metric, default `No`
+- *Measurement name* - `what` property for counting records
+- *Value properties with target types* - key-value pairs separated by space, format `column_name:target_type column2_name:target_type`. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation), `running_counter`
+- *Measurement properties names* - key-value pairs separated by space, format `column_name:what`. `what` is a property name where the value is stored.
+- *Dimensions* - names of properties delimited by spaces. If any of specified dimensions is missing in the zabbix record, it will be ommitted. Format - `dimension1 dimension2`
+- *Delay* - Collect data with a specified delay, e.g. the pipeline will retrieve data until `now -(minus) delay`, it will not fetch the latest data immediately. Default - 0
+- (Advanced) *Filter Condition* - Additional filtering to be applied on the data retrieved from kafka. See [Kafka Filtering](https://github.com/anodot/daria/wiki/Kafka---Filtering) page for details.
+- (Advanced) *Additional properties* - additional properties with static values to pass to Anodot as dimensions.  Format - `key1:value1 key2:value2 key3:value3`
+- (Advanced) *Tags* - tags.  Format - `key1:value1 key2:value2 key3:value3`
+
+#### Example:
+
+```
+> agent pipeline create -a
+Choose source config (zabbix) [zabbix]: 
+Pipeline ID (must be unique): zabbix
+File with query params: zabbix_query.json
+Collect since (days ago) [0]: 20
+Query interval (in seconds): 86400
+Would you like to see the data preview? [Y/n]: n
+Count records? [y/N]: y
+Measurement name: counter
+Value properties with target types. Example - property:counter property2:gauge []: value:gauge 
+Measurement properties names. Example -  property:measure property2:measure2 []: value:memory_consumption
+Dimensions [[]]: hostid
+Delay (in minutes) [0]: 
+Transformations files paths []: 
+Additional properties []: country:USA
+Tags []: hostname:zabbix
+Created pipeline zabbix
+Would you like to see the result data preview? [Y/n]: n
+```
+
+### Pipeline File config
+
+#### Properties list
+Property | Required | Type
+---------|----------|--------------------------
+`source` | yes | String
+`pipeline_id` | yes | String
+`query` | yes | Object
+`days_to_backfill` | no | Integer
+`interval` | yes | Integer
+`values` | yes | Object
+`measurement_names` | yes | Object
+`dimensions` | no | Object
+`delay` | no | Object
+`tags` | no | Object
+`properties` | no | Object
+`delay` | no | Integer
+
+When editing pipelines only `pipeline_id` is required.
+
+
+#### Example
+
+```json
+[{
+    "source": "zabbix",
+    "pipeline_id": "zabbix",
+    "query": {"output": "extend","search": {"key_": "system.cpu.load"}},
+    "days_to_backfill": 10,
+    "interval": 86400,
+    "values": {
+      "value": "gauge"
+    },
+    "measurement_names": {
+      "value": "name"
+    },
+    "dimensions": [
+      "name",
+      "hostid"
+    ],
+    "delay": 0
+}]
+```

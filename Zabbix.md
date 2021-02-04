@@ -173,16 +173,6 @@ Requirements:
 - the `name` field contains `content provider`, `measurement name` and `service provider` separated by dashes. So measurement name and dimensions should be extracted from this field. Measurement name is at position 2, the rest are dimensions
 - `server` dimension should be taken from the `host` field of `hosts`
 
-```query.json
-{
-  "output": "extend",
-  "selectHosts": "extend",
-  "search": {
-    "name": "google.ads"
-  }
-}
-```
-
 Pipeline creation example:
 ```
 > agent pipeline create -a
@@ -204,9 +194,21 @@ Created pipeline zabbix
 Would you like to see the result data preview? [Y/n]: n
 ```
 
+*query.json*
+```
+{
+  "output": "extend",
+  "selectHosts": "extend",
+  "search": {
+    "name": "google.ads"
+  }
+}
+```
+
 Pipeline with the name `zabbix` was created, it will use the query from the `query.json` file, it will fetch only the data that was added to Zabbix after the pipeline was created as we specified `Collect since: 0`. It will fetch data every 5 minutes for the last 5 mins (300 sec). Value for every measurement will be taken from the `value` field, and the measurement name will be taken from `what` field, as we specified `value:what`. But as this field does not exist in the original data, we created a transform file.
 
-```transform.csv
+*transform.csv*
+```
 content-provider,"str:regExCapture(name, '(.+)\\s-\\s(.+)\\s-\\s(.+)', 1)"
 what,"str:regExCapture(name, '(.+)\\s-\\s(.+)\\s-\\s(.+)', 2)"
 service-provider,"str:regExCapture(name, '(.+)\\s-\\s(.+)\\s-\\s(.+)', 3)"

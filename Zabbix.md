@@ -61,11 +61,14 @@ Property | Type | Required
 - *Measurement name* - `what` property for counting records
 - *Value properties with target types* - key-value pairs separated by space, format `column_name:target_type column2_name:target_type`. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation), `running_counter`
 - *Measurement properties names* - key-value pairs separated by space, format `column_name:what`. `what` is a property name where the value is stored.
-- *Dimensions* - names of properties delimited by spaces. If any of specified dimensions is missing in the zabbix record, it will be ommitted. Format - `dimension1 dimension2`
+- *Dimensions* - names of properties delimited by spaces. If any of the specified dimensions is missing in the Zabbix record, it will be ommitted. Format - `dimension1 dimension2`
 - *Delay* - Collect data with a specified delay, e.g. the pipeline will retrieve data until `now -(minus) delay`, it will not fetch the latest data immediately. Default - 0
-- (Advanced) *Filter Condition* - Additional filtering to be applied on the data retrieved from kafka. See [Kafka Filtering](https://github.com/anodot/daria/wiki/Kafka---Filtering) page for details.
+- (Advanced) *Transformations files paths* - Additional transformations to be applied to the data retrieved from Zabbix, see [transofmrations](https://github.com/anodot/daria/wiki/Transformations) page to learn more
 - (Advanced) *Additional properties* - additional properties with static values to pass to Anodot as dimensions.  Format - `key1:value1 key2:value2 key3:value3`
 - (Advanced) *Tags* - tags.  Format - `key1:value1 key2:value2 key3:value3`
+
+Transformation file:
+
 
 #### Example:
 

@@ -136,3 +136,82 @@ When editing pipelines only `pipeline_id` is required.
     "delay": 0
 }]
 ```
+
+## Usage example
+
+Example of the item data from Zabbix:
+```
+{
+  "jsonrpc": "2.0",
+  "result": [
+    {
+      "itemid": "23784",
+      "lastvalue": "21.9",
+      "hosts": [
+        {
+          "host": "serv-j32",
+          "hostid": "963"
+        }
+      ],
+      "name": "google.ads - Avg number of clicks - CDNetworks"
+    }
+  ]
+}
+```
+
+Example of the history data:
+```
+{
+    "itemid": "23412",
+    "clock": "1612427672",
+    "value": "20.3",
+    "ns": "702204811"
+}
+```
+
+Requirements:
+- the `name` field contains `content provider`, `measurement name` and `service provider` separated by dashes. So measurement name and dimensions should be extracted from this field. Measurement name is on position 2, the rest are dimensions
+- `server` dimension should be taken from the `host` field of `hosts`
+
+```query.json
+{
+  "output": "extend",
+  "selectHosts": "extend",
+  "search": {
+    "name": "google.ads"
+  }
+}
+```
+
+Pipeline creation example:
+```
+> agent pipeline create -a
+Choose source config (zabbix) [zabbix]: 
+Pipeline ID (must be unique): zabbix
+File with query params: query.json
+Collect since (days ago) [0]:
+Query interval (in seconds): 300
+Would you like to see the data preview? [Y/n]: n
+Count records? [y/N]: n
+Value properties with target types. Example - property:counter property2:gauge []: value:gauge 
+Measurement properties names. Example -  property:measure property2:measure2 []: value:what
+Dimensions [[]]: content-provider service-provider server
+Delay (in minutes) [0]: 
+Transformations files paths []: transform.csv
+Additional properties []:
+Tags []:
+Created pipeline zabbix
+Would you like to see the result data preview? [Y/n]: n
+```
+
+Pipeline with the name `zabbix` was created, it will use the query from the `query.json` file, it will fetch only the data that was added to Zabbix after the pipeline was created as we specified `Collect since: 0`. It will fetch data every 5 minutes for the last 5 mins (300 sec). Value for every measurement will be taken from the `value` field, and the measurement name will be taken from `what` field, as we specified `value:what`. But as this field does not exist in the original data, we created a transform file.
+
+```transform.csv
+content-provider,"str:regExCapture(name, '(.+)\\s-\\s(.+)\\s-\\s(.+)', 1)"
+what,"str:regExCapture(name, '(.+)\\s-\\s(.+)\\s-\\s(.+)', 2)"
+service-provider,"str:regExCapture(name, '(.+)\\s-\\s(.+)\\s-\\s(.+)', 3)"
+```
+
+The first line means the field named `content-provider` will be added to the original data. It will contain the first regex match from the `name` field (which is `google.ads` in our example). The second line will add the field `what` containing the second match (`Avg number of clicks`), and the third line - the field `service-provider` with the third match (`CDNetworks`).
+
+So now we have the field named `what`, and the measurement name will be taken from it according to `Measurement properties names. Example -  property:measure property2:measure2 []: value:what`

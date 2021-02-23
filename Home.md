@@ -39,8 +39,8 @@
 - Sage - `sage`
 - Splunk - `splunk`
 - VictoriaMetrics - `victoria`
-- Coralogix - 'coralogix'
-- Zabbix - 'zabbix'
+- Coralogix - `coralogix`
+- Zabbix - `zabbix`
 
 ## Required machine resources
 Standard requirement: 8vCPU 12 RAM

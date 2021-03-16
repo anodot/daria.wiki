@@ -97,7 +97,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Collect since*     | yes | `days_to_backfill`     | Integer                   | Collect data starting N days ago
 *Query interval*    | yes | `interval`             | Integer                   | Query data every N seconds
 *Delay*             | no  | `delay`                | Integer                   | Collect data with a specified delay, e.g. the pipeline will retrieve data until `now -(minus) delay`, it will not fetch the latest data immediately
-*Static dimensions* | no | `properties`        | Object with key-value pairs | Dimensions with static values to pass to Anodot as dimensions.
+*Static dimensions* | no | `properties`        | Object with key-value pairs | Dimensions with static values to pass to Anodot.
 *Tags*              | no  |`tags`                  | Object with key-value pairs | Tags
 #### Examples
 

@@ -128,7 +128,7 @@ All properties are required
 - *Required dimensions* - Names of properties delimited with spaces. If these fields are missing in a record, it goes to error stage. Format - `dimension1 dimension2`
 - *Optional dimensions* - Names of properties delimited with spaces. These fields may be missing in a record. Format - `dimension1 dimension2`
 - *Consumer group name*  - Kafka consumer group that will be used to retrieve data
-- (Advanced) *Additional properties* - additional properties with static values to pass to Anodot as dimensions.  Format - `key1:value1 key2:value2 key3:value3`
+- (Advanced) *Static dimensions* - dimensions with static values to pass to Anodot.  Format - `key1:value1 key2:value2 key3:value3`
 - (Advanced) *Tags* - tags.  Format - `key1:value1 key2:value2 key3:value3`
 - (Advanced) *Filter Condition* - Additional filtering to be applied on the data retrieved from kafka. See [Kafka Filtering](https://github.com/anodot/daria/wiki/Kafka---Filtering) page for details.
 
@@ -180,7 +180,7 @@ Timestamp format string: yyyy-MM-dd'T'HH:mm:ss.SSSZ
 Required dimensions [[]]: dim1 dim2
 Optional dimensions [[]]:
 Consumer group name [agent_kafka]:
-Additional properties []: key1:value1 key2:value2 key3:value3
+Static dimensions []: key1:value1 key2:value2 key3:value3
 Tags []: key1:value1 key2:value2 key3:value3
 Created pipeline test
 ```
@@ -201,7 +201,7 @@ Property | Required | Value type in config file | Description
 `measurement_names` | yes | Object | Key-value pairs (`property:name`). If what property is not static - instead of an actual what value specify a property name where it is stored.
 `dimensions` | yes | Object | Dimensions object
 `timestamp` | yes | Object | Timestamp object
-`properties` | no | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
+`properties` | no | Object with key-value pairs | Dimensions with static values to pass to Anodot.
 `tags` | no | Object with key-value pairs | Tags
 `filter` | no | Object | Filtering config
 `override_source` | no | Object | Values from here will override the same source config values for the pipeline source

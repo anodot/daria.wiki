@@ -79,7 +79,7 @@ Aggregated metric name: my_metric
 Collect since (days ago) [0]: 3
 Query interval (in seconds): 100
 Delay (in minutes) [0]: 
-Additional properties []: key1:value1 key2:value2
+Static dimensions []: key1:value1 key2:value2
 Tags []: key1:value1 key2:value2
 Created pipeline victoria_pipeline
 Would you like to see the result data preview? [Y/n]: n
@@ -97,7 +97,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Collect since*     | yes | `days_to_backfill`     | Integer                   | Collect data starting N days ago
 *Query interval*    | yes | `interval`             | Integer                   | Query data every N seconds
 *Delay*             | no  | `delay`                | Integer                   | Collect data with a specified delay, e.g. the pipeline will retrieve data until `now -(minus) delay`, it will not fetch the latest data immediately
-*Additional properties* | no | `properties`        | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
+*Static dimensions* | no | `properties`        | Object with key-value pairs | Dimensions with static values to pass to Anodot as dimensions.
 *Tags*              | no  |`tags`                  | Object with key-value pairs | Tags
 #### Examples
 

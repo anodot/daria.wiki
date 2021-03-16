@@ -166,7 +166,7 @@ Timestamp format string: yyyy-MM-dd'T'HH:mm:ss.SSSZ
 Timezone (UTC): Europe/Berlin
 Required dimensions [[]]: dim1 dim2
 Optional dimensions [[]]:
-Additional properties []: key1:value1 key2:value2 key3:value3
+Static dimensions []: key1:value1 key2:value2 key3:value3
 Tags []: key1:value1 key2:value2 key3:value3
 Flush bucket size (1m, 5m, 1h, 1d, 1w): 1d
 Created pipeline test
@@ -187,7 +187,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Measurement properties names* | yes | `measurement_names` | Object | Key-value pairs (`property:name`). If what property is not static - instead of an actual what value specify a property name where it is stored.
 *Dimensions* | yes | `dimensions` | Object | Dimensions object
 *Timestamp* | yes | `timestamp` | Object | Timestamp object
-*Additional properties* | no | `properties` | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
+*Static dimensions* | no | `properties` | Object with key-value pairs | Dimensions with static values to pass to Anodot.
 *Flush bucket size* | yes | `flush_bucket_size` | String | Valid values: `1m`, `5m`, `1h`, `1d`, `1w`. A bucket to flush after processing a single file
 *Timezone* | no | `timezone` | String | A timezone of a timestamp field if its type is string, e.g. Europe/London, default UTC
 

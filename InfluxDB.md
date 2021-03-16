@@ -102,7 +102,7 @@ All properties are required
     * Advanced
         * *Required dimensions* - Names of columns delimited with spaces. If these fields are missing in a record, it goes to error stage
         * *Optional dimensions* - Names of columns delimited with spaces. These fields may be missing in a record
-* (Advanced) *Additional properties* - additional properties with static values to pass to Anodot as dimensions.  Format - key1:value1 key2:value2 key3:value3
+* (Advanced) *Static dimensions* - dimensions with static values to pass to Anodot.  Format - key1:value1 key2:value2 key3:value3
 * (Advanced) *Tags* - tags. Format - key1:value1 key2:value2 key3:value3
 * *Delay* - how many time to wait until data has arrived, default 0. Format: Number + unit, example: 10s, 15m, 1h
 * *Interval* - How often to make a query, integer, seconds. Default - 60 seconds
@@ -136,7 +136,7 @@ Value: *
 Target type (counter, gauge) [gauge]:
 Required dimensions: cpu host
 Optional dimensions: zone
-Additional properties []: key1:value1 key2:value2 key3:value3
+Static dimensions []: key1:value1 key2:value2 key3:value3
 Tags []: key1:value1 key2:value2 key3:value3
 Delay [0s]: 3m
 Interval, seconds [60]: 
@@ -155,7 +155,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Value* | yes | `value` | List of strings | Value column names, columns may be only numeric. If you want to select all fields, use `["*"]`
 *Target type* | no | `target_type` | String | represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation)
 *Dimensions* | yes | `dimensions` | List of strings | Names of columns which will be used as dimensions, columns may be only string. These fields may be missing in a record
-*Additional properties* | no | `properties` | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
+*Static dimensions* | no | `properties` | Object with key-value pairs | Dimensions with static values to pass to Anodot as dimensions.
 *Tags* | no | `tags` | Object with key-value pairs | Tags
 *Delay* | no | `delay` | String | how many time to wait until data has arrived, default 0. Format: Number + unit, example: 10s, 15m, 1h
 *Interval* | no | `interval` | Integer | How often to make a query, integer, seconds. Default - 60 seconds

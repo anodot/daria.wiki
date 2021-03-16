@@ -63,7 +63,7 @@ All properties are required
 - *Value columns with target types* - key-value pairs separated with spaces, format `column_name:target_type column2_name:target_type`. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation), `running_counter`. If `what` property is not static - specified target type will be used for all metrics, or specify a property name where target type is stored
 - *Measurement properties names* - key-value pairs separated with spaces, format `column_name:what column2_name:whar2`. If `what` property is not static - instead of an actual `what` value specify a property name where it is stored.
 - *Dimensions* - Dimension names delimited with spaces.
-- (Advanced) *Additional properties* - additional properties with static values to pass to Anodot as dimensions.  Format - `key1:value1 key2:value2 key3:value3`
+- (Advanced) *Static dimensions* - dimensions with static values to pass to Anodot.  Format - `key1:value1 key2:value2 key3:value3`
 - (Advanced) *Tags* - tags.  Format - `key1:value1 key2:value2 key3:value3`
 
 #### Example:
@@ -89,7 +89,7 @@ Values array path []:
 Value columns with target types. Example - property:counter property2:gauge []: value:counter
 Measurement names. Example -  property:what property2:what2 []: value:name 
 Dimensions [[]]: dim1 dim2
-Additional properties []: key1:value1 key2:value2 key3:value3
+Static dimensions []: key1:value1 key2:value2 key3:value3
 Tags []: key1:value1 key2:value2 key3:value3
 Created pipeline test
 ```
@@ -110,7 +110,7 @@ Property | Required |  Value type | Description
 `values` | yes | Object | Key-value pairs (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are `gauge` (average aggregation), `counter` (sum aggregation), `running_counter`. If what property is not static - instead of an actual target type specify a property name where the target type is stored
 `measurement_names` | yes | Object | Key-value pairs (`property:name`). If what property is not static - instead of an actual what value specify a property name where it is stored.
 `dimensions` | yes | Array | Dimensions names
-`properties`| no | Object | Additional properties with static values to pass to Anodot as dimensions. Object with key-value pairs 
+`properties`| no | Object | Dimensions with static values to pass to Anodot. Object with key-value pairs 
 `tags` | no | Object | Tags. Object with key-value pairs 
 
 When editing pipelines only `pipeline_id` is required.

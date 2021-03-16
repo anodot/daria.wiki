@@ -114,7 +114,7 @@ File config example:
     - *Timezone* - if the timestamp property type is string you can specify a timezone for it (e.g. Europe/London), UTC by default.
 - *Required dimensions* - Names of properties delimited with spaces. If these fields are missing in a record, it goes to error stage. Format - `dimension1 dimension2`
 - *Optional dimensions* - Names of properties delimited with spaces. These fields may be missing in a record. Format - `dimension1 dimension2`
-- (Advanced) *Additional properties* - additional properties with static values to pass to Anodot as dimensions.  Format - `key1:value1 key2:value2 key3:value3`
+- (Advanced) *Static dimensions* - additional dimensions with static values to pass to Anodot.  Format - `key1:value1 key2:value2 key3:value3`
 - (Advanced) *Tags* - tags.  Format - `key1:value1 key2:value2 key3:value3`
 - *Flush bucket size* - Valid values: `1m`, `5m`, `1h`, `1d`, `1w`. A bucket to flush after processing a single file
 

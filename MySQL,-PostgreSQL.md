@@ -149,7 +149,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Count records?* | no | `count_records` | Bool | to include amount of records as separate metric, default `false`
 *Dimensions* | yes | `dimensions` | List of strings | Names of columns which will be used as dimensions, columns may be only string. These fields may be missing in a record
 *Timestamp* | yes | `timestamp` | Object | Names of columns which will be used as dimensions, columns may be only string
-*Static dimensions* | no | `properties` | Object with key-value pairs | Dimensions with static values to pass to Anodot as dimensions.
+*Static dimensions* | no | `properties` | Object with key-value pairs | Dimensions with static values to pass to Anodot.
 *Tags* | no | `tags` | Object with key-value pairs | Tags
 *Use schema* | no | `use_schema` | Boolean | Should the pipeline use schema to send metrics to Anodot. Default - true
 

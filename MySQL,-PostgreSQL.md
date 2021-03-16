@@ -95,7 +95,7 @@ Property | Type | Description
     - `unix_ms` (unix timestamp in milliseconds)
     - `unix` (unix timestamp in seconds)
 * *Dimensions* - Names of columns delimited with spaces.
-* (Advanced) *Additional properties* - additional properties with static values to pass to Anodot as dimensions.  Format - key1:value1 key2:value2 key3:value3
+* (Advanced) *Static dimensions* - dimensions with static values to pass to Anodot.  Format - key1:value1 key2:value2 key3:value3
 * (Advanced) *Tags*. Format - key1:value1 key2:value2 key3:value3
 * (Advanced) *Use schema* - should the pipeline use schema to send metrics to Anodot. Default - true
 
@@ -129,7 +129,7 @@ Count records? [y/N]: y
 Value columns with target types. Example - column:counter column2:gauge []: Clicks:gauge Impressions:gauge
 Dimensions [[]]: AdType Country
 Query interval (in seconds) [10]:
-Additional properties []: key1:val1 key2:val2
+Static dimensions []: key1:val1 key2:val2
 Tags []: key1:val1 key2:val2
 Use schema? [Y/n]: y
 ```
@@ -149,7 +149,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Count records?* | no | `count_records` | Bool | to include amount of records as separate metric, default `false`
 *Dimensions* | yes | `dimensions` | List of strings | Names of columns which will be used as dimensions, columns may be only string. These fields may be missing in a record
 *Timestamp* | yes | `timestamp` | Object | Names of columns which will be used as dimensions, columns may be only string
-*Additional properties* | no | `properties` | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
+*Static dimensions* | no | `properties` | Object with key-value pairs | Dimensions with static values to pass to Anodot as dimensions.
 *Tags* | no | `tags` | Object with key-value pairs | Tags
 *Use schema* | no | `use_schema` | Boolean | Should the pipeline use schema to send metrics to Anodot. Default - true
 

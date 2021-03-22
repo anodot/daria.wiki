@@ -31,16 +31,14 @@ Property | Type | Required |
 
 File config example:
 ```json
-[
-  {
-    "type": "cacti",
-    "name": "cacti_file",
-    "config": {
-      "mysql_connection_string": "mysql://user@mysql:3306/cacti",
-      "rrd_dir": "/home/rrd_dir"
-    }
+[{
+  "type": "cacti",
+  "name": "cacti_file",
+  "config": {
+    "mysql_connection_string": "mysql://user@mysql:3306/cacti",
+    "rrd_dir": "/home/rrd_dir"
   }
-]
+}]
 ```
 
 ### Pipeline config

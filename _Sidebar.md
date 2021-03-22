@@ -10,6 +10,7 @@
 * [Automated pipelines creation](https://github.com/anodot/daria/wiki/Automated-pipelines-creation)
 * [Transformation files](https://github.com/anodot/daria/wiki/Transformations)
 * Integrations
+    * [Cacti] (https://github.com/anodot/daria/wiki/Cacti)
     * [Directory (Files)](https://github.com/anodot/daria/wiki/Directory-(Files))
     * Elasticsearch
         * [Elasticsearch](https://github.com/anodot/daria/wiki/Elasticsearch)

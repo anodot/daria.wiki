@@ -76,8 +76,10 @@ Property | Type | Required |
 ---------|------|----------|
 `source` | String | Yes | 
 `pipeline_id` | String | Yes |
-`pipeline_id` | String | Yes |
-`pipeline_id` | String | Yes |
+`step` | Integer | Yes |
+`interval` | Integer | Yes |
+`exclude_hosts` | Array of strings | Yes |
+`exclude_datasources` | Array of strings | Yes |
 
 When editing pipelines only the `pipeline_id` is required.
 
@@ -85,24 +87,15 @@ When editing pipelines only the `pipeline_id` is required.
 
 ```json
 {
-    "source": "test_elastic",
-    "query_file": "/path/to/file",
-    "pipeline_id": "test",
-    "count_records_measurement_name": "clicks",
-    "count_records": true,
-    "values": {"amount": "gauge"},
-    "measurement_names": {"amount": "name"},
-    "dimensions": {
-      "required": ["ver", "Country"],
-      "optional": ["Exchange", "optional_dim"]
-    },
-    "timestamp": {
-      "type": "string",
-      "name": "timestamp_string",
-      "format": "M/d/yyyy H:mm:ss"
-    },
-    "properties": {"key1": "value1", "key2": "value2", "key3": "value3"},
-    "tags": {"key1": "value1", "key2": "value2", "key3": "value3"},
-    "flush_bucket_size": "1d"
+    "source": "cacti",
+    "pipeline_id": "cacti_file",
+    "step": 300,
+    "interval": 300,
+    "exclude_hosts": [
+      "*exclude_me*"
+    ],
+    "exclude_datasources": [
+      "*mee too*"
+    ]
 }
 ```

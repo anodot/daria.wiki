@@ -86,7 +86,7 @@ When editing pipelines only the `pipeline_id` is required.
 #### Example
 
 ```json
-{
+[{
     "source": "cacti",
     "pipeline_id": "cacti_file",
     "step": 300,
@@ -94,5 +94,5 @@ When editing pipelines only the `pipeline_id` is required.
     "exclude_hosts": [
       "host_to_exclude_1", "host_to_exclude_2"
     ]
-}
+}]
 ```

@@ -58,7 +58,7 @@ File config example:
 
 ```
 > agent pipeline create
-Choose source config (elastic_test) [cacti]: 
+Choose source config [cacti]: 
 Pipeline ID (must be unique): cacti_test
 Step in seconds: 300
 Polling interval in seconds: 3600

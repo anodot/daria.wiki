@@ -92,10 +92,7 @@ When editing pipelines only the `pipeline_id` is required.
     "step": 300,
     "interval": 300,
     "exclude_hosts": [
-      "*exclude_me*"
-    ],
-    "exclude_datasources": [
-      "*mee too*"
+      "host_to_exclude_1", "host_to_exclude_2"
     ]
 }
 ```

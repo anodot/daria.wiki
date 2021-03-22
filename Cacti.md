@@ -48,8 +48,8 @@ File config example:
 - *Polling interval in seconds* - how frequently the pipeline will read data from files and send it to Anodot
 - *Collect since (days ago)* - you can specify this field if you want to collect historical data. Be aware, usually, RRD files store historical data with a larger step. Imagine the step is 300 and the data with such step is kept for a week. If the `collect since` value is more then a week, say 14 days, data for the first 7 days will be skipped, and only data for the last 7 days will be collected and sent to Anodot.
 - *Delay (in minutes)* - if `> 0` the pipeline will collect data until `now -(minus) delay`, this can be used in cases when data gets to cacti with a delay.
-- *List of hosts to exclude separated by comma* - filter out data from specified hosts, can be masked with a `*`, for example, `unwanted_host_*, test_host`
-- *List of data sources to exclude separated by comma* - filter out data from specified data sources, can be masked with a `*`, for example, `unwanted_source_*, test_source`
+- *List of hosts to exclude separated by comma* - filter out data from specified hosts, can be masked with a `*`, example: `unwanted_host_*, test_host`
+- *List of data sources to exclude separated by comma* - filter out data from specified data sources, can be masked with a `*`, example: `unwanted_source_*, test_source`
 - *Static dimensions* - dimensions with static values to pass to Anodot with every metric. Format - key1:value1 key2:value2 
 - *Tags* - tags that will be passed to Anodot with every metric. Format - key1:value1 key2:value2
 

@@ -50,8 +50,8 @@ File config example:
 - *Delay (in minutes)* - if `> 0` the pipeline will collect data until `now -(minus) delay`, this can be used in cases when data gets to cacti with a delay.
 - *List of hosts to exclude separated by comma* - filter out data from specified hosts, can be masked with a `*`, example: `unwanted_host_*, test_host`
 - *List of data sources to exclude separated by comma* - filter out data from specified data sources, can be masked with a `*`, example: `unwanted_source_*, test_source`
-- *Static dimensions* - dimensions with static values to pass to Anodot with every metric. Format - key1:value1 key2:value2 
-- *Tags* - tags that will be passed to Anodot with every metric. Format - key1:value1 key2:value2
+- *Static dimensions* - dimensions with static values to pass to Anodot with every metric. Format - `key1:value1 key2:value2`
+- *Tags* - tags that will be passed to Anodot with every metric. Format - `key1:value1 key2:value2`
 
 
 #### Example:

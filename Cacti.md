@@ -90,7 +90,7 @@ Property | Type | Required |
 `Tags` | Object | No
 `exclude_hosts` | Array of strings | Yes |
 `exclude_datasources` | Array of strings | Yes |
-`rename_dimensions_mapping` | Dictionary | No
+`rename_dimensions_mapping` | Object | No
 `transform` | Object | No
 
 When editing pipelines only the `pipeline_id` is required.

@@ -52,19 +52,26 @@ File config example:
 - *List of data sources to exclude separated by comma* - filter out data from specified data sources, can be masked with a `*`, example: `unwanted_source_*, test_source`
 - *Static dimensions* - dimensions with static values to pass to Anodot with every metric. Format - `key1:value1 key2:value2`
 - *Tags* - tags that will be passed to Anodot with every metric. Format - `key1:value1 key2:value2`
+- *Transformations files paths* - See [transformations](https://github.com/anodot/daria/wiki/Transformations) page
 - *Dimensions to rename in format name1:alias1 name2:alias2* - if any dimension has the exact name you specified, it will be changed to the alias.
 
 
 #### Example:
 
 ```
-> agent pipeline create
+> agent pipeline create -a
 Choose source config [cacti]: 
 Pipeline ID (must be unique): cacti_test
 Step in seconds: 300
 Polling interval in seconds: 3600
 Collect since (days ago) [0]: 10
 Delay (in minutes) [0]: 10
+List of hosts to exclude separated by comma, can be masked with * (example: testhost_*, host1) []: test_host
+List of data sources to exclude separated by comma, can be masked with * (example: testsource_*, datasource1) []:
+Static dimensions []: static_dimension
+Tags []: USA traffic_in
+Transformations files paths []: /home/cacti_transform.csv
+Dimensions to rename in format name1:alias1 name2:alias2 [{}]: dsk:Disk if:Interface
 Created pipeline cacti_test
 ```
 
@@ -77,9 +84,14 @@ Property | Type | Required |
 `pipeline_id` | String | Yes |
 `step` | Integer | Yes |
 `interval` | Integer | Yes |
+`days_to_backfill` | Integer | No
+`delay` | Integer | No
+`properties` | Object | No
+`Tags` | Object | No
 `exclude_hosts` | Array of strings | Yes |
 `exclude_datasources` | Array of strings | Yes |
 `rename_dimensions_mapping` | Dictionary | No
+`transform` | Object | No
 
 When editing pipelines only the `pipeline_id` is required.
 

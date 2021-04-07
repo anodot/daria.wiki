@@ -53,7 +53,7 @@ Standard requirement: 8vCPU 12 RAM
 _Note: if you're going to work with the agent using REST API, you need to forward the 80 port from the agent docker container to your host machine. To do that uncomment the `ports` paragraph in the docker-compose.yaml file for the agent service (either taken from the [Install using docker compose](https://github.com/anodot/daria/wiki#install-using-docker-compose) section or downloaded as a part of the agent.zip archive from [Install using the shell script](https://github.com/anodot/daria/wiki#install-using-the-shell-script)). You can change the target port form 8080 to any other port if needed_
 
 ### Install using the shell script
-1. Download [agent.zip](/files/agent.zip)
+1. Download [agent.zip](files/agent.zip)
 2. Run `unzip agent.zip`
 3. Run `./agent.sh install`
 

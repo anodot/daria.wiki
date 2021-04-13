@@ -24,7 +24,7 @@
         * [Use cases](https://github.com/anodot/daria/wiki/Kafka:-use-cases)
         * [Troubleshooting](https://github.com/anodot/daria/wiki/Kafka:-troubleshooting)
     * [MongoDB](https://github.com/anodot/daria/wiki/MongoDB)
-    * [MySQL, PostgreSQL](https://github.com/anodot/daria/wiki/MySQL,-PostgreSQL)
+    * [MySQL, PostgreSQL, Clickhouse](https://github.com/anodot/daria/wiki/MySQL,-PostgreSQL,-Clickhouse)
     * [Sage](https://github.com/anodot/daria/wiki/Sage)
     * Splunk
         * [How to configure](https://github.com/anodot/daria/wiki/Splunk.-Configuration-steps)

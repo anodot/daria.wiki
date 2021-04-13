@@ -1,11 +1,11 @@
-Supported versions: MySQL 5.7+, MySQL 8.0+, PostgreSQL 9.4+
+Supported versions: MySQL 5.7+, MySQL 8.0+, PostgreSQL 9.4+, Clickhouse 
 
 ### System requirements
 4 CPU and 2.5 Gb RAM for 2000 records per second.
 
 ### Source CLI config
 
-* *Connection string* - format: `mysql://user@host:port/database`, `postgresql://user@host:port/database`
+* *Connection string* - format: `mysql://user@host:port/database`, `postgresql://user@host:port/database`, `clickhouse://clickhouse:8123/database`
 * *Username*
 * *Password*
 

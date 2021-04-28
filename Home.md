@@ -255,12 +255,18 @@ agent pipeline info PIPELINE_ID
 ## Troubleshooting
 
 Pipelines may not work as expected for several reasons, for example, wrong configuration,
-or some issues connecting to the destination, etc. You can look for errors in three locations:
+or some issues connecting to the destination, etc. You can look for errors in those locations:
 
 1. `agent pipeline info PIPELINE_ID` - This command will show some issues if a pipeline is misconfigured
 
 2. `agent pipeline logs -s ERROR PIPELINE_ID` - shows error logs if any
 
+3. 
+```
+docker logs anodot-sdc
+docker logs anodot-agent
+docker exec -i anodot-agent cat /var/log/agent.log
+```
 
 4. It's possible to enable logging of requests to Anodot and see the exact data being sent.
     1. Stop the pipeline `agent pipeline stop PIPELINE_ID`

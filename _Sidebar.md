@@ -1,5 +1,5 @@
 * [Home](https://github.com/anodot/daria/wiki)
-* [CLI refernce](https://github.com/anodot/daria/wiki/CLI-reference)
+* [CLI reference](https://github.com/anodot/daria/wiki/CLI-reference)
 * [API](https://github.com/anodot/daria/blob/master/agent/src/agent/api/docs/routes/index.md)
 * [Kubernetes setup using Helm](https://github.com/anodot/daria/wiki/Kubernetes-setup-using-helm)
 * [Creating pipelines](https://github.com/anodot/daria/wiki/Creating-pipelines)

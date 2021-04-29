@@ -32,4 +32,4 @@ Set an environmental variable `MONITORING_SEND_TO_CLIENT=false` for the agent co
 
 
 ### Monitoring the agent with Prometheus
-You can add the agent as a target for Prometheus. Metric are available on http://<agent-host>/metrics
+You can add the agent as a target for Prometheus. Metric are available on `http://<agent-host>/metrics`

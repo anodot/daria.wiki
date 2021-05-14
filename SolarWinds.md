@@ -84,7 +84,6 @@ Property | Required | Property name in config file | Value type in config file
 *Source*      | yes      | `source`                | String
 *Pipeline ID* | yes      | `pipeline_id`           | String
 *Query*       | yes      | `query`                 | String
-*Delay*       | no       | `delay`                 | Integer
 *Days to backfill* | no  | `days_to_backfill`      | Integer
 *Interval*    | yes      | `interval`              | Integer
 *Delay*       | no       | `delay`                 | Integer

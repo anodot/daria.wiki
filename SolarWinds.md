@@ -94,6 +94,22 @@ Property | Required | Property name in config file | Value type in config file
 *Dimensions*  | no       | `dimensions`            | Object with key-value pairs
 *Tags*        | no       | `tags`                  | Object with key-value pairs
 *Static dimensions* | no | `properties`            | Object with key-value pairs
+
+#### `timestamp` object properties:
+Property | Type | Description
+---------|------|------------
+`type` | String | `string`, `unix` or `unix_ms`
+`name` | String | Property name
+`format` | String | Specify format if timestamp type is string
+
+Required properties are `type` and `name`
+
+#### `dimensions` object properties:
+Property | Type | Description
+---------|------|------------
+`required` | List of strings | These properties are always present in a record
+`optional` | List of strings | These properties may be missing in a record
+
 #### Examples
 
 **Simple**:

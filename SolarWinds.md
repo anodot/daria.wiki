@@ -52,6 +52,27 @@ query_timeout | Integer | no
 ```
 ### Pipeline CLI config
 
+- *Pipeline ID* - unique pipeline identifier (use a human-readable name so you could easily use it further)
+- *Query to export data from SolarWinds* - Query to export data from SolarWinds
+- *Delay* - Collect data with a specified delay, e.g. the pipeline will retrieve data until now -(minus) delay, it will not fetch the latest data immediately
+- *Collect since* - Collect data starting N days ago
+- *Query interval* - Query data every N seconds
+- Timestamp config
+    - *Timestamp property name*
+    - *Timestamp property type* `unix`
+        - `string` (must specify format)
+        - `unix_ms` (unix timestamp in milliseconds)
+        - `unix` (unix timestamp in seconds)
+        - `datetime` date type in elasticsearch
+    - *Timestamp format string* - if timestamp property type is string - specify format according to this [spec](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html). [Test here](http://www.sdfonlinetester.info)
+- *Count records* - 
+- *Name of a field containing metric value with target type. Example - field1:counter field2:gauge*
+- *Metric names* - key-value pairs separated with spaces, format `column_name:what`
+- *Required dimensions* - Names of properties delimited with spaces. If these fields are missing in a record, it goes to error stage. Format - `dimension1 dimension2`
+- *Optional dimensions* - Names of properties delimited with spaces. These fields may be missing in a record. Format - `dimension1 dimension2`
+- *Static dimensions* - dimensions with static values to pass to Anodot. Format - `key1:value1 key2:value2`
+- *Tags*
+
 #### Example:
 
 ```

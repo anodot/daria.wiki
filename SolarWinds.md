@@ -65,7 +65,7 @@ query_timeout | Integer | no
         - `unix` (unix timestamp in seconds)
         - `datetime` date type in elasticsearch
     - *Timestamp format string* - if timestamp property type is string - specify format according to this [spec](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html). [Test here](http://www.sdfonlinetester.info)
-- *Count records* - 
+- *Count records* - to include the number of records as separate metric, default false
 - *Name of a field containing metric value with target type. Example - field1:counter field2:gauge*
 - *Metric names* - key-value pairs separated with spaces, format `column_name:what`
 - *Required dimensions* - Names of properties delimited with spaces. If these fields are missing in a record, it goes to error stage. Format - `dimension1 dimension2`

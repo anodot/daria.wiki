@@ -32,8 +32,8 @@ All properties are required
 Property | Type | Required 
 ---------|------|----------
 url      |String| yes
-username | String | no
-password | String | no
+username | String | yes
+password | String | yes
 query_timeout | Integer | no
 
 **Example**

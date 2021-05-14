@@ -1,0 +1,128 @@
+### Source config
+
+- *SolarWinds API URL* - a URL to access SolarWinds API, example `https://sw-api:17778`
+- *Username*
+- *Password*
+- *Query timeout* - SolarWinds query timeout
+
+#### Example:
+
+```
+> agent source create -a
+Choose source (influx, kafka, mongo, mysql, postgres, elastic, ..., solarwinds): solarwinds
+Enter unique name for this source config: solarwinds_1
+VictoriaMetrics API URL: https://solarwinds:17778
+VictoriaMetrics username []: username
+VictoriaMetrics password []: password
+Query timeout (in seconds) [15]:
+Source config created
+```
+
+### Source file config
+
+Property | Type | Description
+---------|------|------------
+`type` | String | Specify source type. Value - `victoria`
+`name` | String | Unique source name - also the config file name
+`config` | Object | Source configuration
+
+All properties are required
+
+#### `config` object properties:
+Property | Type | Required 
+---------|------|----------
+url      |String| yes
+username | String | no
+password | String | no
+query_timeout | Integer | no
+
+**Example**
+```json
+[
+  {
+  "name": "test_solarwinds",
+  "type": "solarwinds",
+  "config": {
+    "url": "http://solarwinds:17778",
+    "username": "admin",
+    "password": "admin"
+  }
+}
+]
+```
+### Pipeline CLI config
+
+#### Example:
+
+```
+> agent pipeline create -a
+Choose source config (solarwinds_test) [solarwinds_test]: 
+Pipeline ID (must be unique): solarwinds_test
+Query to export data from SolarWinds: SELECT TOP 1000 NodeID, DateTime, MinMemoryUsed, AvgPercentMemoryUsed FROM Orion.CPULoad WHERE {TIMESTAMP_CONDITION}
+Delay (in minutes): 5
+Collect since (days ago) []: 3
+Query interval (in seconds): 300
+Timestamp property name: DateTime
+Timestamp property type: string
+Timestamp format string: yyyy-MM-dd'T'HH:mm:ss
+Count records?: n
+Name of a field containing metric value with target type. Example - field1:counter field2:gauge: MinMemoryUsed:gauge AvgPercentMemoryUsed:gauge
+Metric names. Example - field1:new_name1 field2:new_name2: MinMemoryUsed:MinMemoryUsed AvgPercentMemoryUsed:AvgPercentMemoryUsed
+Required dimensions: NodeID
+Optional dimensions:
+Static dimensions:
+Tags:
+Created pipeline solarwinds_test
+Would you like to see the result data preview? [Y/n]: n
+```
+
+### Pipeline File config
+
+#### Properties list
+Property | Required | Property name in config file | Value type in config file
+---------|----------|------------------------------|--------------------------
+*Source*      | yes      | `source`                | String
+*Pipeline ID* | yes      | `pipeline_id`           | String
+*Query*       | yes      | `query`                 | String
+*Delay*       | no       | `delay`                 | Integer
+*Days to backfill* | no  | `days_to_backfill`      | Integer
+*Interval*    | yes      | `interval`              | Integer
+*Delay*       | no       | `delay`                 | Integer
+*Timestamp*   | yes      | `timestamp`             | Object with key-value pairs
+*Count records*| no      | `count_records`         | Boolean
+*Metrics*     | yes      | `values`                | Object with key-value pairs
+*Metric names*| yes      | `measurement_names`     | Object with key-value pairs
+*Dimensions*  | no       | `dimensions`            | Object with key-value pairs
+*Tags*        | no       | `tags`                  | Object with key-value pairs
+*Static dimensions* | no | `properties`            | Object with key-value pairs
+#### Examples
+
+**Simple**:
+```json
+[{
+  "source": "solarwinds_file",
+  "pipeline_id": "solarwinds_file",
+  "query": "SELECT TOP 1000 NodeID, DateTime, Archive, MinLoad, MaxLoad, AvgLoad, TotalMemory, MinMemoryUsed, MaxMemoryUsed, AvgMemoryUsed, AvgPercentMemoryUsed FROM Orion.CPULoad WHERE {TIMESTAMP_CONDITION}",
+  "delay": 0,
+  "days_to_backfill": 0,
+  "interval": 60,
+  "timestamp": {
+    "name": "DateTime",
+    "type": "string",
+    "format": "yyyy-MM-dd'T'HH:mm:ss"
+  },
+  "count_records": false,
+  "values": {
+    "MinMemoryUsed": "gauge",
+    "AvgPercentMemoryUsed": "gauge"
+  },
+  "measurement_names": {
+    "MinMemoryUsed": "MinMemoryUsed",
+    "AvgPercentMemoryUsed": "AvgPercentMemoryUsed"
+  },
+  "dimensions": {
+    "required": ["NodeID"],
+    "optional": []
+  }
+}]
+```

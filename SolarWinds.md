@@ -11,20 +11,20 @@
 > agent source create -a
 Choose source (influx, kafka, mongo, mysql, postgres, elastic, ..., solarwinds): solarwinds
 Enter unique name for this source config: solarwinds_1
-VictoriaMetrics API URL: https://solarwinds:17778
-VictoriaMetrics username []: username
-VictoriaMetrics password []: password
+SolarWinds API URL: https://solarwinds:17778
+SolarWinds API username []: username
+SolarWinds API password []: password
 Query timeout (in seconds) [15]:
 Source config created
 ```
 
 ### Source file config
 
-Property | Type | Description
----------|------|------------
-`type` | String | Specify source type. Value - `victoria`
-`name` | String | Unique source name - also the config file name
-`config` | Object | Source configuration
+Property | Type
+---------|-----
+`type` | String
+`name` | String
+`config` | Object
 
 All properties are required
 

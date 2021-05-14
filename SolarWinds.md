@@ -56,8 +56,8 @@ query_timeout | Integer | no
 
 ```
 > agent pipeline create -a
-Choose source config (solarwinds_test) [solarwinds_test]: 
-Pipeline ID (must be unique): solarwinds_test
+Choose source config (solarwinds_test) [solarwinds_1]: 
+Pipeline ID (must be unique): solarwinds_1
 Query to export data from SolarWinds: SELECT TOP 1000 NodeID, DateTime, MinMemoryUsed, AvgPercentMemoryUsed FROM Orion.CPULoad WHERE {TIMESTAMP_CONDITION}
 Delay (in minutes): 5
 Collect since (days ago) []: 3
@@ -72,7 +72,7 @@ Required dimensions: NodeID
 Optional dimensions:
 Static dimensions:
 Tags:
-Created pipeline solarwinds_test
+Created pipeline solarwinds_1
 Would you like to see the result data preview? [Y/n]: n
 ```
 

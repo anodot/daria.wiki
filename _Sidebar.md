@@ -26,6 +26,7 @@
     * [MongoDB](https://github.com/anodot/daria/wiki/MongoDB)
     * [MySQL, PostgreSQL, Clickhouse](https://github.com/anodot/daria/wiki/MySQL,-PostgreSQL,-Clickhouse)
     * [Sage](https://github.com/anodot/daria/wiki/Sage)
+    * [SolarWinds](https://github.com/anodot/daria/wiki/SolarWinds)
     * Splunk
         * [How to configure](https://github.com/anodot/daria/wiki/Splunk.-Configuration-steps)
         * [Config list](https://github.com/anodot/daria/wiki/Splunk)

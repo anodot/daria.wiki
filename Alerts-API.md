@@ -96,7 +96,7 @@ In case a request contained an error in a field, or had a missing field, the res
 {
   "status": "Abnormal request",
   "errors": {
-    "alert_name": ["This field is required."],
+    "alertName": ["This field is required."],
     "startTime": ["Not a valid integer value"]
   }
 }

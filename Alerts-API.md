@@ -81,9 +81,9 @@ Parameter | Type | Required | Description
 }
 ```
 
-### Error response
+## Error response
 
-In case a request contained an error in a field, or had a missing field, or an error occurred on the server during the request processing, the response will have `"status": "Abnormal request"` and a list of errors with their description.
+In case a request contained an error in a field, or had a missing field, or an error occurred on the server during the request processing, the response will contain `"status": "Abnormal request"` and a list of errors with their description.
 
 **Error response example:**
 ```

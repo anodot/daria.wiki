@@ -138,9 +138,6 @@ kubectl exec -it streamsets-agent-0 -c agent bash
 Where `streamsets-agent-0` should be replaced with the actual pod name
 
 ## How to upgrade
-To upgrade to the latest docker images you need to stop and remove current containers, pull new images and create new containers.
-All pipelines will be automatically restarted after containers are recreated.
-
 ### Breaking compatibility
 - When upgrading from a version `>2.0.1`:
     - Sequentially run scripts from `src/agent/scripts/upgrade/` directory using the command `docker exec -i anodot-agent python src/agent/scripts/upgrade/<script_name>` (don't run scripts which version is less or equal your current agent version)
@@ -154,6 +151,8 @@ All pipelines will be automatically restarted after containers are recreated.
 - If you upgrade from a version `<1.15.0` execute `agent destination` command before running `agent update`
 - If you upgrade from a version `<1.6.0` kafka pipelines will be deprecated. They will still be running but you won't be able to update them.
 You will need to delete pipelines, delete sources and recreate them with the new config according to the documentation
+
+In order to upgrade the agent you should make such steps depending on the way the agent was installed:
 
 ### Script installation
 ```

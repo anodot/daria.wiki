@@ -18,6 +18,8 @@ Response:
   "status": "OPEN"
 }`
 
+If no alert was found by specified parameters the response will be `{ "status": "No alert" }`
+
 
 * `/alerts` - get all alerts by status
 
@@ -26,4 +28,37 @@ Parameter | Type | Required | Description
 `status`    | String | Yes  | Get alerts wit status: `OPEN`, `CLOSE`
 `sort`      | String | No   | Sort alerts by field, possible values: `startTime`, `updateTime`, `duration`, `score`, `metrics`. Default - `updateTime`
 `order`     | String | No   | Alerts sort order: `asc`, `desc`. Default - `desc`
-`startTime` | Integer| No   | Retrieve alerts which started after this time (epoch time), default one week
+`startTime` | Integer| No   | Retrieve alerts which started after this time (epoch time), default one week. Notice: this filter will be applied only for `CLOSE` status. In case of `OPEN` status all open alerts will be returned.
+
+
+Request example:
+
+`curl -X GET http://locahost:8080/alerts?status=OPEN`
+
+Response:
+
+`{
+  "alertGroups": [
+    {
+      "alerts": [
+        {
+          "startTime": 1623223687,
+          "updateTime": 1623223687,
+          "endTime": 1623223687,
+          "status": "OPEN",
+          "type": "anomaly",
+          "metrics": [
+            {
+              "host": "us_host18",
+              "what": "traffic_in",
+              "score": 0.8723423
+            }
+          ]
+        }
+      ],
+      "id": "33b5676573-80as-4k73-99ca-asdf8897afdafya",
+      "name": "Drop in traffic in"
+    }
+  ],
+  "total": 1
+}`

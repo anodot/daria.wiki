@@ -125,8 +125,6 @@ docker-compose up -d
 
 ### Docker Compose installation
 
-Attach to docker container with the agent and run database migrations
-
 ```
 docker exec -it anodot-agent bash
 ```

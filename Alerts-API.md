@@ -38,27 +38,51 @@ Request example:
 Response:
 
 `{
+
   "alertGroups": [
+
     {
+
       "alerts": [
+
         {
+
           "startTime": 1623223687,
+
           "updateTime": 1623223687,
+
           "endTime": 1623223687,
+
           "status": "OPEN",
+
           "type": "anomaly",
+
           "metrics": [
+
             {
+
               "host": "us_host18",
+
               "what": "traffic_in",
+
               "score": 0.8723423
+
             }
+
           ]
+
         }
+
       ],
+
       "id": "33b5676573-80as-4k73-99ca-asdf8897afdafya",
+
       "name": "Drop in traffic in"
+
     }
+
   ],
-  "total": 1
+
+  
+"total": 1
 }`

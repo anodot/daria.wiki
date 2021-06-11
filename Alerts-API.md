@@ -26,7 +26,7 @@ If no alert was found by specified parameters the response will be `{ "status": 
 Parameter | Type | Required | Description
 ----------|------|----------|------------
 `status`    | String | Yes  | Get alerts wit status: `OPEN`, `CLOSE`
-`sort`      | String | No   | Sort alerts by field, possible values: `startTime`, `updateTime`, `duration`, `score`, `metrics`. Default - `updateTime`
+`sort`      | String | No   | Sort alerts by field, possible values: `startTime`, `updateTime`, `score`, `metrics`. Default - `updateTime`
 `order`     | String | No   | Alerts sort order: `asc`, `desc`. Default - `desc`
 `startTime` | Integer| No   | Retrieve alerts which started after this time (epoch time), default one week. Notice: this filter will be applied only for `CLOSE` status. In case of `OPEN` status all open alerts will be returned.
 

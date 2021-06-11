@@ -37,7 +37,7 @@ Request example:
 
 Response:
 
-`{
+```{
   "alertGroups": [
     {
       "alerts": [
@@ -61,4 +61,4 @@ Response:
     }
   ],
 "total": 1
-}`
+}```

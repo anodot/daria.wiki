@@ -9,9 +9,11 @@ Parameter | Type | Required | Description
 `startTime` | Integer| No   | Retrieve alerts which started after this time (epoch time), default one week
 
 Request example:
+
 `curl -X GET http://locahost:8080/alert/status?alertName=drop_in_bps&host=us_host18`
 
 Response:
+
 `{
   "status": "OPEN"
 }`

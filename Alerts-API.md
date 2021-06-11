@@ -1,6 +1,7 @@
 Daria agent provides API endpoints that allow you to get triggered alerts of your Anodot account.
 
-* `/alert/status` - get alert status by alert group name.
+## Get alert status by alert group name
+* `/alert/status`
 
 Parameter | Type | Required | Description
 ----------|------|----------|------------
@@ -21,7 +22,8 @@ Response:
 If no alert was found by specified parameters the response will be `{ "status": "No alert" }`
 
 
-* `/alerts` - get all alerts by status
+## Get all alerts by status
+* `/alerts`
 
 Parameter | Type | Required | Description
 ----------|------|----------|------------

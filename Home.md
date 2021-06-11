@@ -160,8 +160,8 @@ You will need to delete pipelines, delete sources and recreate them with the new
 ```
 
 ### Docker Compose installation
-If you specified a specific version in the `docker-compose.yml` file instead of the `latest` version for `dc` and `agent` services you should first set the desired version for them.
-Execute the following commands in the directory where your `docker-compose.yml` lies:
+If you used a specific version in the `docker-compose.yml` file instead of the `latest` for `dc` and `agent` services you should first set the desired version for them.
+Execute the following commands in the directory where the `docker-compose.yml` is located:
 ```bash
 docker-compose pull
 docker-compose up -d

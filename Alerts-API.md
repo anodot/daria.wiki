@@ -1,7 +1,10 @@
 Daria agent provides API endpoints that allow you to get triggered alerts of your Anodot account.
 
 ## Get alert status by alert group name
-```/alert/status```
+Endpoint
+```
+/alert/status
+```
 
 Parameter | Type | Required | Description
 ----------|------|----------|------------
@@ -34,8 +37,10 @@ Parameter | Type | Required | Description
 
 
 Request example:
-
-`curl -X GET http://locahost:8080/alerts?status=OPEN`
+Endpoint
+```
+curl -X GET http://locahost:8080/alerts?status=OPEN
+```
 
 Response:
 

@@ -152,7 +152,7 @@ Where `streamsets-agent-0` should be replaced with the actual pod name
 - If you upgrade from a version `<1.6.0` kafka pipelines will be deprecated. They will still be running but you won't be able to update them.
 You will need to delete pipelines, delete sources and recreate them with the new config according to the documentation
 
-In order to upgrade the agent you should make such steps depending on the way the agent was installed:
+**In order to upgrade the agent you should make such steps depending on the way the agent was installed:**
 
 ### Script installation
 ```

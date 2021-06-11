@@ -53,7 +53,8 @@ Parameter | Type | Required | Description
 
 **Response:**
 
-```{
+```
+{
   "alertGroups": [
     {
       "alerts": [
@@ -77,7 +78,8 @@ Parameter | Type | Required | Description
     }
   ],
 "total": 1
-}```
+}
+```
 
 ### Error response
 

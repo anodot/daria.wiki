@@ -22,13 +22,17 @@ Parameter | Type | Required | Description
 
 **Request example:**
 
-`curl -X GET http://locahost:8080/alert/status?alertName=drop_in_bps&host=us_host18`
+```
+curl -X GET http://locahost:8080/alert/status?alertName=drop_in_bps&host=us_host18
+```
 
 **Response:**
 
-`{
+```
+{
   "status": "OPEN"
-}`
+}
+```
 
 If no alert was found by specified parameters the response will be `{ "status": "No alert" }`
 
@@ -49,7 +53,9 @@ Parameter | Type | Required | Description
 
 
 **Request example:**
-`curl -X GET http://locahost:8080/alerts?status=OPEN`
+```
+curl -X GET http://locahost:8080/alerts?status=OPEN
+```
 
 **Response:**
 

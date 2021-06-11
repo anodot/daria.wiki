@@ -157,16 +157,15 @@ You will need to delete pipelines, delete sources and recreate them with the new
 ### Script installation
 ```
 ./agent.sh upgrade
-agent pipeline update
 ```
 
 ### Docker Compose installation
+If you specified a specific version in the `docker-compose.yml` file instead of the `latest` version for `dc` and `agent` services you should first set the desired version for them.
 Execute the following commands in the directory where your `docker-compose.yml` lies:
 ```bash
 docker-compose pull
 docker-compose up -d
-docker exec -it anodot-agent bash
-agent pipeline update
+docker exec -i anodot-agent agent pipeline update
 ```
 
 ### Kubernetes installation

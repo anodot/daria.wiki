@@ -178,7 +178,7 @@ agent pipeline update
 agent pipeline update
 ```
 
-### Basic flow
+## Basic flow
 
 1. Add a streamsets instance
 ```

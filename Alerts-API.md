@@ -72,3 +72,18 @@ Parameter | Type | Required | Description
   ],
 "total": 1
 }```
+
+### Error response
+
+In case a request contained an error in a field, or had a missing field, or an error occurred on the server during the request processing, the response will have `"status": "Abnormal request"` and a list of errors with their description.
+
+**Error response example:**
+```
+{
+  "status": "Abnormal request",
+  "errors": {
+    "alert_name": ["This field is required."],
+    "startTime": ["Not a valid integer value"]
+  }
+}
+```

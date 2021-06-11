@@ -89,7 +89,7 @@ curl -X GET http://locahost:8080/alerts?status=OPEN
 
 ## Error response
 
-In case a request contained an error in a field, or had a missing field, or an error occurred on the server during the request processing, the response will contain `"status": "Abnormal request"` and a list of errors with their description.
+In case a request contained an error in a field, or had a missing field, the response will contain `"status": "Abnormal request"` and a list of errors with their description.
 
 **Error response example:**
 ```
@@ -98,6 +98,18 @@ In case a request contained an error in a field, or had a missing field, or an e
   "errors": {
     "alert_name": ["This field is required."],
     "startTime": ["Not a valid integer value"]
+  }
+}
+```
+
+In case the agent wasn't able to send a request to Anodot, the response will contain `"status": "Not connected"` and a list of errors describing the connection issue.
+
+**Error response example:**
+```
+{
+  "status": "Not connected",
+  "errors": {
+    "Unauthorized": ["401 Client Error: Unauthorized for url: https://api.anodot.com/api/v2/alerts/triggered"]
   }
 }
 ```

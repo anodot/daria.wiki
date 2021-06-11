@@ -1,5 +1,11 @@
 Daria agent provides API endpoints that allow you to get triggered alerts of your Anodot account.
 
+**Contents**
+[Get alert status by alert group name](#get-alert-status-by-alert-group-name)
+[Get all alerts by status](#get-all-alerts-by-status)
+[Error response](#error-response)
+
+
 ## Get alert status by alert group name
 
 **Endpoint:**

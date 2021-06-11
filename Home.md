@@ -129,14 +129,12 @@ Attach to docker container with the agent and run database migrations
 
 ```
 docker exec -it anodot-agent bash
-alembic upgrade head
 ```
 
 ### Kubernetes installation
 
 ```shell script
 kubectl exec -it streamsets-agent-0 -c agent bash
-alembic upgrade head
 ```
 
 Where `streamsets-agent-0` should be replaced with the actual pod name
@@ -147,13 +145,11 @@ All pipelines will be automatically restarted after containers are recreated.
 
 ### Breaking compatibility
 - When upgrading from a version `>2.0.1`:
-    - Run `docker exec -i anodot-agent alembic upgrade head`
     - Sequentially run scripts from `src/agent/scripts/upgrade/` directory using the command `docker exec -i anodot-agent python src/agent/scripts/upgrade/<script_name>` (don't run scripts which version is less or equal your current agent version)
     - Run `docker exec -i anodot-agent agent pipeline update`
 - When upgrading from a version `<2.0.0`:
     - Upgrade to the 1.18.1 first
     - Install a postgres database alongside the agent (refer to the docker-compose or kubernetes installation instructions)
-    - Run `docker exec -i anodot-agent alembic upgrade head`
     - Run `docker exec -i anodot-agent python src/agent/scripts/migrate-to-db.py`
     - Sequentially run scripts from `src/agent/scripts/upgrade/` directory using the command `docker exec -i anodot-agent python src/agent/scripts/upgrade/<script_name>` (don't run scripts which version is less or equal your current agent version)
     - Run `docker exec -i anodot-agent agent pipeline update`
@@ -173,7 +169,6 @@ Execute the following commands in the directory where your `docker-compose.yml` 
 docker-compose pull
 docker-compose up -d
 docker exec -it anodot-agent bash
-alembic upgrade head
 agent pipeline update
 ```
 
@@ -183,7 +178,6 @@ agent pipeline update
 3. Attach to the agent container
 4. Run
 ```bash
-alembic upgrade head
 agent pipeline update
 ```
 

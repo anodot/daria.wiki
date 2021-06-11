@@ -2,7 +2,7 @@ Daria agent provides API endpoints that allow you to get triggered alerts of you
 
 ## Get alert status by alert group name
 
-Endpoint:
+**Endpoint:**
 ```
 /alert/status
 ```
@@ -29,7 +29,7 @@ If no alert was found by specified parameters the response will be `{ "status": 
 
 ## Get all alerts by status
 
-Endpoint
+**Endpoint**
 ```
 /alerts
 ```

@@ -76,19 +76,20 @@ Created pipeline cacti_test
 ### Pipeline File config
 
 #### Properties list
-Property | Type | Required |
----------|------|----------|
+Property | Type | Required | Description
+---------|------|----------|------------
 `source` | String | Yes | 
 `pipeline_id` | String | Yes |
 `step` | Integer | Yes |
 `interval` | Integer | Yes |
 `days_to_backfill` | Integer | No
-`delay` | Integer | No
-`properties` | Object | No
-`Tags` | Object | No
-`rename_dimensions_mapping` | Object | No
-`transform` | Object | No
-`convert_bytes_into_bits` | Boolean | No
+`delay` | Integer | No |
+`properties` | Object | No |
+`Tags` | Object | No |
+`rename_dimensions_mapping` | Object | No |
+`transform` | Object | No |
+`convert_bytes_into_bits` | Boolean | No |
+`graph_ids` | List | No | Query only specified graph ids (`local_graph_id` in cacti database)
 
 When editing pipelines only the `pipeline_id` is required.
 

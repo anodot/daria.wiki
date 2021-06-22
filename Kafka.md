@@ -206,6 +206,7 @@ Property | Required | Value type in config file | Description
 `filter` | no | Object | Filtering config
 `override_source` | no | Object | Values from here will override the same source config values for the pipeline source
 `timezone` | no | String | A timezone of a timestamp field if its type is string, e.g. Europe/London, default UTC
+`header_attributes` | no | Array | A list of dimensions that should be extracted from a Kafka message
 
 When editing pipelines only `pipeline_id` is required.
 
@@ -260,7 +261,8 @@ Property | Type | Description
     "tags": {"key1": ["value1"], "key2": ["value2"], "key3": ["value3"]},
     "override_source": {
         "conf.consumerGroup": "my_group",
-    }
+    },
+    "header_attributes": ["topic"]
   }
 ]
 ```

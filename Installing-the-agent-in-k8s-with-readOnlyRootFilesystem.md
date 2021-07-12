@@ -262,7 +262,7 @@ spec:
     spec:
       containers:
         - name: streamsets
-          image: "anodot/streamsets:3.13.3"
+          image: "anodot/streamsets:3.14.0"
           imagePullPolicy: IfNotPresent
           env:
             - name: "SDC_JAVA_OPTS"
@@ -377,7 +377,7 @@ spec:
         fsGroup: 10001
       containers:
         - name: anodot-agent
-          image: "anodot/daria:3.13.3"
+          image: "anodot/daria:3.14.0"
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

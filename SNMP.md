@@ -39,7 +39,7 @@ Property | Required |  Value type | Description
 `source` | yes | String | Source config name
 `pipeline_id`| yes | String | Unique pipeline identifier (use human-readable name so you could easily use it further)
 `interval` | yes | Integer | How often to query data
-`mibs` | yes | List | List of OIDS to retrieve from a device
+`oids` | yes | List | List of OIDS to retrieve from a device
 `values` | yes | Object | Key-value pairs (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are `gauge` (average aggregation), `counter` (sum aggregation), `running_counter`
 `measurement_names` | no | Object | Key-value pairs (`property:name`)
 `dimensions` | no | Array | List of OIDS that will be used as dimensions
@@ -57,7 +57,7 @@ When editing pipelines only `pipeline_id` is required.
   {
     "source": "snmp",
     "pipeline_id": "snmp",
-    "mibs": ["1.3.6.1.2.1.2.1.0", "1.3.6.1.2.1.1.1.0"],
+    "oids": ["1.3.6.1.2.1.2.1.0", "1.3.6.1.2.1.1.1.0"],
     "values": {"1.3.6.1.2.1.2.1.0": "gauge"},
     "measurement_names": {"1.3.6.1.2.1.2.1.0": "cpu_avg"},
     "dimensions": ["1.3.6.1.2.1.1.1.0"],

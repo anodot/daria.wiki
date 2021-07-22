@@ -38,7 +38,7 @@ Property | Required |  Value type | Description
 ---------|----------|----------------------------|------------
 `source` | yes | String | Source config name
 `pipeline_id`| yes | String | Unique pipeline identifier (use human-readable name so you could easily use it further)
-`interval` | yes | Integer | How often to make a query
+`interval` | yes | Integer | How often to query data
 `mibs` | yes | List | List of mibs to retrieve from a device
 `values` | yes | Object | Key-value pairs (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are `gauge` (average aggregation), `counter` (sum aggregation), `running_counter`. If what property is not static - instead of an actual target type specify a property name where the target type is stored
 `measurement_names` | no | Object | Key-value pairs (`property:name`). If what property is not static - instead of an actual what value specify a property name where it is stored.

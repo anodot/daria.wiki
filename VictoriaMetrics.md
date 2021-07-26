@@ -33,7 +33,7 @@ All properties are required
 #### `config` object properties:
 Property | Type | Required | Description
 ---------|------|----------| -----------
-url      |String| yes     | VictoriaMetrics URL, e.g. `mongodb://mongo:27017`
+url      |String| yes     | VictoriaMetrics URL, e.g. `http://victoriametrics:8428`
 username | String | no     | username
 password | String | no     | password
 verify_ssl | Integer | no  | 0 or 1 representing a boolean, either to verify ssl certificate when connecting via https or not, 1 (true) by default

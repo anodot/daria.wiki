@@ -35,5 +35,6 @@
     * Splunk
         * [How to configure](https://github.com/anodot/daria/wiki/Splunk.-Configuration-steps)
         * [Config list](https://github.com/anodot/daria/wiki/Splunk)
+    * [Thanos](https://github.com/anodot/daria/wiki/Thanos)
     * [VictoriaMetrics](https://github.com/anodot/daria/wiki/VictoriaMetrics)
     * [Zabbix](https://github.com/anodot/daria/wiki/Zabbix)

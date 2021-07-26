@@ -2,7 +2,7 @@
 
 Property | Type | Description
 ---------|------|------------
-`type` | String | Specify source type. Value - `kafka`
+`type` | String | Specify source type. Value - `snmp`
 `name` | String | Unique source name - also the config file name
 `config` | Object | Source configuration
 

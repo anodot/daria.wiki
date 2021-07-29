@@ -68,7 +68,7 @@ services:
     restart: on-failure
     container_name: anodot-sdc
     environment:
-      SDC_JAVA_OPTS: "${SDC_JAVA_OPTS} -Xmx4096m -Xms4096m -server"
+      SDC_JAVA_OPTS: "${SDC_JAVA_OPTS} -Xmx8096m -Xms8096m -server"
     volumes:
       - sdc-data:/data
 
@@ -79,6 +79,9 @@ services:
     restart: always
     environment:
       LISTEN_PORT: 8080
+      AGENT_DB_HOST: 'db'
+      AGENT_DB_USER: 'agent'
+      AGENT_DB_PASSWORD: 'agent'
     stdin_open: true
     tty: true
     depends_on:

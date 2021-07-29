@@ -78,13 +78,13 @@ services:
     hostname: agent
     restart: always
     environment:
-      STREAMSETS_URL: 'http://dc:18630'
+      LISTEN_PORT: 8080
     stdin_open: true
     tty: true
     depends_on:
       - dc
     ports:
-      - 8080:80
+      - 8080:8080
     volumes:
       - sdc-data:/sdc-data
 
@@ -185,7 +185,7 @@ root@agent:/usr/src/app# agent streamsets add
 Enter streamsets url: http://dc:18630
 Username [admin]: 
 Password [admin]: 
-Agent external URL [http://anodot-agent]: 
+Agent external URL [http://anodot-agent]: http://anodot-agent:8080
 ```
 
 2. Create a destination.

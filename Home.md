@@ -142,6 +142,10 @@ Where `streamsets-agent-0` should be replaced with the actual pod name
 
 ## How to upgrade
 ### Breaking compatibility
+- When upgrade to version >=3.14.0:
+    The user which container runs on was changed from root to `agent`. It doesn't allow to run processes on port 80 anymore, so we need to change listening port for the agent API
+    - Add environmental variable `LISTEN_PORT: 8080` to the container. (docker-compose example is in the installation section)
+    - For all streamsets do `agent streamsets edit STREAMSETS_URL` and for the agent URL change the port to 8080. (this will cause all pipelines to be updated)
 - When upgrading from a version `>2.0.1`:
     - Sequentially run scripts from `src/agent/scripts/upgrade/` directory using the command `docker exec -i anodot-agent python src/agent/scripts/upgrade/<script_name>` (don't run scripts which version is less or equal your current agent version)
     - Run `docker exec -i anodot-agent agent pipeline update`

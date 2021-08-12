@@ -87,6 +87,9 @@ Resources:
               Ref: AWS::Region
             awslogs-stream-prefix: agent-ecs
         Name: agent
+        Environment:
+        - Name: LISTEN_PORT
+          Value: 8080
       Cpu: "1024"
       ExecutionRoleArn:
         Ref: AgentTaskExecutionRole

@@ -86,6 +86,7 @@ services:
     tty: true
     depends_on:
       - dc
+      - db
     ports:
       - 8080:8080
     volumes:

@@ -93,7 +93,7 @@ services:
       - sdc-data:/sdc-data
 
   db:
-    image: postgres
+    image: postgres:9.6.19
     restart: always
     environment:
       POSTGRES_USER: agent

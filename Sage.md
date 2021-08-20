@@ -1,20 +1,4 @@
 
-### Source config
-
-- Sage API URL 
-- Sage API token
-
-#### Example:
-
-```
-> agent source create
-Choose source (mongo, kafka, influx, sage): sage
-Enter unique name for this source config: sage_source
-Sage API URL: https://ui.sage/mage/api/search
-Sage API token: verylongtokenhere
-Source config created
-```
-
 ### Source file config
 
 Property | Type | Description
@@ -46,52 +30,6 @@ All properties are required
     }
   }
 ]
-```
-
-
-### Pipeline config
-
-- *Pipeline ID* - unique pipeline identifier (use a human-readable name so you could easily use it further)
-- *Query file path* - path to a file with sage query. It's recommended to put it to `/usr/src/app/data/sage_queries/` directory
-- *Delay, minutes* - default 0, how many time to wait until data is ready
-- *Interval, minutes* - how often to make a query
-- *Number of days to backfill* - default 0
-- *Count records?* - to include the number of records as separate metric, default `No`
-- *Measurement name* - `what` property for counting records
-- (Advanced) *Is 'what' property static?* - if yes, then what property is constant (Measurement name), if no - get value for what property from data
-- (Advanced) *Values array path* - Values array path - skip it
-- *Value columns with target types* - key-value pairs separated with spaces, format `column_name:target_type column2_name:target_type`. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation), `running_counter`. If `what` property is not static - specified target type will be used for all metrics, or specify a property name where target type is stored
-- *Measurement properties names* - key-value pairs separated with spaces, format `column_name:what column2_name:whar2`. If `what` property is not static - instead of an actual `what` value specify a property name where it is stored.
-- *Dimensions* - Dimension names delimited with spaces.
-- (Advanced) *Static dimensions* - dimensions with static values to pass to Anodot.  Format - `key1:value1 key2:value2 key3:value3`
-- (Advanced) *Tags* - tags.  Format - `key1:value1 key2:value2 key3:value3`
-
-#### Example:
-
-```
-> agent pipeline create
-Choose source config (sage_source) [sage_source]: 
-Pipeline ID (must be unique): sage_pipeline
-Count records? [y/N]: y
-Measurement name: transactions_count
-Value columns with target types. Example - property:counter property2:gauge []: amount:gauge duration:gauge
-Measurement names. Example -  property:what property2:what2 []: amount:transaction_amount duration:transaction_duration
-Dimensions [[]]: type status
-Created pipeline test
->
-> agent pipeline create -a
-Choose source config (sage_source) [sage_source]: 
-Pipeline ID (must be unique): sage_pipeline
-Count records? [y/N]: y
-Measurement name: transactions_count
-Is `what` property static?: y
-Values array path []: 
-Value columns with target types. Example - property:counter property2:gauge []: value:counter
-Measurement names. Example -  property:what property2:what2 []: value:name 
-Dimensions [[]]: dim1 dim2
-Static dimensions []: key1:value1 key2:value2 key3:value3
-Tags []: key1:value1 key2:value2 key3:value3
-Created pipeline test
 ```
 
 ### Pipeline File config
@@ -134,3 +72,13 @@ When editing pipelines only `pipeline_id` is required.
   }
 ]
 ```
+
+### Troubleshooting
+If you see no data for a pipeline check `sage_http_error` metric.
+- 4xx errors mean authentication problems like incorrect sage token.
+- 5xx errors mean problems ether with the query or with sage itself being unavailable. To troubleshoot check query in the sage ui
+
+### Recommended alerts to set:
+- Non-negative delta for `pipeline_outgoing_records_total` equals 0 or no data.
+  This will allow to track if a pipeline stops sending any data 
+

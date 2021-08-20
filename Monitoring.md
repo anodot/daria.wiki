@@ -33,3 +33,7 @@ Set an environmental variable `MONITORING_SEND_TO_CLIENT=false` for the agent co
 
 ### Monitoring the agent with Prometheus
 You can add the agent as a target for Prometheus. Metric are available on `http://<agent-host>/metrics`
+
+### Recommended alerts to set:
+- Non-negative delta for `pipeline_outgoing_records_total` equals 0 or no data.
+  This will allow to track if a pipeline stops sending data 

@@ -266,3 +266,6 @@ Property | Type | Description
   }
 ]
 ```
+
+### Using metrics 3.0 and Anodot schema
+- If you set the option `static_what: false` that means that measurement names are generated dynamically. Because we don't know measures in advance we can't create schema and use metrics 3.0 protocol

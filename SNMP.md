@@ -40,7 +40,7 @@ Property | Required |  Value type | Description
 `pipeline_id`| yes | String | Unique pipeline identifier (use human-readable name so you could easily use it further)
 `interval` | yes | Integer | How often to query data
 `oids` | yes | List | List of OIDS to retrieve from a device
-`values` | yes | Object | Key-value pairs (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are `gauge` (average aggregation), `counter` (sum aggregation), `running_counter`
+`values` | yes | Object | Key-value pairs (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are `gauge` (average aggregation), `counter` (sum aggregation), `running_counter` (will calculate the difference between the last value and current value)
 `measurement_names` | no | Object | Key-value pairs (`property:name`)
 `dimensions` | no | Array | List of OIDS that will be used as dimensions
 `properties`| no | Object | Dimensions with static values to pass to Anodot. Object with key-value pairs

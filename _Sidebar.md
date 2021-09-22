@@ -25,6 +25,7 @@
         * [Authentication](https://github.com/anodot/daria/wiki/Kafka:-authentication)
         * [Distributing the load](https://github.com/anodot/daria/wiki/Kafka:-distributing-the-load)
         * [Filtering and transformations](https://github.com/anodot/daria/wiki/Kafka:-filtering-and-transformations)
+        * [Periodic watermarks](https://github.com/anodot/daria/wiki/Periodic-watermarks)
         * [Use cases](https://github.com/anodot/daria/wiki/Kafka:-use-cases)
         * [Troubleshooting](https://github.com/anodot/daria/wiki/Kafka:-troubleshooting)
     * [MongoDB](https://github.com/anodot/daria/wiki/MongoDB)

@@ -207,6 +207,7 @@ Property | Required | Value type in config file | Description
 `override_source` | no | Object | Values from here will override the same source config values for the pipeline source
 `timezone` | no | String | A timezone of a timestamp field if its type is string, e.g. Europe/London, default UTC
 `header_attributes` | no | Array | A list of dimensions that should be extracted from Kafka message headers
+`periodic_watermark` | no | Object | Configuration for agent to send watermarks to Anodot periodically
 
 When editing pipelines only `pipeline_id` is required.
 
@@ -236,6 +237,12 @@ Property | Type | Description
 Property | Type | Description
 ---------|------|------------
 `conf.consumerGroup` | String | Kafka consumer group that is used to retrieve data
+
+#### `periodic_watermark` object properties:
+Property | Type | Description
+---------|------|------------
+`bucket_size` | String | How often to send watermarks to Anodot. Possible values: 1m, 5m, 1h, 1d
+`delay` | Integer | How long to wait after last data point was sent before sending the watermark. Delay must be less then kafka data arrival interval
 
 #### Example
 

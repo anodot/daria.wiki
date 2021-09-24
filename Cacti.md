@@ -90,6 +90,7 @@ Property | Type | Required | Description
 `transform` | Object | No |
 `convert_bytes_into_bits` | Boolean | No |
 `graph_ids` | List | No | Query only specified graph ids (`local_graph_id` in cacti database)
+`add_graph_name_dimension` | Bool | No | Add graph name as a dimension to metrics. Default false
 
 When editing pipelines only the `pipeline_id` is required.
 

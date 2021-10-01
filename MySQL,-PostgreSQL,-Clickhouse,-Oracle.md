@@ -1,4 +1,4 @@
-Supported versions: MySQL 5.7+, MySQL 8.0+, PostgreSQL 9.4+, Clickhouse 
+Supported versions: MySQL 5.7+, MySQL 8.0+, PostgreSQL 9.4+, Clickhouse, Oracle 12+ 
 
 ### System requirements
 4 CPU and 2.5 Gb RAM for 2000 records per second.
@@ -44,7 +44,7 @@ All properties are required
 #### `config` object properties:
 Property | Type | Description
 ---------|------|------------
-`connection_string` | String | Format: `mysql://user@host:port/database`
+`connection_string` | String | Format: `mysql://user@host:port/database`, for Oracle `oracle:thin:@<host>:<port>:<sid>`
 `hikariConfigBean.useCredentials` | Bool | If true - use username and password for authentication (default false)
 `hikariConfigBean.username` | String | Username
 `hikariConfigBean.password` | String | Password
@@ -75,6 +75,20 @@ Property | Type | Description
     "connection_string": "mysql://mysql:3306/test",
     "hikariConfigBean.username": "root",
     "hikariConfigBean.password": "password",
+    "hikariConfigBean.useCredentials": true
+  }
+}
+```
+
+#### Oracle example:
+```json
+{
+  "name": "oracle_db",
+  "type": "oracle",
+  "config": {
+    "connection_string": "oracle:thin:@host:1521:ORCL",
+    "hikariConfigBean.username": "admin",
+    "hikariConfigBean.password": "admin",
     "hikariConfigBean.useCredentials": true
   }
 }

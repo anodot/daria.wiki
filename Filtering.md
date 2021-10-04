@@ -1,3 +1,5 @@
+### Using filtering via CLI
+
 Example:
 
 ```
@@ -34,6 +36,7 @@ To specify negation wrap expression in parentheses and put `!` in the beginning
 "status" == "success" && !("info/type" matches "[a-z]+")
 ```
 
+### Using filtering via file configuration
 Here's an example of setting filtering via file:
 ```
 [{

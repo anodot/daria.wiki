@@ -1,3 +1,9 @@
+* [Source config](#source-config)
+* [Source file config](#source-file-config)
+* [Pipeline config](#pipeline-config)
+* [Pipeline file config](#pipeline-file-config)
+* [Filtering](#filtering)
+
 ### Source config
 
 - *URL* - the URL of the Zabbix server in format scheme://host:port
@@ -110,7 +116,13 @@ Property | Required | Type
 `tags` | no | Object
 `properties` | no | Object
 `delay` | no | Integer
-`filter` | no | Object, to learn more visit #[filtering](https://github.com/anodot/daria/wiki/Filtering) page
+`filter` | no | Object
+
+
+#### `filter` object properties:
+Property | Type | Description
+---------|------|------------
+`condition` | String | Condition according to which values will be filtered, read more [here](https://github.com/anodot/daria/wiki/Filtering)
 
 When editing pipelines only `pipeline_id` is required.
 
@@ -234,3 +246,6 @@ The resulting data that will be sent to Anodot will look like this:
     "tags": {}
 }
 ```
+
+###Filtering
+To learn more about filtering please see the [wiki page](https://github.com/anodot/daria/wiki/Filtering)

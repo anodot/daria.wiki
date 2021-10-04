@@ -1,6 +1,6 @@
 # Welcome to Anodot Daria Agent's documentation!
 
-* [Main concepts](#main-concepts])
+* [Main concepts](#main-concepts)
 * [How to install](#how-to-install)
 * [How to upgrade](#how-to-upgrade)
 * [How to access the agent](#how-to-access-the-agent)

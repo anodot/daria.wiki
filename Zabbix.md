@@ -247,5 +247,5 @@ The resulting data that will be sent to Anodot will look like this:
 }
 ```
 
-###Filtering
-To learn more about filtering please see the [wiki page](https://github.com/anodot/daria/wiki/Filtering)
+### Filtering
+Filtering can be added when creating/editing a pipeline via file, see the [filter object](https://github.com/anodot/daria/wiki/Zabbix#filter-object-properties) section and read the [wiki page](https://github.com/anodot/daria/wiki/Filtering)

@@ -1,3 +1,6 @@
+* [Using filtering via CLI](#using-filtering-via-cli)
+* [Using filtering via file configuration](#using-filtering-via-file-configuration)
+
 ### Using filtering via CLI
 
 Example:
@@ -48,6 +51,3 @@ Here's an example of setting filtering via file:
   }
 }]
 ```
-
-# Transformations
-See [transformations](https://github.com/anodot/daria/wiki/Transformations) page

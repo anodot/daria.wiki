@@ -110,6 +110,7 @@ Property | Required | Type
 `tags` | no | Object
 `properties` | no | Object
 `delay` | no | Integer
+`filter` | no | Object, to learn more visit #[filtering](https://github.com/anodot/daria/wiki/Filtering) page
 
 When editing pipelines only `pipeline_id` is required.
 

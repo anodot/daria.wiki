@@ -148,7 +148,7 @@ When editing pipelines only `pipeline_id` is required.
     ],
     "delay": 0,
     "filter": {
-      "condition": "'host' != 'us-1'"
+      "condition": "'hostname' != 'us-1'"
     }
 }]
 ```

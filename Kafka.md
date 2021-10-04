@@ -1,3 +1,10 @@
+* [Source config](#source-config])
+* [Source file config](#source-file-config])
+* [Pipeline config](#pipeline-config])
+* [Pipeline file config](#pipeline-file-config])
+* [Using metrics 3.0 and Anodot schema](#using-metrics-30-and-anodot-schema])
+* [Sending periodic watermarks](#periodic-watermarks])
+
 Supported versions: Kafka  `0.10`, `0.11`, `1.0+`, `2.0+`
 
 ### Source config

@@ -12,6 +12,7 @@
 * [Data formats (JSON, CSV, AVRO, LOG)](https://github.com/anodot/daria/wiki/Data-formats-(JSON,-CSV,-AVRO,-LOG))
 * [How to parse logs with grok patterns](https://github.com/anodot/daria/wiki/Parsing-log-messages-with-grok-patterns)
 * [Automated pipelines creation](https://github.com/anodot/daria/wiki/Automated-pipelines-creation)
+* [Filtering](https://github.com/anodot/daria/wiki/Filtering)
 * [Transformation files](https://github.com/anodot/daria/wiki/Transformations)
 * Integrations
     * [Cacti](https://github.com/anodot/daria/wiki/Cacti)

@@ -34,5 +34,17 @@ To specify negation wrap expression in parentheses and put `!` in the beginning
 "status" == "success" && !("info/type" matches "[a-z]+")
 ```
 
+Here's an example of setting filtering via file:
+```
+[{
+  "pipeline_id": "my_pipeline",
+  "source": "my_source",
+  ...
+  "filter": {
+    "condition": "'status' == 'success' && !('info/type' matches '[a-z]+')"
+  }
+}]
+```
+
 # Transformations
 See [transformations](https://github.com/anodot/daria/wiki/Transformations) page

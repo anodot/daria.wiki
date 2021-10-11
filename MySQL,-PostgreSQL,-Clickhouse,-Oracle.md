@@ -1,7 +1,7 @@
 Supported versions: MySQL 5.7+, MySQL 8.0+, PostgreSQL 9.4+, Clickhouse, Oracle 12+ 
 
 ### System requirements
-4 CPU and 2.5 Gb RAM for 2000 records per second.
+4 CPU and 2.5 Gb RAM for 2000 records per second. Minimum RAM required: 4GB
 
 ### Source CLI config
 

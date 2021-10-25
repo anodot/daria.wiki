@@ -273,4 +273,8 @@ docker exec -i anodot-agent cat /var/log/agent.log
     4. See logs `destination_logs`
     5. After troubleshooting stop the pipeline and disable logs because they consume a lot of space `agent pipeline destination-logs --disable PIPELINE_ID`
     
+
+### Frequently asked questions
+- Can I edit a pipeline name? 
+- No, you need to delete the pipeline and create a new one with a new name
     

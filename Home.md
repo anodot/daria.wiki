@@ -275,6 +275,6 @@ docker exec -i anodot-agent cat /var/log/agent.log
     
 
 ### Frequently asked questions
-- Can I edit a pipeline name? 
-- No, you need to delete the pipeline and create a new one with a new name
+#### Can I edit a pipeline name? 
+No, you need to delete the pipeline and create a new one with a new name
     

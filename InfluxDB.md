@@ -183,7 +183,7 @@ When editing pipelines only `pipeline_id` is required.
   "source": "test_influx",
   "pipeline_id": "test_influx_file_short",
   "measurement_name": "cpu_test",
-  "value": ["usage_active", "usage_idle"],
+  "value": {"usage_active": "gauge", "usage_idle": "gauge"},
   "dimensions": ["cpu", "host", "zone"]
 }
 ```
@@ -195,7 +195,7 @@ When editing pipelines only `pipeline_id` is required.
     "source": "test_influx",
     "pipeline_id": "test_influx_file_full",
     "measurement_name": "cpu_test",
-    "value": ["usage_active", "usage_idle"],
+    "value": {"usage_active": "gauge", "usage_idle": "gauge"},
     "dimensions": {
       "required": ["cpu", "host"],
       "optional": ["zone"]

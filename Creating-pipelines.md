@@ -92,6 +92,8 @@ Specifications are available on the corresponding source page in this wiki
 You can create a pipeline, that will pull data from a source and keep it without any transformations in your local file system. It might be used for debugging purposes or in order to see in what format data is stored.
 
 To do that use the command
-```agent pipeline create-raw -f path/to/file.json```
+```
+agent pipeline create-raw -f path/to/file.json
+```
 
 Requirements for such pipelines are the same as for regular pipelines, except that some fields are not needed, such as `dimensions` or `values`. You can find a list of required fields for raw pipelines on the corresponding integration description pages.

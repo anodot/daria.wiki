@@ -77,6 +77,8 @@ When editing pipelines only `pipeline_id` is required.
 
 ### Raw pipeline file config
 
+To create a raw pipeline use the command `agent pipeline create-raw -f path/to/config.json`
+
 #### Properties list
 Property | Required | Value type in config file | Description
 ---------|----------|---------------------------|------------
@@ -85,3 +87,20 @@ Property | Required | Value type in config file | Description
 `interval`  | yes | Integer     | Query data every N seconds
 `oids` | yes | List | List of OIDS to retrieve from a device
 `send_data_format` | no | String | Choose a data format in which the data will be saved to the filesystem. Possible values are: `JSON`, `DELIMITED`. Default: `DELIMITED`
+
+#### Example:
+```
+[
+  {
+    "source": "snmp_raw",
+    "pipeline_id": "snmp_raw",
+    "oids": [
+      "1.3.6.1.2.1.1.1.0",
+      "1.3.6.1.2.1.1.2.0",
+      "1.3.6.1.2.1.1.4.0"
+    ],
+    "interval": "5m"
+  }
+]
+
+```

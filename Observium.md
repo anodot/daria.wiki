@@ -65,16 +65,24 @@ Property | Required | Value type in config file | Description
 
 ### Default dimensions list
 #### Ports endpoint
+```
 ['ifName', 'ifAlias', 'ifDescr', 'ifSpeed', 'sysName', 'location', 'processor_type', 'processor_name', 'Memory_Pool_ID', 'Memory_Pool_Description', 'Memory_Pool_Vendor', 'storage_description', 'storage_type']
+```
 
 #### Mempools endpoint
+```
 ['mempool_id', 'mempool_descr', 'mempool_mib']
+```
 
 #### Processors endpoint
+```
 ['processor_type', 'processor_descr']
+```
 
 #### Storage endpoint
+```
 ['storage_descr', 'storage_type']
+```
 
 ### Default measurements list
 #### Ports endpoint

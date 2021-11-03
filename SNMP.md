@@ -1,3 +1,7 @@
+* [Source file config](#source-file-config)
+* [Pipeline file config](#pipeline-file-config)
+* [Raw pipeline file config](#raw-pipeline-file-config)
+
 ### Source file config
 
 Property | Type | Description

@@ -10,7 +10,7 @@ All properties are required
 
 #### `config` object properties:
 Property | Type | Required | Description
----------|------|-----------------------
+---------|------|----------|------------
 `url`      |String| yes | Observium URL
 `endpoint` | String | yes | From which endpoint to collect data. Available options are: `ports`, `mempools`, `processors`, `storage`
 `username` | String | yes | API username

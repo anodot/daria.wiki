@@ -1,4 +1,4 @@
-You can create and edit pipelines with CLI or with file configs:
+You can create and edit sources and pipelines with CLI or with file configs:
 
 ## CLI commands:
 ```

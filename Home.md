@@ -13,11 +13,10 @@
 ### Agent structure
 ![agent structure](https://github.com/anodot/daria/blob/master/docs/img/system_description.svg)
 
-### Config structure
 - **Source** - This is where you want your data to be pulled from.
 - **Destination** - Where to put your data. Available destinations: *http client* - Anodot rest API endpoint
 - **Pipeline** - pipelines connect sources and destinations with data processing and transformation stages.
-- **Raw pipeline** - are pipelines that pull data from a data source and save it to your local filesystem without any transformations. Desired output directory might be configured via `LOCAL_DESTINATION_OUTPUT_DIR` environment variable in the agent docker container.
+- **Raw pipeline** - are pipelines that pull data from a data source and save it to your local filesystem without any transformations. Desired output directory might be configured via `LOCAL_DESTINATION_OUTPUT_DIR` environment variable in the agent docker container, by default it's `/usr/src/app/local-output`.
 
 ![CLI config structure](https://github.com/anodot/daria/blob/master/docs/img/CLI_config_structure.svg)
 

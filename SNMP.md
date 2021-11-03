@@ -70,3 +70,14 @@ When editing pipelines only `pipeline_id` is required.
 ]
 
 ```
+
+### Raw pipeline file config
+
+#### Properties list
+Property | Required | Value type in config file | Description
+---------|----------|---------------------------|------------
+`source` | yes | String | Source config name
+`pipeline_id` | yes | String | Unique pipeline identifier
+`interval`  | yes | Integer     | Query data every N seconds
+`oids` | yes | List | List of OIDS to retrieve from a device
+`send_data_format` | no | String | Choose a data format in which the data will be saved to the filesystem. Possible values are: `JSON`, `DELIMITED`. Default: `DELIMITED`

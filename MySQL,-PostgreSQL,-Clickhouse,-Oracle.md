@@ -1,3 +1,9 @@
+* [Source CLI config](#source-cli-config)
+* [Source file config](#source-file-config)
+* [Pipeline CLI config](#pipeline-cli-config)
+* [Pipeline file config](#pipeline-file-config)
+* [Raw pipeline file config](#raw-pipeline-file-config)
+
 Supported versions: MySQL 5.7+, MySQL 8.0+, PostgreSQL 9.4+, Clickhouse, Oracle 12+ 
 
 ### System requirements
@@ -14,17 +20,17 @@ Supported versions: MySQL 5.7+, MySQL 8.0+, PostgreSQL 9.4+, Clickhouse, Oracle 
 ```
 > agent source create
 Choose source (influx, kafka, mongo, mysql): mysql
-Enter unique name for this source config: mysql_source
+Enter a unique name for this source config: mysql_source
 Connection string: mysql://root@mysql:3306/test
 Username []: 
 Password []:
 Source config created
 ```
-- use password (**do not specify username in the connection string**)
+- use password (**do not specify the username in the connection string**)
 ```
 > agent source create
 Choose source (influx, kafka, mongo, mysql): mysql
-Enter unique name for this source config: mysql_source
+Enter a unique name for this source config: mysql_source
 Connection string: mysql://mysql:3306/test
 Username []: root
 Password []: password
@@ -66,7 +72,7 @@ Property | Type | Description
   }
 }
 ```
-- use password (**do not specify username in the connection string**)
+- use password (**do not specify the username in the connection string**)
 ```json
 {
   "name": "mysql_source",
@@ -97,7 +103,7 @@ Property | Type | Description
 ### Pipeline CLI config
 
 * *Pipeline ID* - unique pipeline identifier (use a human-readable name so you could easily use it further)
-* *Query* - query. Please always add `{TIMESTAMP_CONDITION}` constant to the where clause so agent can make queries based on timestamp 
+* *Query* - query. Please always add `{TIMESTAMP_CONDITION}` constant to the where clause so the agent can make queries based on the timestamp 
 * *Delay*, minutes - default 0, how many time to wait until data is ready
 * *Interval*, seconds - how often to make a query
 * *Collect since (days ago)* - default 0
@@ -105,7 +111,7 @@ Property | Type | Description
 * *Value columns with target types* - key-value pairs separated with spaces, format `column_name:target_type column2_name:target_type`. Target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation)
 - *Timestamp column name*
 - *Timestamp column type* - default :code:`unix`
-    - `datetime` (if column has database specific datetime type like `DATETIME` in mysql)
+    - `datetime` (if the column has database-specific datetime type like `DATETIME` in MySQL)
     - `unix_ms` (unix timestamp in milliseconds)
     - `unix` (unix timestamp in seconds)
 * *Dimensions* - Names of columns delimited with spaces.
@@ -154,15 +160,15 @@ Use schema? [Y/n]: y
 Property | Required | Property name in config file | Value type in config file | Description
 ---------|----------|------------------------------|---------------------------|------------
 *Source* | yes | source | String | Source config name
-*Pipeline ID* | yes | `pipeline_id` | String | Unique pipeline identifier (use human-readable name so you could easily use it further)
-*Query* | yes | `query` | String | Query. Please always add `{TIMESTAMP_CONDITION}` constant to the where clause so agent can make queries based on timestamp 
+*Pipeline ID* | yes | `pipeline_id` | String | Unique pipeline identifier (use a human-readable name so you could easily use it further)
+*Query* | yes | `query` | String | Query. Please always add `{TIMESTAMP_CONDITION}` constant to the where clause so the agent can make queries based on the timestamp 
 *Collect since*     | yes | `days_to_backfill`     | Integer                   | Collect data starting N days ago
 *Query interval*    | yes | `interval`             | Integer                   | Query data every N seconds
 *Delay*             | no  | `delay`                | Integer                   | Collect data with a specified delay, e.g. the pipeline will retrieve data until `now -(minus) delay`, it will not fetch the latest data immediately
 *Values* | yes | `values` | object | Key-value pairs. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation). If `what` property is not static - instead of an actual target type specify a property name where the target type is stored
 *Count records?* | no | `count_records` | Bool | to include amount of records as separate metric, default `false`
 *Dimensions* | yes | `dimensions` | List of strings | Names of columns which will be used as dimensions, columns may be only string. These fields may be missing in a record
-*Timestamp* | yes | `timestamp` | Object | Names of columns which will be used as dimensions, columns may be only string
+*Timestamp* | yes | `timestamp` | Object | Names of columns which will be used as dimensions, columns may only be strings
 *Static dimensions* | no | `properties` | Object with key-value pairs | Dimensions with static values to pass to Anodot.
 *Tags* | no | `tags` | Object with key-value pairs | Tags
 *Use schema* | no | `use_schema` | Boolean | Should the pipeline use schema to send metrics to Anodot. Default - true
@@ -215,3 +221,20 @@ All properties are required
   }
 ]
 ```
+
+
+### Raw pipeline file config
+
+#### Properties list
+Property | Required | Value type in config file | Description
+---------|----------|---------------------------|------------
+`source` | yes | String | Source config name
+`pipeline_id` | yes | String | Unique pipeline identifier
+`query` | yes | String | Query. Please always add `{TIMESTAMP_CONDITION}` constant to the where clause so agent can make queries based on timestamp 
+`interval`  | yes | Integer     | Query data every N seconds
+`delay`     | no | Integer      | Collect data with a specified delay, e.g. the pipeline will retrieve data until `now -(minus) delay`, it will not fetch the latest data immediately
+`timestamp` | yes | Object | Names of columns which will be used as dimensions, columns may be only string
+`days_to_backfill` | no | Integer | Collect data starting N days ago
+`max_number_of_metrics` | no | Integer | Set this field if you want to save only a certain number of records to the filesystem
+`logging_of_queries_enabled` | no | Boolean | Enables logging of SQL queries into the local destination file along with data that was retrieved
+`send_data_format` | no | String | Choose a data format in which the data will be saved to the filesystem. Possible values are: `JSON`, `DELIMITED`. Default: `DELIMITED`

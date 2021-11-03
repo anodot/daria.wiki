@@ -167,7 +167,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Delay*             | no  | `delay`                | Integer                   | Collect data with a specified delay, e.g. the pipeline will retrieve data until `now -(minus) delay`, it will not fetch the latest data immediately
 *Values* | yes | `values` | object | Key-value pairs. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation). If `what` property is not static - instead of an actual target type specify a property name where the target type is stored
 *Count records?* | no | `count_records` | Bool | to include amount of records as separate metric, default `false`
-*Dimensions* | yes | `dimensions` | List of strings | Names of columns which will be used as dimensions, columns may be only string. These fields may be missing in a record
+*Dimensions* | yes | `dimensions` | List of strings | Names of columns which will be used as dimensions, columns may only be strings. These fields may be missing in a record
 *Timestamp* | yes | `timestamp` | Object | Names of columns which will be used as dimensions, columns may only be strings
 *Static dimensions* | no | `properties` | Object with key-value pairs | Dimensions with static values to pass to Anodot.
 *Tags* | no | `tags` | Object with key-value pairs | Tags
@@ -233,7 +233,7 @@ Property | Required | Value type in config file | Description
 `query` | yes | String | Query. Please always add `{TIMESTAMP_CONDITION}` constant to the where clause so agent can make queries based on timestamp 
 `interval`  | yes | Integer     | Query data every N seconds
 `delay`     | no | Integer      | Collect data with a specified delay, e.g. the pipeline will retrieve data until `now -(minus) delay`, it will not fetch the latest data immediately
-`timestamp` | yes | Object | Names of columns which will be used as dimensions, columns may be only string
+`timestamp` | yes | Object | Names of columns which will be used as dimensions, columns may only be strings
 `days_to_backfill` | no | Integer | Collect data starting N days ago
 `max_number_of_metrics` | no | Integer | Set this field if you want to save only a certain number of records to the filesystem
 `logging_of_queries_enabled` | no | Boolean | Enables logging of SQL queries into the local destination file along with data that was retrieved

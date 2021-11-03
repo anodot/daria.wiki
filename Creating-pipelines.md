@@ -98,4 +98,4 @@ agent pipeline create-raw -f path/to/file.json
 
 Requirements for such pipelines are the same as for regular pipelines, except that some fields are not needed, such as `dimensions` or `values`. You can find a list of required fields for raw pipelines on the corresponding integration description pages.
 
-Desired output directory might be configured via LOCAL_DESTINATION_OUTPUT_DIR environment variable in the agent docker container, by default it's /usr/src/app/local-output.
+Desired output directory might be configured via `LOCAL_DESTINATION_OUTPUT_DIR` environment variable in the agent docker container, by default it's `/usr/src/app/local-output`.

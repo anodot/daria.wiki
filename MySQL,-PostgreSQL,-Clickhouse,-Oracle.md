@@ -225,6 +225,8 @@ All properties are required
 
 ### Raw pipeline file config
 
+To create a raw pipeline use the command `agent pipeline create-raw -f path/to/config.json`
+
 #### Properties list
 Property | Required | Value type in config file | Description
 ---------|----------|---------------------------|------------
@@ -238,3 +240,21 @@ Property | Required | Value type in config file | Description
 `max_number_of_metrics` | no | Integer | Set this field if you want to save only a certain number of records to the filesystem
 `logging_of_queries_enabled` | no | Boolean | Enables logging of SQL queries into the local destination file along with data that was retrieved
 `send_data_format` | no | String | Choose a data format in which the data will be saved to the filesystem. Possible values are: `JSON`, `DELIMITED`. Default: `DELIMITED`
+
+#### Example:
+```
+[
+  {
+    "source": "mysql_raw",
+    "pipeline_id": "mysql_raw",
+    "interval": 300,
+    "days_to_backfill": 30,
+    "query": "SELECT * FROM test WHERE {TIMESTAMP_CONDITION} AND Country = 'USA'",
+    "timestamp": {
+      "type": "unix_ms",
+      "name": "timestamp_unix_ms"
+    },
+    "send_data_format": "JSON"
+  }
+]
+```

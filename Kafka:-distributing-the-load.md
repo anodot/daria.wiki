@@ -1,7 +1,7 @@
 A single pipeline can consume about 1000 eps. In case you have more than 1000 eps in your Kafka topic you need to split the load between pipelines so data could arrive at Anodot in real-time. You can do that by correctly partitioning the data inside the topic
 
 ## Partitioning the Kafka topic
-You can split data to different partitions and use multiple threads to consume the data
+You can split data into different partitions and use multiple threads to consume the data
 ![Kafka partitions](https://github.com/anodot/daria/blob/master/docs/img/kafka_partitions.png)
 
 ### Managing the order of Kafka data records when streaming to Anodot
@@ -16,7 +16,7 @@ To enable ordered processing of the Kafka records you need to make sure that:
 
 * The producers of a given combination of measurement and dimensions are storing such records to the same partition.
 
-* You do not use transformations feature because changing metrics after fetching them from Kafka may affect the ordering
+* You do not use the transformations feature because changing metrics after fetching them from Kafka may affect the ordering
 
 The order of messages arrival to Anodot from a Kafka topic:
 ![Kafka order](https://github.com/anodot/daria/blob/master/docs/img/kafka_order.png)

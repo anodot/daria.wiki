@@ -10,7 +10,7 @@
 ```
 > agent source create -a
 Choose source (influx, kafka, mongo, mysql, postgres, elastic, ..., solarwinds): solarwinds
-Enter unique name for this source config: solarwinds_1
+Enter a unique source name: solarwinds_1
 SolarWinds API URL: https://solarwinds:17778
 SolarWinds API username []: username
 SolarWinds API password []: password
@@ -65,10 +65,10 @@ query_timeout | Integer | no
         - `unix` (unix timestamp in seconds)
         - `datetime` date type in elasticsearch
     - *Timestamp format string* - if timestamp property type is string - specify format according to this [spec](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html). [Test here](http://www.sdfonlinetester.info)
-- *Count records* - to include the number of records as separate metric, default false
+- *Count records* - to include the number of records as a separate metric, default false
 - *Name of a field containing metric value with target type. Example - field1:counter field2:gauge*
 - *Metric names* - key-value pairs separated with spaces, format `column_name:what`
-- *Required dimensions* - Names of properties delimited with spaces. If these fields are missing in a record, it goes to error stage. Format - `dimension1 dimension2`
+- *Required dimensions* - Names of properties delimited with spaces. If these fields are missing in a record, it goes to the error stage. Format - `dimension1 dimension2`
 - *Optional dimensions* - Names of properties delimited with spaces. These fields may be missing in a record. Format - `dimension1 dimension2`
 - *Static dimensions* - dimensions with static values to pass to Anodot. Format - `key1:value1 key2:value2`
 - *Tags*
@@ -100,7 +100,7 @@ Would you like to see the result data preview? [Y/n]: n
 ### Pipeline File config
 
 #### Properties list
-Property | Required | Property name in config file | Value type in config file
+Property | Required | Property name in config file | Value type in the config file
 ---------|----------|------------------------------|--------------------------
 *Source*      | yes      | `source`                | String
 *Pipeline ID* | yes      | `pipeline_id`           | String

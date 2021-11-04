@@ -14,7 +14,7 @@ Property | Type | Required | Description
 url      |String| yes     | Thanos query URL, e.g. `https://thanos:8080`
 username | String | no     | username
 password | String | no     | password
-verify_ssl | Integer | no  | 0 or 1 representing a boolean, either to verify ssl certificate when connecting via https or not, 1 (true) by default
+verify_ssl | Boolean | no  | whether to verify SSL certificate when connecting via HTTPS, default: `true`
 query_timeout | Integer | no | VictoriaMetrics query timeout in seconds, 15 by default
 
 **Example**

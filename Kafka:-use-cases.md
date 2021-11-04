@@ -1,6 +1,6 @@
 # Running counters
 If the value of your metrics is an increasing counter you can specify `running_counter` as a target type.
-Agent will count the difference between values. 
+The agent will count the difference between values. 
 
 The state is stored in memory and is not persistent between restarts of the pipeline
 
@@ -80,7 +80,7 @@ configuring the pipeline.
 ]
 ```
 
-For measurement name you need to specify the name of the property where it's stored (`metric` in this case)
+For the measurement name you need to specify the name of the property where it's stored (`metric` in this case)
 And also you need to specify `"static_what": false` option
 
 **Result**
@@ -116,7 +116,7 @@ And also you need to specify `"static_what": false` option
 ]
 ```
 
-If not all your metrics in the topic have the same target type, you can also specify a property where target type is stored
+If not all your metrics in the topic have the same target type, you can also specify a property where the target type is stored
 instead of a static target type:
 
 **Input data**

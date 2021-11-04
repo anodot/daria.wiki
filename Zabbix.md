@@ -9,7 +9,7 @@
 - *URL* - the URL of the Zabbix server in format scheme://host:port
 - *Zabbix user* - user name to authenticate on the Zabbix server
 - *Zabbix password* - password to authenticate on the Zabbix server
-- (advanced) *Query timeout* - How much time to wait until for the response from Zabbix server when querying data. Default - 300 sec
+- (advanced) *Query timeout* - How much time to wait until for the response from the Zabbix server when querying data. Default - 300 sec
 
 #### Example:
 
@@ -60,14 +60,14 @@ Property | Type | Required
 ### Pipeline config
 
 - *Pipeline ID* - unique pipeline identifier (use a human-readable name so you could easily use it further)
-- *File with query params* - path to the file that contains zabbix query params
+- *File with query params* - path to the file that contains Zabbix query params
 - *Collect since (days ago)* - collect data from Zabbix starting from N days ago
 - *Query interval (in seconds)* - query data every N seconds
 - *Count records?* - to include the number of records as a separate metric, default `No`
 - *Measurement name* - `what` property for counting records
 - *Value properties with target types* - key-value pairs separated by space, format `column_name:target_type column2_name:target_type`. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation), `running_counter`
 - *Measurement properties names* - key-value pairs separated by space, format `column_name:what`. `what` is a property name where the value is stored.
-- *Dimensions* - names of properties delimited by spaces. If any of the specified dimensions is missing in the Zabbix record, it will be ommitted. Format - `dimension1 dimension2`
+- *Dimensions* - names of properties delimited by spaces. If any of the specified dimensions is missing in the Zabbix record, it will be omitted. Format - `dimension1 dimension2`
 - *Delay* - Collect data with a specified delay, e.g. the pipeline will retrieve data until `now -(minus) delay`, it will not fetch the latest data immediately. Default - 0
 - (Advanced) *Transformations files paths* - Additional transformations to be applied to the data retrieved from Zabbix, see [transformations](https://github.com/anodot/daria/wiki/Transformations) page to learn more
 - (Advanced) *Static dimensions* - dimensions with static values to pass to Anodot.  Format - `key1:value1 key2:value2 key3:value3`
@@ -186,7 +186,7 @@ Example of the history data:
 ```
 
 Requirements:
-- the `name` field contains `content provider`, `measurement name` and `service provider` separated by dashes. So measurement name and dimensions should be extracted from this field. Measurement name is at position 2, the rest are dimensions
+- the `name` field contains `content provider`, `measurement name` and `service provider` separated by dashes. So measurement name and dimensions should be extracted from this field. The measurement name is at position 2, the rest are dimensions
 - `server` dimension should be taken from the `host` field of `hosts`
 
 Pipeline creation example:
@@ -221,7 +221,7 @@ Would you like to see the result data preview? [Y/n]: n
 }
 ```
 
-Pipeline with the name `zabbix` was created, it will use the query from the `query.json` file. It will fetch data by 5 minutes batches (300 sec). Value for every measurement will be taken from the history `value` field, and the measurement name will be taken from the `what` field, as we specified `value:what`. But as this field does not exist in the original data, we created the transform file.
+A pipeline with the name `zabbix` was created, it will use the query from the `query.json` file. It will fetch data by 5 minutes batches (300 sec). Value for every measurement will be taken from the history `value` field, and the measurement name will be taken from the `what` field, as we specified `value:what`. But as this field does not exist in the original data, we created the transform file.
 
 *transform.csv*
 ```

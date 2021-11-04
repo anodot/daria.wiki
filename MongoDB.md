@@ -6,14 +6,14 @@ Supported versions: MongoDB 3.0+
 - *Connection string* - database connection string e.g. `mongodb://mongo:27017`
 - *Username*
 - *Password*
-- *Authentication Source* - for delegated authentication, specify alternate database name. Leave blank for normal authentication
+- *Authentication Source* - for delegated authentication, specify an alternate database name. Leave blank for normal authentication
 - *Database*
 - *Collection*
 - *Offset type* - `OBJECTID`, `STRING` or `DATE`. Default - `OBJECTID`
 - *Initial offset* - Number of days ago or specific date (format `YYYY-MM-DD HH:mm:ss`) when to start pulling data from (default 3 days ago). 
 - *Offset field* - default `_id`
 - *Batch size* - how many records to send to further pipeline stages. Default - 1000 records
-- *Max batch wait time (seconds)* - how many time to wait until batch will reach it's size. Default - 5 seconds
+- *Max batch wait time (seconds)* - how much time to wait until the batch reaches its size. Default - 5 seconds
 
 #### Example:
 
@@ -41,7 +41,7 @@ Source config created
 Property | Type | Description
 ---------|------|------------
 `type` | String | Specify source type. Value - `influx`
-`name` | String | Unique source name - also the config file name
+`name` | String | Unique source name - also the config filename
 `config` | Object | Source configuration
 
 All properties are required

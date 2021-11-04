@@ -15,19 +15,19 @@ Supported versions: Kafka  `0.10`, `0.11`, `1.0+`, `2.0+`
 - *Topic list* - Kafka topics list
 - *Number of threads* - default 1, number of threads to consume data 
 - *Initial offset* - values: EARLIEST, LATEST, TIMESTAMP
-- *Offset timestamp (unix timestamp in milliseconds)* - if initial offset is TIMESTAMP then specify it here
+- *Offset timestamp (unix timestamp in milliseconds)* - if the initial offset is TIMESTAMP then specify it here
 - (advanced) *Data format*. Allowed values: `JSON`, `DELIMITED`, `AVRO`. Default - `JSON`. [Data formats config examples](https://github.com/anodot/daria/wiki/Data-formats-(JSON,-CSV,-AVRO,-LOG))
 - (advanced) *Change fields names* for `DELIMITED` data. Format - `key:val,key2:val2,key3:val3`
 - (advanced) *Schema file path* for `AVRO` format - specify file path with json schema  
 - (advanced) *Max Batch Size (records)* - how many records to send to further pipeline stages. Default - 1000 records
-- (advanced) *Batch Wait Time (ms)* - how many time to wait until batch will reach it's size. Default - 1000 ms
+- (advanced) *Batch Wait Time (ms)* - how much time to wait until batch will reach its size. Default - 1000 ms
 
 #### Example:
 
 ```
 > agent source create
 Choose source (mongo, kafka, influx): kafka
-Enter unique name for this source config: kafka_test_topic
+Enter a unique name for this source config: kafka_test_topic
 Kafka broker connection string: kafka:9092,kafka2:9092
 Topic list: test_topic
 Number of threads [1]: 5
@@ -117,14 +117,14 @@ All properties are required
 ### Pipeline config
 
 - *Pipeline ID* - unique pipeline identifier (use a human-readable name so you could easily use it further)
-- *Count records?* - to include the number of records as separate metric, default `No`
+- *Count records?* - to include the number of records as a separate metric, default `No`
 - *Measurement name* - `what` property for counting records
 - (Advanced) *Is 'what' property static?* - if yes, then what property is constant (Measurement name), if no - get value for what property from data
 - (Advanced) *Values array path* - Values array path
-- *Value columns with target types* - key-value pairs separated with spaces, format `column_name:target_type column2_name:target_type`. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation), `running_counter`. If `what` property is not static - specified target type will be used for all metrics, or specify a property name where target type is stored
+- *Value columns with target types* - key-value pairs separated with spaces, format `column_name:target_type column2_name:target_type`. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation), `running_counter`. If `what` property is not static - a specified target type will be used for all metrics, or specify a property name where the target type is stored
 - *Measurement properties names* - key-value pairs separated with spaces, format `column_name:what column2_name:whar2`. If `what` property is not static - instead of an actual `what` value specify a property name where it is stored.
 - Timestamp config
-    - Use kafka timestamp or take it from data
+    - Use Kafka timestamp or take it from data
     - *Timestamp property name*
     - *Timestamp property type* `unix`
         - `string` (must specify format)
@@ -132,14 +132,14 @@ All properties are required
         - `unix` (unix timestamp in seconds)
     - *Timestamp format string* - if the timestamp property type is string - specify format according to this [spec](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html). [Test here](http://www.sdfonlinetester.info)
     - *Timezone* - if the timestamp property type is string you can specify a timezone for it (e.g. Europe/London), UTC by default.
-- *Required dimensions* - Names of properties delimited with spaces. If these fields are missing in a record, it goes to error stage. Format - `dimension1 dimension2`
+- *Required dimensions* - Names of properties delimited with spaces. If these fields are missing in a record, it goes to the error stage. Format - `dimension1 dimension2`
 - *Optional dimensions* - Names of properties delimited with spaces. These fields may be missing in a record. Format - `dimension1 dimension2`
 - *Consumer group name*  - Kafka consumer group that will be used to retrieve data
 - (Advanced) *Static dimensions* - dimensions with static values to pass to Anodot.  Format - `key1:value1 key2:value2 key3:value3`
 - (Advanced) *Tags* - tags.  Format - `key1:value1 key2:value2 key3:value3`
-- (Advanced) *Filter Condition* - Additional filtering to be applied on the data retrieved from kafka. See [Kafka Filtering](https://github.com/anodot/daria/wiki/Kafka---Filtering) page for details.
+- (Advanced) *Filter Condition* - Additional filtering to be applied on the data retrieved from Kafka. See [Kafka Filtering](https://github.com/anodot/daria/wiki/Kafka---Filtering) page for details.
 
-If your JSON data has nested structure you can specify path to required field with `/` sign.
+If your JSON data has a nested structure you can specify a path to the required field with the `/` sign.
 #### JSON example
 ```json
 
@@ -198,9 +198,9 @@ Created pipeline test
 Property | Required | Value type in config file | Description
 ---------|----------|---------------------------|------------
 `source` | yes | String | Source config name
-`pipeline_id` | yes | String | Unique pipeline identifier (use human-readable name so you could easily use it further)
+`pipeline_id` | yes | String | Unique pipeline identifier (use a human-readable name so you could easily use it further)
 `static_what` | no | bool | If measurement_name is static. Default `true`
-`count_records` | no | bool | to include the number of records as separate metric, default false
+`count_records` | no | bool | to include the number of records as a separate metric, default false
 `values_array_path` | no | Values array path
 `values_array_filter_metrics` | no | Values array filter metrics
 `count_records_measurement_name` | no | String | `what` property for counting records
@@ -249,7 +249,7 @@ Property | Type | Description
 Property | Type | Description
 ---------|------|------------
 `bucket_size` | String | The bucket of what size you want to close after sending data. Possible values: _1m_, _5m_, _1h_, _1d_. For example, data is loaded into Kafka once per day, then if you set `bucket_size` to `1d`, after the data has been sent by the pipeline, today's bucket will be closed and Anodot will expect the next data point to arrive tomorrow.
-`delay` | Integer | How long to wait after last data point was sent before sending the watermark. Delay must be less then kafka data arrival interval. The value is in *seconds*
+`delay` | Integer | How long to wait after the last data point was sent before sending the watermark. Delay must be less than Kafka data arrival interval. The value is in *seconds*
 
 #### Example
 

@@ -26,7 +26,7 @@ services:
       - "38080:38080"   
 ```
 
-TCP server on the agent will listen to port `38080`. This port number should be used when configuring agent source and messages forwarding.
+TCP server on the agent will listen to port `38080`. This port number should be used when configuring the agent source and messages forwarding.
 
 3. Now let's test the connection between the Splunk server and the agent. You can download our test client here [Anodot TCP client command-line application](https://github.com/anodot/daria/releases/tag/1.9.1)
 
@@ -38,7 +38,7 @@ message sent
 message sent
 ```
 
-- On agent side, use `nc` tool for starting a simple TCP server which will output messages to the console
+- On the agent side, use `nc` tool for starting a simple TCP server that will output messages to the console
 ```
 docker exec -it anodot-sdc bash -c "nc -l -p 38080 -v"
 listening on [::]:38080 ...
@@ -51,9 +51,9 @@ connect to [::ffff:172.24.0.3]:38080 from ip-172-24-0-1.ec2.internal:40160 ([::f
 
 4. Once the connection from Splunk server to Anodot agent can be successfully established, proceed with Splunk configuration.
 
-Splunk forwarders can forward raw data to Anodot system over a plain TCP socket. Because they are forwarding to a non-Splunk system, they can send only raw data.
+Splunk forwarders can forward raw data to the Anodot system over a plain TCP socket. Because they are forwarding to a non-Splunk system, they can send only raw data.
 
-By editing `outputs.conf`, `props.conf`, and `transforms.conf`, you can configure a heavy forwarder to route data conditionally to Anodot system, in the same way, that it routes data conditionally to other Splunk instances. You can filter the data by `host`, `source`, or `source type`. You can also use regular expressions to further qualify the data. More details on Splunk fields could be found [here](#https://docs.splunk.com/Documentation/Splunk/8.0.2/Data/Aboutdefaultfields)
+By editing `outputs.conf`, `props.conf`, and `transforms.conf`, you can configure a heavy forwarder to route data conditionally to the Anodot system, in the same way, that it routes data conditionally to other Splunk instances. You can filter the data by `host`, `source`, or `source type`. You can also use regular expressions to further qualify the data. More details on Splunk fields could be found [here](#https://docs.splunk.com/Documentation/Splunk/8.0.2/Data/Aboutdefaultfields)
 
 Example on how to forward data based on `source`:
 

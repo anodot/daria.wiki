@@ -15,7 +15,7 @@ For the above example, grok pattern will look like this:
 
 ### Examples:
 
-Assuming you want to stream this kind of messages to Anodot:
+Assuming you want to stream such a kind of messages to Anodot:
 ```
 55.3.244.1 GET /index.html 15824 0.043 1584531391
 ```
@@ -136,7 +136,7 @@ Here you can find the list of supported patterns [grok patterns list](https://st
 
 Also, you can create your own custom patterns and combine them together to parse messages.
 You do that in a separate file and later specify that file path in the source configuration.
-Content of this file will look like this:
+The content of this file will look like this:
 
 ```
 <PATTERN NAME> <grok pattern>
@@ -151,7 +151,7 @@ Let's parse this log message:
 Jan 23 2020 06:25:43 mailserver14 message-id=<20130101142543.5828399CCAF@mailserver14.example.com>
 ```
 
-We don't have a predefined pattern for this kind of datetime and here we have and id `BEF25A72965` for which we want to use regex.
+We don't have a predefined pattern for this kind of DateTime and here we have an id `BEF25A72965` for which we want to use regex.
 We create a file `custom_patterns.txt` inside the agent container. Content of this file will be:
 ```
 FULL_YEAR \d{4}

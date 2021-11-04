@@ -1,6 +1,6 @@
 Supported versions: InfluxDB 1.0+
 
-Influx integration requires write access to store state of pipelines (last processed timestamp). It can be stored in the same DB as a source data or in a separate database installed, for example alongside the agent.
+Influx integration requires write access to store state of pipelines (last processed timestamp). It can be stored in the same DB as source data or in a separate database installed, for example alongside the agent.
 
 Data is written to measurement name `agent_timestamps` with tag `pipeline_id` and a field `last_timestamp`. Example: `agent_timestamps,pipeline_id=<pipeline_id> last_timestamp=<timestamp>`
 
@@ -10,18 +10,18 @@ Data is written to measurement name `agent_timestamps` with tag `pipeline_id` an
 * *Username*
 * *Password*
 * *Database*
-* *Write InfluxDB API url* - ex. `http://influx:8086` or `https://influx:8086`. Agent needs to store it's state in influx so if you have read-only access to your data, here you can specify a different db for writing
+* *Write InfluxDB API url* - ex. `http://influx:8086` or `https://influx:8086`. The agent needs to store its state in influx so if you have read-only access to your data, here you can specify a different DB for writing
 * *Username*
 * *Password*
 * *Write Database*
-* *Initial offset* - string, specify date in format "dd/MM/yyyy HH:mm" from which to pull data from or amount of days (integer) ago. By default data is pulled from current timestamp.
+* *Initial offset* - string, specify the date in the format "dd/MM/yyyy HH:mm" from which to pull data from or amount of days (integer) ago. By default, data is pulled from the current timestamp.
 
 #### Example:
 
 ```
 > agent source create
 Choose source (mongo, kafka, influx): influx
-Enter unique name for this source config: influx_source
+Enter a unique name for this source config: influx_source
 InfluxDB API url: http://influx:8086
 Username: user
 Password: password
@@ -33,7 +33,7 @@ Source config created
 ```
 > agent source create
 Choose source (mongo, kafka, influx): influx
-Enter unique name for this source config: influx_source
+Enter a unique name for this source config: influx_source
 InfluxDB API url: http://influx:8086
 Username: user_ro
 Password: password
@@ -51,7 +51,7 @@ Source config created
 Property | Type | Description
 ---------|------|------------
 `type` | String | Specify source type. Value - `influx`
-`name` | String | Unique source name - also the config file name
+`name` | String | Unique source name - also the config filename
 `config` | Object | Source configuration
 
 All properties are required
@@ -67,7 +67,7 @@ Property | Type | Required | Description
 `write_db` | String | no | Influx database name
 `write_username` | String | no | Influx username
 `write_password` | String | no | Password 
-`offset` | String | no | Specify date in format "dd/MM/yyyy HH:mm" from which to pull data from or amount of days (integer) ago. If string is empty, data is pulled from the beginning.
+`offset` | String | no | Specify the date in the format "dd/MM/yyyy HH:mm" from which to pull data from or amount of days (integer) ago. If the string is empty, data is pulled from the beginning.
 
 All properties are required
 
@@ -92,8 +92,8 @@ All properties are required
 
 ### Pipeline CLI config
 
-* *Pipeline ID* - unique pipeline identifier (use human-readable name so you could easily use it further)
-* *Measurement name* - metric name in InfluxDB from which to make query. Also this is added as dimension `measurement_category` to result
+* *Pipeline ID* - unique pipeline identifier (use a human-readable name so you could easily use it further)
+* *Measurement name* - metric name in InfluxDB from which to make a query. Also, this is added as dimension `measurement_category` to result
 * *Value* - enter column names, separated with spaces or `*` to select all fields
 * *Target type* - represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation)
 * Dimensions. (**NOTE: Values for dimensions should be stored as [tags](https://docs.influxdata.com/influxdb/v1.7/concepts/glossary/#tag) in Influx DB.**)
@@ -104,7 +104,7 @@ All properties are required
         * *Optional dimensions* - Names of columns delimited with spaces. These fields may be missing in a record
 * (Advanced) *Static dimensions* - dimensions with static values to pass to Anodot.  Format - key1:value1 key2:value2 key3:value3
 * (Advanced) *Tags* - tags. Format - key1:value1 key2:value2 key3:value3
-* *Delay* - how many time to wait until data has arrived, default 0. Format: Number + unit, example: 10s, 15m, 1h
+* *Delay* - how much time to wait until data has arrived, default 0. Format: Number + unit, example: 10s, 15m, 1h
 * *Interval* - How often to make a query, integer, seconds. Default - 60 seconds
 * (Advanced) *Filtering condition* - condition to add to the where clause (use InfluxDB query syntax)
 
@@ -150,14 +150,14 @@ Created pipeline influx_cpu
 Property | Required | Property name in config file | Value type in config file | Description
 ---------|----------|------------------------------|---------------------------|------------
 *Source* | yes | source | String | Source config name
-*Pipeline ID* | yes | `pipeline_id` | String | Unique pipeline identifier (use human-readable name so you could easily use it further)
-*Measurement name* | yes | `measurement_name` | String | metric name in InfluxDB from which to make query. Also this is added as dimension `measurement_category` to result
+*Pipeline ID* | yes | `pipeline_id` | String | Unique pipeline identifier (use a human-readable name so you could easily use it further)
+*Measurement name* | yes | `measurement_name` | String | metric name in InfluxDB from which to make a query. Also, this is added as dimension `measurement_category` to result
 *Value* | yes | `value` | List of strings | Value column names, columns may be only numeric. If you want to select all fields, use `["*"]`
 *Target type* | no | `target_type` | String | represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation)
-*Dimensions* | yes | `dimensions` | List of strings | Names of columns which will be used as dimensions, columns may be only string. These fields may be missing in a record
+*Dimensions* | yes | `dimensions` | List of strings | Names of columns that will be used as dimensions, columns may only be strings. These fields may be missing in a record
 *Static dimensions* | no | `properties` | Object with key-value pairs | Dimensions with static values to pass to Anodot as dimensions.
 *Tags* | no | `tags` | Object with key-value pairs | Tags
-*Delay* | no | `delay` | String | how many time to wait until data has arrived, default 0. Format: Number + unit, example: 10s, 15m, 1h
+*Delay* | no | `delay` | String | how much time to wait until data has arrived, default 0. Format: Number + unit, example: 10s, 15m, 1h
 *Interval* | no | `interval` | Integer | How often to make a query, integer, seconds. Default - 60 seconds
 *Filtering condition* | no | `filtering` | String | condition to add to the where clause (use InfluxDB query syntax)
 
@@ -165,7 +165,7 @@ When editing pipelines only `pipeline_id` is required.
 
 **Advanced configs**
 
-- *Dimensions* - You can specify required and optional dimensions. If required column is missing in the record, it goes to error stage. If optional dimension is missing - record goes to further processing
+- *Dimensions* - You can specify required and optional dimensions. If a required column is missing in the record, it goes to the error stage. If an optional dimension is missing - the record goes to further processing
 ```json
 {
   "dimensions": {

@@ -249,7 +249,7 @@ Property | Type | Description
 Property | Type | Description
 ---------|------|------------
 `bucket_size` | String | The bucket of what size you want to close after sending data. Possible values: _1m_, _5m_, _1h_, _1d_. For example, data is loaded into Kafka once per day, then if you set `bucket_size` to `1d`, after the data has been sent by the pipeline, today's bucket will be closed and Anodot will expect the next data point to arrive tomorrow.
-`delay` | Integer | How long to wait after last data point was sent before sending the watermark. Delay must be less then kafka data arrival interval
+`delay` | Integer | How long to wait after last data point was sent before sending the watermark. Delay must be less then kafka data arrival interval. The value is in *seconds*
 
 #### Example
 

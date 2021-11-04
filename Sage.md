@@ -38,9 +38,9 @@ All properties are required
 Property | Required |  Value type | Description
 ---------|----------|----------------------------|------------
 `source` | yes | String | Source config name
-`pipeline_id`| yes | String | Unique pipeline identifier (use human-readable name so you could easily use it further)
+`pipeline_id`| yes | String | Unique pipeline identifier (use a human-readable name so you could easily use it further)
 `interval` | yes | Integer | How often to make a query
-`delay` | no | Integer | default 0, how many time to wait until data is ready
+`delay` | no | Integer | default 0, how much time to wait until data is ready
 `days_to_backfill` | no | Integer | default 0, days t backfill
 `static_what` | no | bool | If measurement_name is static. Default `true`
 `count_records` | no | bool | to include the number of records as separate metric, default false
@@ -75,10 +75,10 @@ When editing pipelines only `pipeline_id` is required.
 
 ### Troubleshooting
 If you see no data for a pipeline check `sage_http_error` metric.
-- 4xx errors mean authentication problems like incorrect sage token.
-- 5xx errors mean problems ether with the query or with sage itself being unavailable. To troubleshoot check query in the sage ui
+- 4xx errors mean authentication problems like an incorrect Sage token.
+- 5xx errors mean problems either with the query or with Sage itself being unavailable. To troubleshoot check query in the Sage UI
 
 ### Recommended alerts to set:
 - Non-negative delta for `pipeline_outgoing_records_total` equals 0 or no data.
-  This will allow to track if a pipeline stops sending any data 
+  This will track if the pipeline stops sending data.
 

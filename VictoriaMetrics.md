@@ -3,7 +3,7 @@
 - *VictoriaMetrics API URL* - a URL to access VictoriaMetrics, example `http://victoriametrics:8428`
 - *Username*
 - *Password*
-- *Verify ssl certificate?* - should the ssl certificate be verified when using https
+- *Verify ssl certificate?* - should the SSL certificate be verified when using HTTPS
 - *Query timeout* - VictoriaMetrics query timeout
 
 #### Example:
@@ -11,7 +11,7 @@
 ```
 > agent source create -a
 Choose source (influx, kafka, mongo, mysql, postgres, elastic, splunk, directory, sage, victoria): victoria
-Enter unique name for this source config: victoria_test
+verify_ssl: victoria_test
 VictoriaMetrics API URL: http://victoriametrics:8428
 VictoriaMetrics username []: username
 VictoriaMetrics password []: password
@@ -36,7 +36,7 @@ Property | Type | Required | Description
 url      |String| yes     | VictoriaMetrics URL, e.g. `http://victoriametrics:8428`
 username | String | no     | username
 password | String | no     | password
-verify_ssl | Integer | no  | 0 or 1 representing a boolean, either to verify ssl certificate when connecting via https or not, 1 (true) by default
+verify_ssl | Boolean | no  | whether to verify SSL certificate when connecting via HTTPS, default: `true`
 query_timeout | Integer | no | VictoriaMetrics query timeout in seconds, 15 by default
 
 **Example**
@@ -55,7 +55,7 @@ query_timeout | Integer | no | VictoriaMetrics query timeout in seconds, 15 by d
 ```
 ### Pipeline CLI config
 
-Example of a query: {\_\_name__=~"log.*"}[10s] - this query will return all metrics which names start with log and are in the range of 10 seconds before the specified timestamp (the timestamp is passed as a part of a query request sent to VictoriaMetrics)
+Example of a query: {\_\_name__=~"log.*"}[10s] - this query will return all metrics which names start with a log and are in the range of 10 seconds before the specified timestamp (the timestamp is passed as a part of a query request sent to VictoriaMetrics)
 
 #### Example:
 

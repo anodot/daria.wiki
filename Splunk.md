@@ -16,14 +16,14 @@
 ```
 > agent source create
 Choose source (influx, kafka, mongo, mysql, postgres, elastic, splunk): splunk
-Enter unique name for this source config: splunk
+Enter a unique source name: splunk
 Ports: 9999
 Data format (JSON, DELIMITED, AVRO, LOG) [JSON]: 
 Source config created
 
 > agent source create
 Choose source (influx, kafka, mongo, mysql, postgres, elastic, splunk): splunk
-Enter unique name for this source config: splunk
+Enter a unique source name: splunk
 Ports: 9998
 Data format (JSON, DELIMITED, AVRO, LOG) [JSON]: LOG
 Grok pattern definitions file path []: 

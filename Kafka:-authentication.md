@@ -65,12 +65,12 @@ NOTE:
 When creating pipeline, set 
 `Kafka Configuration []: security.protocol:SASL_PLAINTEXT,sasl.kerberos.service.name:kafka`
 
-**Users must configure FQDN of kafka brokers when authenticating using SASL.**
-Kafka broker listener host address name must match hostname in `principal/hostname@realm` in kafka broker jaas configuration.
+**Users must configure FQDN of Kafka brokers when authenticating using SASL.**
+Kafka broker listener host address name must match the hostname in `principal/hostname@realm` in Kafka broker jaas configuration.
 
 **For example:**
 
-Consumer is using next broker URI: `kakfa-instance.anodot.com`
+The consumer is using the next broker URI: `kakfa-instance.anodot.com`
 
 Kafka broker should be configured with next SASL configuration:
 ```shell script
@@ -84,14 +84,14 @@ KafkaServer {
 };
 ```
 
-Lets break down principal name.
+Let's break down the principal name.
 
 `kafka/kakfa-instance.anodot.com@REALM`, where:
  - `kafka` - sasl.kerberos.service.name property
  - `kakfa-instance.anodot.com` - FQDN of broker listener address
  - `@REALM` - realm name
  
-When consumer will be connecting to kafka broker instance, it will lookup for next `sname` (Service Name)
+When the consumer will be connecting to the Kafka broker instance, it will lookup for the next `sname` (Service Name)
 `${sasl.kerberos.service.name}/${broker-hostname}@${REALM}`
 
 To set hostname in `sname` manually when using SASL, use next option `sasl.kerberos.domain.name`. Example: (`sasl.kerberos.domain.name: abc.com`)

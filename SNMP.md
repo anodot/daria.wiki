@@ -7,7 +7,7 @@
 Property | Type | Description
 ---------|------|------------
 `type` | String | Specify source type. Value - `snmp`
-`name` | String | Unique source name - also the config file name
+`name` | String | Unique source name - also the config filename
 `config` | Object | Source configuration
 
 All properties are required
@@ -17,7 +17,7 @@ Property | Type | Required | Description
 ---------|------|----------| -----------
 `url` | String | Yes | SNMP device URL
 `read_community` | String | Yes | SNMP read community
-`query_timeout` | Integer | No | Timout value for SNMP query
+`query_timeout` | Integer | No | Timeout value for SNMP query
 
 
 #### Example
@@ -41,7 +41,7 @@ Property | Type | Required | Description
 Property | Required |  Value type | Description
 ---------|----------|----------------------------|------------
 `source` | yes | String | Source config name
-`pipeline_id`| yes | String | Unique pipeline identifier (use human-readable name so you could easily use it further)
+`pipeline_id`| yes | String | Unique pipeline identifier (use a human-readable name so you could easily use it further)
 `interval` | yes | Integer | How often to query data
 `oids` | yes | List | List of OIDS to retrieve from a device
 `values` | yes | Object | Key-value pairs (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are `gauge` (average aggregation), `counter` (sum aggregation), `running_counter` (will calculate the difference between the last value and current value)

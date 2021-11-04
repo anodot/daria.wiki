@@ -1,6 +1,6 @@
-This collector can read files from a directory. Files must be present on the same machine where agent is installed.
+This collector can read files from a directory. Files must be present on the same machine where the agent is installed.
 
-To allow the agent to read the files you need to map the directory with container's volumes. Example:
+To allow the agent to read the files you need to map the directory with the container's volumes. Example:
 ```yaml
 services:
   dc:
@@ -12,12 +12,12 @@ services:
 ```
 
 All files must be named `<date>_<text>`, for example, `2020-01-01_data.csv`. 
-A single file must contain data only for a single [time bucket](https://support.anodot.com/hc/en-us/articles/360012367700-Data-Aggregation-per-Time-scale). The date should represent the name of the bucket. After processing a single file the bucket will be flushed and data will be available for processing and seen in the UI. Note that bucket flushing is a scheduled process and you may need to wait sometime until you will be able to see it in the UI.
+A single file must contain data only for a single [time bucket](https://support.anodot.com/hc/en-us/articles/360012367700-Data-Aggregation-per-Time-scale). The date should represent the name of the bucket. After processing a single file the bucket will be flushed and data will be available for processing and seen in the UI. Note that bucket flushing is a scheduled process and you may need to wait some time until you will be able to see it in the UI.
 
-All files must arrive to the directory strictly in chronological order.
+All files must arrive in the directory strictly in chronological order.
 
-When you create a pipeline, schema is created. All metrics you push are associated with that schema.
-If you edit the pipeline and schema changes, old schema and all metrics associated with it are deleted and the new schema is created
+When you create a pipeline, the schema is created. All metrics you push are associated with that schema.
+If you edit the pipeline schema changes as well, the old schema and all metrics associated with it are deleted and the new schema is created
 
 ### Source config
 - *Directory path* - path to the directory inside the container (in the example above it's `/home/dir-name`)
@@ -97,11 +97,11 @@ File config example:
 ### Pipeline config
 
 - *Pipeline ID* - unique pipeline identifier (use a human-readable name so you could easily use it further)
-- *Query file path* - path to the file with search query
-- *Count records?* - to include the number of records as separate metric, default `No`
+- *Query file path* - path to the file with a search query
+- *Count records?* - to include the number of records as a separate metric, default `No`
 - *Measurement name* - `what` property for counting records
 - (Advanced) *Is 'what' property static?* - if yes, then what property is constant (Measurement name), if no - get value for what property from data
-- *Value columns with target types* - key-value pairs separated with spaces, format `column_name:target_type column2_name:target_type`. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation). If `what` property is not static - instead of an actual target type specify a property name where target type is stored
+- *Value columns with target types* - key-value pairs separated with spaces, format `column_name:target_type column2_name:target_type`. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation). If `what` property is not static - instead of an actual target type specify a property name where the target type is stored
 - *Measurement properties names* - key-value pairs separated with spaces, format `column_name:what column2_name:whar2`. If `what` property is not static - instead of an actual `what` value specify a property name where it is stored.
 - Timestamp config
     - *Timestamp property name*
@@ -118,7 +118,7 @@ File config example:
 - (Advanced) *Tags* - tags.  Format - `key1:value1 key2:value2 key3:value3`
 - *Flush bucket size* - Valid values: `1m`, `5m`, `1h`, `1d`, `1w`. A bucket to flush after processing a single file
 
-If your JSON data has nested structure you can specify path to required field with `/` sign. For example:
+If your JSON data has a nested structure you can specify the path to the required field with the `/` sign. For example:
 
 ```json
 
@@ -178,10 +178,10 @@ Created pipeline test
 Property | Required | Property name in config file | Value type in config file | Description
 ---------|----------|------------------------------|---------------------------|------------
 *Source* | yes | source | String | Source config name
-*Pipeline ID* | yes | `pipeline_id` | String | Unique pipeline identifier (use human-readable name so you could easily use it further)
+*Pipeline ID* | yes | `pipeline_id` | String | Unique pipeline identifier (use a human-readable name so you could easily use it further)
 *Query file path* | Yes | `query_file` | String | Path to the file with a search query
 *Static what* | no | `static_what` | bool | If measurement_name is static
-*Count records?* | no | `count_records` | bool | to include the number of records as separate metric, default false
+*Count records?* | no | `count_records` | bool | to include the number of records as a separate metric, default false
 *Measurement name* | no | `count_records_measurement_name` | String | `what` property for counting records
 *Value columns with target types* | yes | `values` | Object | Key-value pairs (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are gauge (average aggregation), counter (sum aggregation). If what property is not static - instead of an actual target type specify a property name where the target type is stored
 *Measurement properties names* | yes | `measurement_names` | Object | Key-value pairs (`property:name`). If what property is not static - instead of an actual what value specify a property name where it is stored.

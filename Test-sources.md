@@ -8,9 +8,9 @@ mongo:
   volumes:
     - /data/db
 ```
-With this config no username and password required to log in. Connection string for the agent will be `mongodb://mongo:27017`
+With this config no username and password are required to log in. The connection string for the agent will be `mongodb://mongo:27017`
 
-To import a csv file use `mongoimport` command
+To import a CSV file use `mongoimport` command
 ```
 docker cp /path/to/file.csv mongo-source:/
 docker exec -i mongo-source mongoimport --db test --collection test_collection --type csv --headerline --file /file.csv
@@ -37,9 +37,9 @@ kafka:
     KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
 ```
 
-Topic `test` will be automatically created. Broker connection url for the agent will be `kafka:29092`
+Topic `test` will be automatically created. The broker connection URL for the agent will be `kafka:29092`
 
-To stream json file use this commands:
+To stream a JSON file use these commands:
 ```
 docker cp /path/to/file.json kafka-source:/home/test_data.json
 docker exec -i kafka-source bash -c "kafka-console-producer.sh --broker-list localhost:9092 --topic test < /home/test_data.json"

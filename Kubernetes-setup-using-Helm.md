@@ -23,7 +23,7 @@ persistence:
 helm install -f postgres-values.yaml agent-db bitnami/postgresql 
 ```
 
-2. Install Streamsets engine
+2. Install StreamSets engine
 
 - Add helm repo 
   

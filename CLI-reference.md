@@ -30,7 +30,7 @@
 
 ### 1. Data destination config.
 *Anodot API token* - You can copy it from Settings > API tokens > Data Collection in your Anodot account.
-Also here you can configure proxy for connecting to Anodot. For directory pipelines you need also to use api key [Instructions](https://support.anodot.com/hc/en-us/articles/360002631114-Token-Management-#AccessKeys)
+Also here you can configure a proxy to connect to Anodot. For directory pipelines, you also need to use an API key [Instructions](https://support.anodot.com/hc/en-us/articles/360002631114-Token-Management-#AccessKeys)
 
 ```
 agent destination
@@ -58,10 +58,10 @@ Destination configured
 - `--proxy-password` TEXT
 
 
-## Streamsets
+## StreamSets
 
-Streamsets is an engine which runs pipelines.
-You can install multiple streamsets instances on different hosts and they will be used by the agent to run pipelines
+StreamSets is an engine that runs pipelines.
+You can install multiple StreamSets instances on different hosts and they will be used by the agent to run pipelines
 
 
 
@@ -83,7 +83,7 @@ agent streamsets edit [OPTIONS] URL
 **Arguments**: `URL` - streamsets url, required argument
 
 
-### 3. List all streamsets
+### 3. List all StreamSets
 ```
 agent streamsets list
 ```
@@ -97,8 +97,8 @@ agent streamsets delete URL
 **Arguments**: `URL` - streamsets url, required argument
 
 
-### 5. Balance pipelines between streamsets
-Splits existing pipelines evenly between all streamsets so every streamsets instance runs the same number of pipelines 
+### 5. Balance pipelines between StreamSets
+Splits existing pipelines evenly between all StreamSets so every StreamSets instance runs the same number of pipelines 
 
 ```
 agent streamsets balance
@@ -186,7 +186,7 @@ agent pipeline delete PIPELINE_ID
 
 
 ### 5. Pipeline info
-Show pipeline status, errors if any, statistics about amount of records sent
+Show pipeline status, errors if any, statistics about the number of records sent
 ```
 agent pipeline info [OPTIONS] PIPELINE_ID
 ```

@@ -1,5 +1,5 @@
 ### Source config
-- *Cluster HTTP URIs* - specify multiple urls separated with coma
+- *Cluster HTTP URIs* - specify multiple URLs separated with coma
 - *Index* - Optional index to define the scope of the query. Enter an index name or a pattern
 - *Offset field* - must be of Elasticsearch type Date 
 - *Initial offset* - Offset value to use when the pipeline starts. Elasticsearch date math expression
@@ -8,7 +8,7 @@
 #### Example
 ```
 Choose source (influx, kafka, mongo, mysql, postgres, elastic): elastic
-Enter unique name for this source config: es
+Enter a unique name for this source config: es
 Cluster HTTP URIs: http://es:9200
 Connecting to the source. Check again after 2 seconds...
 Successfully connected to the source
@@ -22,7 +22,7 @@ Query interval (seconds) [1]:
 Property | Type | Description
 ---------|------|------------
 `type` | String | Specify source type. Value - `influx`
-`name` | String | Unique source name - also the config file name
+`name` | String | Unique source name - also the config filename
 `config` | Object | Source configuration
 
 All properties are required
@@ -30,7 +30,7 @@ All properties are required
 #### `config` object properties:
 Property | Type | Required | Description
 ---------|------|----------| -----------
-`conf.httpUris` | Array | Yes | ElasticSearch cluster urls 
+`conf.httpUris` | Array | Yes | ElasticSearch cluster URLs 
 `conf.index` | String | No | Optional index to define the scope of the query. Enter an index name or a pattern
 `query_interval_sec` | Integer | No | Amount of time that the origin waits between queries (seconds)
 `conf.offsetField` | String | No | Offset field

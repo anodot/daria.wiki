@@ -1,6 +1,33 @@
 ### Cloudformation template example
 ```yaml
 AWSTemplateFormatVersion: 2010-09-09
+Parameters:
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+  SubnetId:
+    Type: AWS::EC2::Subnet::Id
+    Description: Must have internet access to pull the images from dockerhub
+  AgentImage:
+    Type: String
+    Default: docker.io/anodot/daria:3.22.0
+  AgentCpu:
+    Type: Number
+    Default: 2048
+  AgentMemory:
+    Type: Number
+    Default: 4096
+  StreamsetsImage:
+    Type: String
+    Default: docker.io/anodot/streamsets:3.22.0
+  StreamsetsCpu:
+    Type: Number
+    Default: 4096
+  StreamsetsMemory:
+    Type: Number
+    Default: 8192
+  StreamsetsJavaOpts:
+    Type: String
+    Default: " -Xmx6144m -Xms6144m -server"
 Resources:
   AgentService:
     DependsOn:
@@ -23,7 +50,7 @@ Resources:
           SecurityGroups:
           - Ref: DefaultNetwork
           Subnets:
-          - {SUBNETID}
+          - Ref: SubnetId
       PlatformVersion: 1.4.0
       PropagateTags: SERVICE
       SchedulingStrategy: REPLICA
@@ -76,7 +103,8 @@ Resources:
         - Condition: SUCCESS
           ContainerName: Agent_ResolvConf_InitContainer
         Essential: true
-        Image: docker.io/anodot/daria:latest@sha256:df5046f858e7d3a79881f9a33838974f103dc82e416063d6554217bb1c6a834b
+        Image:
+          Ref: AgentImage
         LinuxParameters: {}
         LogConfiguration:
           LogDriver: awslogs
@@ -90,13 +118,15 @@ Resources:
         Environment:
         - Name: LISTEN_PORT
           Value: 8080
-      Cpu: "1024"
+      Cpu:
+        Ref: AgentCpu
       ExecutionRoleArn:
         Ref: AgentTaskExecutionRole
       TaskRoleArn:
         Ref: AgentTaskExecutionRole
       Family: agent-ecs-agent
-      Memory: "2048"
+      Memory:
+        Ref: AgentMemory
       NetworkMode: awsvpc
       RequiresCompatibilities:
       - FARGATE
@@ -152,13 +182,14 @@ Resources:
         Ref: AgentdataFilesystem
       SecurityGroups:
       - Ref: DefaultNetwork
-      SubnetId: {SUBNETID}
+      SubnetId:
+        Ref: SubnetId
     Type: AWS::EFS::MountTarget
   CloudMap:
     Properties:
       Description: Service Map for Docker Compose project agent-ecs
       Name: agent-ecs.local
-      Vpc: {VPCID}
+      Vpc: vpc-11de686b
     Type: AWS::ServiceDiscovery::PrivateDnsNamespace
   Cluster:
     Properties:
@@ -188,7 +219,7 @@ Resources:
           SecurityGroups:
           - Ref: DefaultNetwork
           Subnets:
-          - {SUBNETID}
+          - Ref: SubnetId
       PlatformVersion: 1.4.0
       PropagateTags: SERVICE
       SchedulingStrategy: REPLICA
@@ -359,7 +390,7 @@ Resources:
           SecurityGroups:
           - Ref: DefaultNetwork
           Subnets:
-          - {SUBNETID}
+          - Ref: SubnetId
       PlatformVersion: 1.4.0
       PropagateTags: SERVICE
       SchedulingStrategy: REPLICA
@@ -414,9 +445,11 @@ Resources:
         - Name: DC_CONF_RUNNER_THREAD_POOL_SIZE
           Value: "500"
         - Name: SDC_JAVA_OPTS
-          Value: ' -Xmx4096m -Xms4096m -server'
+          Value:
+            Ref: StreamsetsJavaOpts
         Essential: true
-        Image: docker.io/anodot/streamsets:latest@sha256:9abafd95852cf6f3f64a888f8cbc9aae6b49e06e768e35df81c2637030310dc9
+        Image:
+          Ref: StreamsetsImage
         LinuxParameters: {}
         LogConfiguration:
           LogDriver: awslogs
@@ -434,11 +467,13 @@ Resources:
         - HardLimit: 32768
           Name: nofile
           SoftLimit: 32768
-      Cpu: "2048"
+      Cpu:
+        Ref: StreamsetsCpu
       ExecutionRoleArn:
         Ref: DcTaskExecutionRole
       Family: agent-ecs-dc
-      Memory: "6144"
+      Memory:
+        Ref: StreamsetsMemory
       NetworkMode: awsvpc
       RequiresCompatibilities:
       - FARGATE
@@ -519,7 +554,8 @@ Resources:
         Value: agent-ecs
       - Key: com.docker.compose.network
         Value: agent-ecs_default
-      VpcId: {VPCID}
+      VpcId:
+        Ref: VpcId
     Type: AWS::EC2::SecurityGroup
   DefaultNetworkIngress:
     Properties:
@@ -573,14 +609,27 @@ Resources:
         Ref: SdcdataFilesystem
       SecurityGroups:
       - Ref: DefaultNetwork
-      SubnetId: {SUBNETID}
+      SubnetId:
+        Ref: SubnetId
     Type: AWS::EFS::MountTarget
 ```
 
-Replace `{VPCID}` and `{SUBNETID}` with your vpc and subnet ids which have access to the internet to pull docker images
+The required parameters are VpcId and SubnetId (the subnet should have internet access to pull images). You can also adjust agent and dc container CPU and memory in case you expect high eps or create a lot of pipelines (2vCPU can handle around 1k EPS, 8GB Memory ~30 pipelines). It is recommended not to create more than 70 pipelines in one streamsets instance.
 
 ### Access the agent
 ```
 aws ecs execute-command --cluster agent-ecs --task {TASKID} --container agent --command "/bin/bash" --interactive
 ```
 Replace {TASKID} with the id of the task created for the agent service
+
+### Configuring the agent
+1. Add streamsets instance
+```
+/usr/src/app# agent streamsets add
+Enter streamsets url: http://dc:18630
+Username [admin]: 
+Password [admin]: 
+2021-11-09 13:17:06,331 - INFO - Get pipelines
+Agent external URL [http://anodot-agent]: http://agent:8080 
+```
+Next steps are described here [Basic flow](https://github.com/anodot/daria/wiki#basic-flow) 

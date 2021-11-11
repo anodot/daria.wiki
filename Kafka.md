@@ -274,7 +274,7 @@ Property | Type | Description
     "properties": {"key1": "value1", "key2": "value2", "key3": "value3"},
     "tags": {"key1": ["value1"], "key2": ["value2"], "key3": ["value3"]},
     "override_source": {
-        "conf.consumerGroup": "my_group",
+        "conf.consumerGroup": "my_group"
     },
     "header_attributes": ["topic"]
   }

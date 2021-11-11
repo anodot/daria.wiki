@@ -60,67 +60,11 @@ _Note: if you're going to work with the agent using REST API, you need to forwar
 2. Run `unzip agent.zip`
 3. Run `./agent.sh install`
 
-### Install using `docker-compose`
-1. Here is an example of the docker-compose config. Save it as `docker-compose.yaml` to the destination folder:
-```yaml
-version: '3.1'
-
-services:
-  dc:
-    image: anodot/streamsets:latest
-    restart: on-failure
-    container_name: anodot-sdc
-    environment:
-      SDC_JAVA_OPTS: "${SDC_JAVA_OPTS} -Xmx8096m -Xms8096m -server"
-    volumes:
-      - sdc-data:/data
-
-  agent:
-    image: anodot/daria:latest
-    container_name: anodot-agent
-    hostname: agent
-    restart: always
-    environment:
-      LISTEN_PORT: 8080
-      AGENT_DB_HOST: 'db'
-      AGENT_DB_USER: 'agent'
-      AGENT_DB_PASSWORD: 'agent'
-    stdin_open: true
-    tty: true
-    depends_on:
-      - dc
-      - db
-    ports:
-      - 8080:8080
-    volumes:
-      - sdc-data:/sdc-data
-
-  db:
-    image: postgres:9.6.19
-    restart: always
-    environment:
-      POSTGRES_USER: agent
-      POSTGRES_PASSWORD: agent
-      POSTGRES_DB: agent
-    volumes:
-      - agent-data:/var/lib/postgresql/data
-
-volumes:
-  sdc-data:
-  agent-data:
-```
-Increase Java heap size in `SDC_JAVA_OPTS` if you plan to run a lot of pipelines.
-
-Make sure to provide persistent volumes to the agent. Persistent volumes will be used to recover from the server restart and resume pipeline work from the last offset.
+Increase Java heap size in `SDC_JAVA_OPTS` in the `docker-compose.yaml` if you plan to run a lot of pipelines.
 
 [Installation via kubernetes](https://github.com/anodot/daria/wiki/Kubernetes-setup)
 
 To disable sources validation and data preview use environmental variable `VALIDATION_ENABLED`
-
-3. From the destination folder run:
-```
-docker-compose up -d
-```
 
 ## How to access the agent
 
@@ -130,16 +74,11 @@ docker-compose up -d
 ./agent.sh run
 ```
 
-### Docker Compose installation
-
-```
-docker exec -it anodot-agent bash
-```
-
 ### Kubernetes installation
 
 ```shell script
-kubectl exec -it streamsets-agent-0 -c agent bash
+AGENTPOD=$(kubectl get pod -l app.kubernetes.io/name=anodot-agent -o jsonpath="{.items[0].metadata.name}")
+kubectl exec -it $AGENTPOD bash
 ```
 
 Where `streamsets-agent-0` should be replaced with the actual pod name
@@ -168,15 +107,6 @@ You will need to delete pipelines, delete sources and recreate them with the new
 ### Script installation
 ```
 ./agent.sh upgrade
-```
-
-### Docker Compose installation
-If you used a specific version in the `docker-compose.yml` file instead of the `latest` for `dc` and `agent` services you should first set the desired version for them.
-Execute the following commands in the directory where the `docker-compose.yml` is located:
-```bash
-docker-compose pull
-docker-compose up -d
-docker exec -i anodot-agent agent pipeline update
 ```
 
 ### Kubernetes installation
@@ -275,6 +205,13 @@ docker exec -i anodot-agent cat /var/log/agent.log
     3. Start the pipeline `agent pipeline start PIPELINE_ID`
     4. See logs `destination_logs`
     5. After troubleshooting stop the pipeline and disable logs because they consume a lot of space `agent pipeline destination-logs --disable PIPELINE_ID`
+
+5. If you're having an issue, please contact support@anodot.com.
+To help us to resolve the issue faster, please send us agent logs package. You can generate it with 
+`./agent.sh diagnostics-info` if you're using docker-compose installation
+(if this command is not available please download the latest script here [agent.zip](files/agent.zip)).
+If the agent is installed in kubernetes cluster please download and run [this shell script](https://raw.githubusercontent.com/anodot/daria/master/scripts/kuber-diagnostics-info.sh)
+
     
 
 ### Frequently asked questions

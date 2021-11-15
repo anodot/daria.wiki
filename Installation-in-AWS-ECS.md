@@ -189,7 +189,8 @@ Resources:
     Properties:
       Description: Service Map for Docker Compose project agent-ecs
       Name: agent-ecs.local
-      Vpc: vpc-11de686b
+      Vpc:
+        Ref: VpcId
     Type: AWS::ServiceDiscovery::PrivateDnsNamespace
   Cluster:
     Properties:

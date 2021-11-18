@@ -81,3 +81,30 @@ kubectl exec -ti $POD -- bash
 ```
 
 [Basic config flow](https://github.com/anodot/daria/wiki#basic-flow)
+
+
+### Resources
+More pipelines you create, more resources will be required by streamsets pod. To add more resources do
+```
+kubectl edit sts streamsets-agent
+```
+Edit resources for the pod
+
+Edit java heap size in the environmental variable and resources for the container. Increase Xmx and Xms sizes 
+
+```yaml
+...
+    containers:
+    - env:
+        - name: SDC_JAVA_OPTS
+          value: -Xmx6144m -Xms6144m -server
+      resources:
+        limits:
+          cpu: 2
+          memory: 8Gi
+        requests:
+          cpu: 2
+          memory: 8Gi
+        
+...
+```

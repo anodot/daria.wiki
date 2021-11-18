@@ -25,7 +25,7 @@ helm install -f postgres-values.yaml agent-db bitnami/postgresql
 
 2. Install StreamSets engine
 - Create values file
-```
+```yaml
 persistence:
   enabled: true
 streamsets:

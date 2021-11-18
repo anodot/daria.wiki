@@ -24,6 +24,22 @@ helm install -f postgres-values.yaml agent-db bitnami/postgresql
 ```
 
 2. Install StreamSets engine
+- Create values file
+```
+persistence:
+  enabled: true
+streamsets:
+  tag: 3.3.1
+  env:
+    SDC_JAVA_OPTS: "-Xmx6096m -Xms6096m -server"
+  resources:
+    limits:
+     cpu: 2
+     memory: 8Gi
+    requests:
+     cpu: 2
+     memory: 8Gi
+```
 
 - Add helm repo 
   
@@ -33,7 +49,7 @@ helm repo add anodot https://anodot.github.io/helm-charts
 
 - Install release 
 ```
-helm install streamsets anodot/streamsets --set streamsets.tag=3.4.0,persistence.enabled=true 
+helm install -f streamsets-values.yaml streamsets anodot/streamsets
 ```
 
 3. Install the agent

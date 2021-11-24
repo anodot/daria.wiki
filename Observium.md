@@ -45,7 +45,7 @@ Property | Required | Value type in config file | Description
 `count_records` | no | Boolean | Whether to include the number of records as a separate metric, default `false`
 `dimensions`  | no | Object | Which fields to use as dimensions. If not specified, default dimensions will be used, see the list below 
 `values`      | no | Object | Value columns with target types. If not specified, default values will be used, see the list below
-`params`      | no | Object | Key-value pairs to pass as query parameters when querying data in order to filter results on the Observium side. See the list of allowed parameters below
+`request_params`      | no | Object | Key-value pairs to pass as query parameters when querying data in order to filter results on the Observium side. See the list of allowed parameters below
 `rename_dimensions_mapping` | no | Key-value pairs that represent dimensions to be renamed and their new corresponding names
 `tags` | no | Tags that will be added to all metrics
 `properties` | no | Dimensions with static values that will be added to all metrics

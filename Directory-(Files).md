@@ -280,3 +280,25 @@ for record in sdc.records:
     record.value['metric'] = re.sub(r'^clicks.', '', a)
 ```
 
+
+```json
+{
+    "source": "test_directory",
+    "pipeline_id": "test",
+    "values": {"Clicks": "gauge"},
+    "measurement_names": {"Clicks": "clicks"},
+    "dimensions": {
+      "required": ["AdType", "metric"]
+    },
+    "timestamp": {
+      "type": "unix",
+      "name": "timestamp_unix"
+    },
+    "properties": {"ver": 1},
+    "flush_bucket_size": "1d",
+    "transform_script": {
+      "file": "/path/to/script.py"
+    }
+}
+
+```

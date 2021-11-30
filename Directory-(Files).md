@@ -190,6 +190,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Static dimensions* | no | `properties` | Object with key-value pairs | Dimensions with static values to pass to Anodot.
 *Flush bucket size* | yes | `flush_bucket_size` | String | Valid values: `1m`, `5m`, `1h`, `1d`, `1w`. A bucket to flush after processing a single file
 *Timezone* | no | `timezone` | String | A timezone of a timestamp field if its type is string, e.g. Europe/London, default UTC
+*Transform script* | no | `transform_script` | Object | A python script that can be used to apply any kind of transformations to the original data
 
 When editing pipelines only `pipeline_id` is required.
 
@@ -218,12 +219,18 @@ Property | Type | Description
 
 All properties are required
 
+#### `transform_script` object properties:
+Property | Type | Description
+---------|------|------------
+`file` | String | Path to the python script 
+
+All properties are required
+
 #### Example
 
 ```json
 {
-    "source": "test_elastic",
-    "query_file": "/path/to/file",
+    "source": "test_directory",
     "pipeline_id": "test",
     "count_records_measurement_name": "clicks",
     "count_records": true,
@@ -236,10 +243,40 @@ All properties are required
     "timestamp": {
       "type": "string",
       "name": "timestamp_string",
-      "format": "M/d/yyyy H:mm:ss"
+      "format": "M/d/yyyy HH:mm:ss"
     },
     "properties": {"key1": "value1", "key2": "value2", "key3": "value3"},
     "tags": {"key1": "value1", "key2": "value2", "key3": "value3"},
-    "flush_bucket_size": "1d"
+    "flush_bucket_size": "1d",
+    "transform_script": {
+      "file": "/path/to/script.py"
+    }
 }
 ```
+
+### Transformation script
+
+#### Example
+Input data:
+```json
+[
+{"timestamp_unix" : 1512867600, "AdType" : "Display", "metric": "clicks.display", "Clicks" : 6784},
+{"timestamp_unix" : 1512871200, "AdType" : "Display", "metric": "clicks.display", "Clicks" : 6839},
+{"timestamp_unix" : 1512874800, "AdType" : "Search", "metric": "clicks.search", "Clicks" : 4500},
+{"timestamp_unix" : 1512878400, "AdType" : "Display", "metric": "clicks.display", "Clicks" : 3984},
+{"timestamp_unix" : 1512882000, "AdType" : "Search", "metric": "clicks.search", "Clicks" : 7235},
+{"timestamp_unix" : 1512885600, "AdType" : "Display", "metric": "clicks.display", "Clicks" : 8744},
+{"timestamp_unix" : 1512889200, "AdType" : "Display", "metric": "clicks.display", "Clicks" : 7427}
+]
+
+```
+
+For example, we want to replace `clicks.` in the metric field. We can do it using regex
+
+```python
+import re
+
+for record in sdc.records:
+    record.value['metric'] = re.sub(r'^clicks.', '', a)
+```
+

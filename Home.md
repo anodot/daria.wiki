@@ -155,13 +155,13 @@ After the destination is created you can check the Monitoring pipeline is runnin
 3. Create a source
 
 ```
-agent source create
+agent source create -f /path/to/source/config.json
 ```
 
 4. Create a pipeline
 
 ```
-agent pipeline create
+agent pipeline create -f /path/to/pipeline/config.json
 ```
 
 5. Run the pipeline

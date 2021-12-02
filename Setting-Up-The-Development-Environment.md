@@ -18,12 +18,12 @@ pip install .
 ```
 
 #### Troubleshooting Installation
-During installation of some dependencies a linker errors may occur:
+During the installation of some dependencies a linker error may occur:
 ```bash
 ld: library not found for -lrrd
 ```
 
-To resolve this issue, it is needed to install appropriate dev package
+To resolve this issue install the appropriate dev package
 
 ```bash
 # Debian / Ubuntu
@@ -42,7 +42,7 @@ pip install rrdtool==0.1.15
 ```
 
 #### Pre-commit Hooks
-These hooks allow to automatically check Python code style and prevent not-formatted code submissions
+These hooks will automatically check Python code style and prevent not-formatted code submissions
 
 ```bash
 # install package

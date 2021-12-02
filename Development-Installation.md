@@ -1,4 +1,4 @@
-### Development Installation
+### Setting Up The Development Environment
 
 Here is how to prepare for contribution to the agent
 
@@ -46,7 +46,7 @@ pip install rrdtool==0.1.15
 ```
 
 #### Pre-commit Hooks
-These hooks allows automatically check Python code style and prevent not-formatted code submissions
+These hooks allow to automatically check Python code style and prevent not-formatted code submissions
 
 ```bash
 # install package

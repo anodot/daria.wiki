@@ -1,5 +1,3 @@
-### Setting Up The Development Environment
-
 Here is how to prepare for contribution to the agent
 
 #### Main Requirement

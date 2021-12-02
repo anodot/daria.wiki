@@ -1,5 +1,3 @@
-Here is how to prepare for contribution to the agent
-
 #### Main Requirement
 Python3.10 or higher
 

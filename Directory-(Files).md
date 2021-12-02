@@ -229,7 +229,7 @@ All properties are required
 #### Example
 
 ```json
-{
+[{
     "source": "test_directory",
     "pipeline_id": "test",
     "count_records_measurement_name": "clicks",
@@ -251,7 +251,7 @@ All properties are required
     "transform_script": {
       "file": "/path/to/script.py"
     }
-}
+}]
 ```
 
 ### Transformation script
@@ -282,7 +282,7 @@ for record in sdc.records:
 
 
 ```json
-{
+[{
     "source": "test_directory",
     "pipeline_id": "test",
     "values": {"Clicks": "gauge"},
@@ -299,6 +299,6 @@ for record in sdc.records:
     "transform_script": {
       "file": "/path/to/script.py"
     }
-}
+}]
 
 ```

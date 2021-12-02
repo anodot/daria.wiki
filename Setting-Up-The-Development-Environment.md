@@ -12,9 +12,7 @@ python3 -m virtualenv venv --python=$(which python3.10)
 source venv/bin/activate
 
 # install dependencies and the agent
-cd agent
-pip install -r requirements.txt
-pip install .
+./local-setup.sh
 ```
 
 #### Troubleshooting Installation

@@ -39,4 +39,3 @@
     * [Thanos](https://github.com/anodot/daria/wiki/Thanos)
     * [VictoriaMetrics](https://github.com/anodot/daria/wiki/VictoriaMetrics)
     * [Zabbix](https://github.com/anodot/daria/wiki/Zabbix)
-* [Development Installation](https://github.com/anodot/daria/wiki/Setting-Up-The-Development-Environment)

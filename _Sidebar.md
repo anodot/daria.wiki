@@ -28,7 +28,7 @@
         * [Use cases](https://github.com/anodot/daria/wiki/Kafka:-use-cases)
         * [Troubleshooting](https://github.com/anodot/daria/wiki/Kafka:-troubleshooting)
     * [MongoDB](https://github.com/anodot/daria/wiki/MongoDB)
-    * [MySQL, PostgreSQL, Clickhouse, Oracle](https://github.com/anodot/daria/wiki/MySQL,-PostgreSQL,-Clickhouse,-Oracle,-Databricks)
+    * [MySQL, PostgreSQL, Clickhouse, Oracle, Databricks](https://github.com/anodot/daria/wiki/MySQL,-PostgreSQL,-Clickhouse,-Oracle,-Databricks)
     * [Observium](https://github.com/anodot/daria/wiki/Observium)
     * [Sage](https://github.com/anodot/daria/wiki/Sage)
     * [SNMP](https://github.com/anodot/daria/wiki/SNMP)

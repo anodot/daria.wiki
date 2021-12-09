@@ -100,6 +100,22 @@ Property | Type | Description
 }
 ```
 
+#### Databricks example:
+```json
+[
+  {
+    "type": "databricks",
+    "name": "test_bricks",
+    "config": {
+      "connection_string": "spark://host:443/schema;transportMode=http;ssl=1;httpPath=sql/protocolv1/o/111/1128-32423;AuthMech=3;UID=token;PWD=token",
+      "hikariConfigBean.autoCommit": true
+    }
+  }
+]
+```
+Option `hikariConfigBean.autoCommit": true` - is required for databrics.
+How to get connection string see [here](https://docs.databricks.com/integrations/bi/jdbc-odbc-bi.html#jdbc-configuration-and-connection-parameters) (remove `jdbc:` from the beginning)
+
 ### Pipeline CLI config
 
 * *Pipeline ID* - unique pipeline identifier (use a human-readable name so you could easily use it further)

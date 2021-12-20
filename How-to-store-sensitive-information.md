@@ -1,4 +1,4 @@
-Data Collector pipeline stages communicate with sources to read and write data. Many of these sources require sensitive information, such as user names or passwords, to access the data. It is possible to use such mechanism: Java keystore credential store system is used
+Data Collector pipeline stages communicate with sources to read and write data. Many of these sources require sensitive information, such as user names or passwords, to access the data. To save and access such data Java keystore credential store system is used
 
 
 ### Steps to configure

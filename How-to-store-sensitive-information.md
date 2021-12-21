@@ -29,7 +29,7 @@ ${credential:get("<STORE_ID>", "<USER_GROUP>", "<NAME>")}
 ${credential:get("jks", "all", "mongopass")}
 ```
 
-3. Mongo Source config example with hidden password
+### Mongo Source configuration example with hidden password
 ```json
 [
 {

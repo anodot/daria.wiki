@@ -12,10 +12,13 @@ Data Collector pipeline stages communicate with sources to read and write data. 
 1. Create a credential inside the streamsets instance
 
 ```bash
-$ opt/streamsets-datacollector-3.18.0/bin/streamsets stagelib-cli jks-credentialstore add -i <CSTORE_ID> -n <NAME> -c <VALUE>
+$SDC_DIST/bin/streamsets stagelib-cli jks-credentialstore add -i <CSTORE_ID> -n <NAME> -c <VALUE>
 
-# example
-$ opt/streamsets-datacollector-3.18.0/bin/streamsets stagelib-cli jks-credentialstore add -i jks -n mongopass -c password
+# example credential create
+$SDC_DIST/bin/streamsets stagelib-cli jks-credentialstore add -i jks -n mongopass -c password
+
+# example list credentials by CSTORE_ID
+$SDC_DIST/bin/streamsets stagelib-cli jks-credentialstore list -i jks
 ```
 
 2. Replace credential value by special _credential:get()_ function

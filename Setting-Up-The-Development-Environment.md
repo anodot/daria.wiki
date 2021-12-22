@@ -31,12 +31,34 @@ apt-get install librrd-dev
 # OSX
 ## install the package
 brew install rrdtool
+
 ## export paths for a build (example)
 export LDFLAGS="-L/opt/homebrew/Cellar/rrdtool/1.7.2_1/lib"
 export CPPFLAGS="-I/opt/homebrew/Cellar/rrdtool/1.7.2_1/include"
 
 # reinstall the package
 pip install rrdtool==0.1.15
+```
+
+
+Another example on the linker error:
+```bash
+ld: library not found for -lssl
+```
+
+To resolve this issue install the appropriate dev package
+
+```bash
+## install the package
+brew install openssl
+
+## export paths for an openssl (example)
+export LDFLAGS="-L/opt/homebrew/opt/openssl@3/lib"
+export CPPFLAGS="-I/opt/homebrew/opt/openssl@3/include"
+
+# reinstall packages
+pip3 install psycopg2-binary --force-reinstall --no-cache-dir
+pip3 install psycopg2==2.9.1 --force-reinstall --no-cache-dir
 ```
 
 #### Pre-commit Hooks

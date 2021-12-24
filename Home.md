@@ -217,4 +217,25 @@ If the agent is installed in kubernetes cluster please download and run [this sh
 ### Frequently asked questions
 #### Can I edit a pipeline name? 
 No, you need to delete the pipeline and create a new one with a new name
-    
+
+#### My data has specific timezone, what should I do?
+If your data is not in UTC, when configuring the pipeline you should specify a timezone. Example:
+```json
+[
+  {
+    "source": "test",
+    "pipeline_id": "test",
+    ...
+    "timestamp": {
+      "type": "string",
+      "name": "timestamp",
+      "format": "yyyy-MM-dd HH:mm:ss"
+    },
+    "timezone": "Asia/Dubai"
+  }
+]
+```
+
+You should use tz database names (like Asia/Dubai, Europe/London etc.) instead of offset numbers (like GMT+05:00) so daylight saving times will be handled automatically.
+List of all tz database names you can find [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
+

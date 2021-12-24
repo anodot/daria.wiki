@@ -8,6 +8,7 @@
 * [How to set up multiple instances of StreamSets](https://github.com/anodot/daria/wiki/How-to-set-up-multiple-instances-of-StreamSets)
 * [Monitoring](https://github.com/anodot/daria/wiki/Monitoring)
 * [Troubleshooting](#troubleshooting)
+* [Frequently asked questions](#frequently-asked-questions)
 
 ## Main concepts
 ### Agent structure

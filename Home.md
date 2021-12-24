@@ -47,7 +47,16 @@
 - Zabbix - `zabbix`
 
 ## Required machine resources
-Standard requirement: 8vCPU 12 RAM
+Required resources depend really on amount of data you want to stream. In general, agent can process ~1000 eps per 1,5 vCPU. 
+That means that if you need to process 10000eps, you'll need to have 15 vCPU
+
+Memory allocation depends on a number of pipelines to create. Each pipeline represents a single query to run (or a kafka topic to consume).
+For every 70 pipelines you'll need 16GB RAM.
+
+Minimum requirement: 6GB RAM, 4vCPU
+
+Standard recommendation: 8GB RAM, 12vCPU 
+
 
 ## How to install
 #### Prerequisites

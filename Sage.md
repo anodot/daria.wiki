@@ -49,9 +49,7 @@ Property | Required |  Value type | Description
 `measurement_names` | yes | Object | Key-value pairs (`property:name`). If what property is not static - instead of an actual what value specify a property name where it is stored.
 `dimensions` | yes | Array | Dimensions names
 `properties`| no | Object | Dimensions with static values to pass to Anodot. Object with key-value pairs 
-`tags` | no | Object | Tags. Object with key-value pairs 
-
-When editing pipelines only `pipeline_id` is required.
+`tags` | no | Object | Tags. Object with key-value pairs
 
 #### Example
 

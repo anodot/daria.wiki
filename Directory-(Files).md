@@ -192,8 +192,6 @@ Property | Required | Property name in config file | Value type in config file |
 *Timezone* | no | `timezone` | String | A timezone of a timestamp field if its type is string, e.g. Europe/London, default UTC
 *Transform script* | no | `transform_script` | Object | A python script that can be used to apply any kind of transformations to the original data
 
-When editing pipelines only `pipeline_id` is required.
-
 #### `Value` object properties:
 Property | Type | Description
 ---------|------|------------

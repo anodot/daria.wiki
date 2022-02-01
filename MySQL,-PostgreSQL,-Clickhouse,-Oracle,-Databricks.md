@@ -189,8 +189,6 @@ Property | Required | Property name in config file | Value type in config file |
 *Tags* | no | `tags` | Object with key-value pairs | Tags
 *Use schema* | no | `use_schema` | Boolean | Should the pipeline use schema to send metrics to Anodot. Default - true
 
-When editing pipelines only `pipeline_id` is required.
-
 #### `Timestamp` object properties:
 Property | Type | Description
 ---------|------|------------

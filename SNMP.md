@@ -52,8 +52,6 @@ Property | Required |  Value type | Description
 `tags` | no | Object | Tags. Object with key-value pairs
 `transform` | no | Object | See [transformations](https://github.com/anodot/daria/wiki/Transformations) page
 
-When editing pipelines only `pipeline_id` is required.
-
 #### Example
 
 ```json

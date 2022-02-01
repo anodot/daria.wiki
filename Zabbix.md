@@ -124,9 +124,6 @@ Property | Type | Description
 ---------|------|------------
 `condition` | String | Condition according to which values will be filtered, read more [here](https://github.com/anodot/daria/wiki/Filtering)
 
-When editing pipelines only `pipeline_id` is required.
-
-
 #### Example
 
 ```json

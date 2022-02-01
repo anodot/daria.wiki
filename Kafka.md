@@ -216,8 +216,6 @@ Property | Required | Value type in config file | Description
 `header_attributes` | no | Array | A list of dimensions that should be extracted from Kafka message headers
 `periodic_watermark` | no | Object | Configuration for agent to send watermarks to Anodot periodically
 
-When editing pipelines only `pipeline_id` is required.
-
 #### `timestamp` object properties:
 Property | Type | Description
 ---------|------|------------

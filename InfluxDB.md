@@ -161,8 +161,6 @@ Property | Required | Property name in config file | Value type in config file |
 *Interval* | no | `interval` | Integer | How often to make a query, integer, seconds. Default - 60 seconds
 *Filtering condition* | no | `filtering` | String | condition to add to the where clause (use InfluxDB query syntax)
 
-When editing pipelines only `pipeline_id` is required.
-
 **Advanced configs**
 
 - *Dimensions* - You can specify required and optional dimensions. If a required column is missing in the record, it goes to the error stage. If an optional dimension is missing - the record goes to further processing

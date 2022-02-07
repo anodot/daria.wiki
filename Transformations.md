@@ -1,3 +1,16 @@
+## Supported functions
+You can use these functions to transform your data:
+```
+str:regExCapture
+str:replace
+str:replaceAll
+str:substring
+str:toLower
+str:toUpper
+str:trim
+str:truncate
+```
+
 ## Set dimensions depending on a condition
 
 All transformations are specified in a CSV file. In each row, you specify a result dimension, value, and condition. Rules are applied in the order they appear in the file.

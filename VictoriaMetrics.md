@@ -52,7 +52,8 @@ Property name in config file | Required | Value type in config file | Descriptio
 `tags`                       | no      | Object with key-value pairs | Tags
 `dimensions`                 | no      | List of dimensions          | List of dimensions to extract from query results, needed only when using metric 3.0 protocol
 `values`                     | no      | List of metric names        | List of metric names to extract from query results, needed only when using metric 3.0 protocol. Note: VictoriaMetrics supports only one metric per query.
-`uses_schema`                | no      | Boolean                     | Whether the pipeline uses schema or not.
+`uses_schema`                | no      | Boolean                     | Whether the pipeline uses schema or not
+`transform`                  | no      | Object                      | Object containing either transformation file path or transformation configuration, see [transformations](https://github.com/anodot/daria/wiki/Transformations) page for more details
 #### Examples
 
 **Simple**:

@@ -39,17 +39,20 @@ query_timeout | Integer | no | VictoriaMetrics query timeout in seconds, 15 by d
 ### Pipeline File config
 
 #### Properties list
-Property | Required | Property name in config file | Value type in config file | Description
----------|----------|------------------------------|---------------------------|------------
-*Source* | yes      | `source`                     | String                    | Source config name
-*Pipeline ID* | yes | `pipeline_id`                | String                    | Unique pipeline identifier (use human-readable name so you could easily use it further)
-*Query*  | yes      | `query`                      | String                    | Query to export data from VictoriaMetrics, query may contain any [PromQL selector](https://prometheus.io/docs/prometheus/latest/querying/basics/#querying-prometheus)
-*Aggregated metric name* | no | `aggregated_metric_name` | String              | The name that will be applied to query results that aggregate multiple metrics (for example increase() or rate() functions)
-*Collect since*     | yes | `days_to_backfill`     | Integer                   | Collect data starting N days ago
-*Query interval*    | yes | `interval`             | Integer                   | Query data every N seconds
-*Delay*             | no  | `delay`                | Integer                   | Collect data with a specified delay, e.g. the pipeline will retrieve data until `now -(minus) delay`, it will not fetch the latest data immediately
-*Static dimensions* | no | `properties`        | Object with key-value pairs | Dimensions with static values to pass to Anodot.
-*Tags*              | no  |`tags`                  | Object with key-value pairs | Tags
+Property name in config file | Required | Value type in config file | Description
+-----------------------------|----------|---------------------------|------------
+`source`                     | yes     | String                    | Source config name
+`pipeline_id`                | yes     | String                    | Unique pipeline identifier (use human-readable name so you could easily use it further)
+`query`                      | yes     | String                    | Query to export data from VictoriaMetrics, query may contain any [PromQL selector](https://prometheus.io/docs/prometheus/latest/querying/basics/#querying-prometheus)
+`aggregated_metric_name`     | no      | String                    | The name that will be applied to query results that aggregate multiple metrics (for example increase() or rate() functions)
+`days_to_backfill`           | yes     | Integer                   | Collect data starting N days ago
+`interval`                   | yes     | Integer                   | Query data every N seconds
+`delay`                      | no      | Integer                   | Collect data with a specified delay, e.g. the pipeline will retrieve data until `now -(minus) delay`, it will not fetch the latest data immediately
+`properties`                 | no      | Object with key-value pairs | Dimensions with static values to pass to Anodot.
+`tags`                       | no      | Object with key-value pairs | Tags
+`dimensions`                 | no      | List of dimensions          | List of dimensions to extract from query results, needed only when using metric 3.0 protocol
+`values`                     | no      | List of metric names        | List of metric names to extract from query results, needed only when using metric 3.0 protocol. Note: VictoriaMetrics supports only one metric per query.
+`uses_schema`                | no      | Boolean                     | Whether the pipeline uses schema or not.
 #### Examples
 
 **Simple**:

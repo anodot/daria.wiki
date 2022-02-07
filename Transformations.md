@@ -1,14 +1,14 @@
 ## Supported functions
 You can use these functions to transform your data:
 ```
-str:regExCapture
-str:replace
-str:replaceAll
-str:substring
-str:toLower
-str:toUpper
-str:trim
-str:truncate
+str:regExCapture(<string>, <regEx>, <group>)
+str:replace(<string>, <oldChar>, <newChar>)
+str:replaceAll(<string>, <regEx>, <newString>)
+str:substring(<string>, <beginIndex>, <endIndex>)
+str:toLower(<string>)
+str:toUpper(<string>)
+str:trim(<string>)
+str:truncate(<string>, <length>)
 ```
 
 ## Set dimensions depending on a condition

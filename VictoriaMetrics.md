@@ -1,24 +1,6 @@
-### Source config
-
-- *VictoriaMetrics API URL* - a URL to access VictoriaMetrics, example `http://victoriametrics:8428`
-- *Username*
-- *Password*
-- *Verify ssl certificate?* - should the SSL certificate be verified when using HTTPS
-- *Query timeout* - VictoriaMetrics query timeout
-
-#### Example:
-
-```
-> agent source create -a
-Choose source (influx, kafka, mongo, mysql, postgres, elastic, splunk, directory, sage, victoria): victoria
-verify_ssl: victoria_test
-VictoriaMetrics API URL: http://victoriametrics:8428
-VictoriaMetrics username []: username
-VictoriaMetrics password []: password
-Verify ssl certificate? Y/n: 
-Query timeout (in seconds) [15]:
-Source config created
-```
+* [Source file config](#source-file-config)
+* [Pipeline file config](#pipeline-file-config)
+* [Data transformation](#data-transformation)
 
 ### Source file config
 
@@ -52,37 +34,6 @@ query_timeout | Integer | no | VictoriaMetrics query timeout in seconds, 15 by d
   }
 }
 ]
-```
-### Pipeline CLI config
-
-Example of a query: {\_\_name__=~"log.*"}[10s] - this query will return all metrics which names start with a log and are in the range of 10 seconds before the specified timestamp (the timestamp is passed as a part of a query request sent to VictoriaMetrics)
-
-#### Example:
-
-```
-> agent pipeline create
-Choose source config (victoria_test) [victoria_test]: 
-Pipeline ID (must be unique): victoria_test
-Query to export data from VictoriaMetrics: {__name__!=""}
-Collect since (days ago) []: 3
-Query interval (in seconds): 10
-Created pipeline victoria_test
-Would you like to see the result data preview? [Y/n]: n
-```
-
-```
-> agent pipeline create -a
-Choose source config (victoria_test):
-Pipeline ID (must be unique): victoria_pipeline
-Query to export data from VictoriaMetrics: {__name__!=""}
-Aggregated metric name: my_metric
-Collect since (days ago) [0]: 3
-Query interval (in seconds): 100
-Delay (in minutes) [0]: 
-Static dimensions []: key1:value1 key2:value2
-Tags []: key1:value1 key2:value2
-Created pipeline victoria_pipeline
-Would you like to see the result data preview? [Y/n]: n
 ```
 
 ### Pipeline File config

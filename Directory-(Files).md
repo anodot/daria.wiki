@@ -1,3 +1,7 @@
+* [Source file config](#source-file-config)
+* [Pipeline file config](#pipeline-file-config)
+* [Transformation script](#transformation-script)
+
 This collector can read files from a directory. Files must be present on the same machine where the agent is installed.
 
 To allow the agent to read files you need to map the directory to a StreamSets container's volume. Example:

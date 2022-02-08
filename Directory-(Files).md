@@ -1,6 +1,9 @@
+* [General description and requirements](#general-description-and-requirements)
 * [Source file config](#source-file-config)
 * [Pipeline file config](#pipeline-file-config)
 * [Transformation script](#transformation-script)
+
+### General description and requirements
 
 This collector can read files from a directory. Files must be present on the same machine where the agent is installed.
 

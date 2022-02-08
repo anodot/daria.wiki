@@ -1,6 +1,6 @@
 This collector can read files from a directory. Files must be present on the same machine where the agent is installed.
 
-To allow the agent to read the files you need to map the directory with the container's volumes. Example:
+To allow the agent to read files you need to map the directory to a StreamSets container's volume. Example:
 ```yaml
 services:
   dc:
@@ -18,34 +18,6 @@ All files must arrive in the directory strictly in chronological order.
 
 When you create a pipeline, the schema is created. All metrics you push are associated with that schema.
 If you edit the pipeline schema changes as well, the old schema and all metrics associated with it are deleted and the new schema is created
-
-### Source config
-- *Directory path* - path to the directory inside the container (in the example above it's `/home/dir-name`)
-- *File name pattern* - Files which names match this pattern ([GLOB](https://facelessuser.github.io/wcmatch/glob/)) the agent will read 
-- *Data format*. Allowed values: `JSON`, `DELIMITED`, `AVRO`, `LOG`. Default - `JSON`. [Data formats config examples](https://github.com/anodot/daria/wiki/Data-formats-(JSON,-CSV,-AVRO,-LOG))
-- *Grok pattern definitions file path* - Specify path to a file with predefined grok patterns
-- *Grok pattern* - Specify an actual grok pattern to parse the message
-- *Delimited format type (CSV, CUSTOM)* - `CSV` - default, comma-separated format
-- *Custom delimiter character*
-- *Change fields names* for `DELIMITED` data. Format - `key:val,key2:val2,key3:val3`
-- *Schema file path* for `AVRO` format - specify file path with json schema  
-- *Max Batch Size (records)* - how many records to send to further pipeline stages. Default - 1000 records
-- *Batch Wait Time (ms)* - how many time to wait until batch will reach it's size. Default - 1000 ms
-
-```
-> agent source create
-Choose source (influx, kafka, mongo, mysql, postgres, elastic, splunk, directory): directory
-Enter unique name for this source config: directory
-Directory path: /home/test
-File name pattern [*]: *.csv
-Data format (JSON, DELIMITED, AVRO, LOG) [JSON]: DELIMITED
-Delimited format type (CSV, CUSTOM): CUSTOM
-Custom delimiter character: |
-Connecting to the source. Check again after 2 seconds...
-...
-Change fields names (format - key:val,key2:val2,key3:val3) []: 0:timestamp,2:ver,4:Country,7:Clicks
-Source config created
-```
 
 ### Source file config
 
@@ -92,84 +64,6 @@ File config example:
     }
   }
 ]
-```
-
-### Pipeline config
-
-- *Pipeline ID* - unique pipeline identifier (use a human-readable name so you could easily use it further)
-- *Query file path* - path to the file with a search query
-- *Count records?* - to include the number of records as a separate metric, default `No`
-- *Measurement name* - `what` property for counting records
-- (Advanced) *Is 'what' property static?* - if yes, then what property is constant (Measurement name), if no - get value for what property from data
-- *Value columns with target types* - key-value pairs separated with spaces, format `column_name:target_type column2_name:target_type`. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation). If `what` property is not static - instead of an actual target type specify a property name where the target type is stored
-- *Measurement properties names* - key-value pairs separated with spaces, format `column_name:what column2_name:whar2`. If `what` property is not static - instead of an actual `what` value specify a property name where it is stored.
-- Timestamp config
-    - *Timestamp property name*
-    - *Timestamp property type* `unix`
-        - `string` (must specify format)
-        - `unix_ms` (unix timestamp in milliseconds)
-        - `unix` (unix timestamp in seconds)
-        - `datetime` date type in elasticsearch
-    - *Timestamp format string* - if timestamp property type is string - specify format according to this [spec](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html). [Test here](http://www.sdfonlinetester.info)
-    - *Timezone* - if the timestamp property type is string you can specify a timezone for it (e.g. Europe/London), UTC by default.
-- *Required dimensions* - Names of properties delimited with spaces. If these fields are missing in a record, it goes to error stage. Format - `dimension1 dimension2`
-- *Optional dimensions* - Names of properties delimited with spaces. These fields may be missing in a record. Format - `dimension1 dimension2`
-- (Advanced) *Static dimensions* - additional dimensions with static values to pass to Anodot.  Format - `key1:value1 key2:value2 key3:value3`
-- (Advanced) *Tags* - tags.  Format - `key1:value1 key2:value2 key3:value3`
-- *Flush bucket size* - Valid values: `1m`, `5m`, `1h`, `1d`, `1w`. A bucket to flush after processing a single file
-
-If your JSON data has a nested structure you can specify the path to the required field with the `/` sign. For example:
-
-```json
-
-    {
-      "amount": 100,
-      "transaction": {
-        "type": "SALE",
-        "status": "SUCCESS"
-      }
-    }
-```
-
-To specify these fields in pipeline config you can type `transaction/type` and `transaction/status`
-
-#### Example:
-
-```
-> agent pipeline create
-Choose source config (elastic_test) [elastic_test]: 
-Pipeline ID (must be unique): test
-Query file path: query.json
-Count records? [y/N]: y
-Measurement name: transactions_count
-Value columns with target types. Example - property:counter property2:gauge []: amount:gauge duration:gauge
-Measurement names. Example -  property:what property2:what2 []: amount:transaction_amount duration:transaction_duration
-Timestamp property name: time
-Timestamp property type (string, unix, unix_ms) [unix]: unix_ms
-Required dimensions [[]]: transaction/type transaction/status
-Optional dimensions [[]]: location
-Flush bucket size (1m, 5m, 1h, 1d, 1w): 1d
-Created pipeline test
->
-> agent pipeline create -a
-Choose source config (elastic_test): elastic_test
-Pipeline ID (must be unique): test
-Query file path: query.json
-Count records? [y/N]: y
-Measurement name: transactions_count
-Is `what` property static?: y
-Value columns with target types. Example - property:counter property2:gauge []: value:agg_type
-Measurement names. Example -  property:what property2:what2 []: value:name 
-Timestamp property name: time
-Timestamp property type (string, unix, unix_ms) [unix]: string
-Timestamp format string: yyyy-MM-dd'T'HH:mm:ss.SSSZ
-Timezone (UTC): Europe/Berlin
-Required dimensions [[]]: dim1 dim2
-Optional dimensions [[]]:
-Static dimensions []: key1:value1 key2:value2 key3:value3
-Tags []: key1:value1 key2:value2 key3:value3
-Flush bucket size (1m, 5m, 1h, 1d, 1w): 1d
-Created pipeline test
 ```
 
 ### Pipeline File config

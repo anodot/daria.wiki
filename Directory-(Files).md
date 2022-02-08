@@ -11,8 +11,8 @@ services:
       - /path/to/dir/on/the/host:/home/dir-name
 ```
 
-All files must be named `<date>_<text>`, for example, `2020-01-01_data.csv`. 
-A single file must contain data only for a single [time bucket](https://support.anodot.com/hc/en-us/articles/360012367700-Data-Aggregation-per-Time-scale). The date should represent the name of the bucket. After processing a single file the bucket will be flushed and data will be available for processing and seen in the UI. Note that bucket flushing is a scheduled process and you may need to wait some time until you will be able to see it in the UI.
+All files must be named in ascending order, for example, an older file will have the name `some-name-2022-01-01.csv`, a newer file will have the name `some-name-2022-01-02.csv`, thus the pipeline will be able to distinguish in what order files must be processed.
+A single file must contain data only for a single [time bucket](https://support.anodot.com/hc/en-us/articles/360012367700-Data-Aggregation-per-Time-scale). After processing a single file the bucket will be flushed and data will be available for processing and seen in the UI. Note that bucket flushing is a scheduled process and you may need to wait some time until you will be able to see it in the UI.
 
 All files must arrive in the directory strictly in chronological order.
 

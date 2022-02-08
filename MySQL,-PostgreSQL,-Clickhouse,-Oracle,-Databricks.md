@@ -116,59 +116,6 @@ Property | Type | Description
 Option `hikariConfigBean.autoCommit": true` - is required for databrics.
 How to get connection string see [here](https://docs.databricks.com/integrations/bi/jdbc-odbc-bi.html#jdbc-configuration-and-connection-parameters) (remove `jdbc:` from the beginning)
 
-### Pipeline CLI config
-
-* *Pipeline ID* - unique pipeline identifier (use a human-readable name so you could easily use it further)
-* *Query* - query. Please always add `{TIMESTAMP_CONDITION}` constant to the where clause so the agent can make queries based on the timestamp 
-* *Delay*, minutes - default 0, how many time to wait until data is ready
-* *Interval*, seconds - how often to make a query
-* *Collect since (days ago)* - default 0
-* *Count records?* - to include the number of records as a separate metric, default `No`
-* *Value columns with target types* - key-value pairs separated with spaces, format `column_name:target_type column2_name:target_type`. Target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation)
-- *Timestamp column name*
-- *Timestamp column type* - default :code:`unix`
-    - `datetime` (if the column has database-specific datetime type like `DATETIME` in MySQL)
-    - `unix_ms` (unix timestamp in milliseconds)
-    - `unix` (unix timestamp in seconds)
-* *Dimensions* - Names of columns delimited with spaces.
-* (Advanced) *Static dimensions* - dimensions with static values to pass to Anodot.  Format - key1:value1 key2:value2 key3:value3
-* (Advanced) *Tags*. Format - key1:value1 key2:value2 key3:value3
-* (Advanced) *Use schema* - should the pipeline use schema to send metrics to Anodot. Default - true
-
-#### Example:
-
-```
-> agent pipeline create
-Choose source config (test_mysql) [test_mysql]: 
-Pipeline ID (must be unique): test
-Query: SELECT * FROM server_info WHERE Country="USA" AND {TIMESTAMP_CONDITION}
-Query interval (in seconds): 60 
-Collect since (days ago) [0]: 
-Delay (in minutes) [0]: 
-Timestamp property name [time]: 
-Timestamp property type (datetime, unix, unix_ms) [datetime]: 
-Count records? [y/N]: n
-Value columns with target types. Example - column:counter column2:gauge []: Clicks:gauge Impressions:gauge
-Dimensions [[]]: AdType Country
-Created pipeline test
->
-> agent pipeline create -a
-Choose source config (test_mysql) [test_mysql]: 
-Pipeline ID (must be unique): test_a
-Query: SELECT * FROM server_info WHERE Country="USA" AND {TIMESTAMP_CONDITION} 
-Query interval (in seconds): 60 
-Collect since (days ago) [0]: 
-Delay (in minutes) [0]: 
-Timestamp property name [time]: 
-Timestamp property type (datetime, unix, unix_ms) [datetime]: 
-Count records? [y/N]: y
-Value columns with target types. Example - column:counter column2:gauge []: Clicks:gauge Impressions:gauge
-Dimensions [[]]: AdType Country
-Query interval (in seconds) [10]:
-Static dimensions []: key1:val1 key2:val2
-Tags []: key1:val1 key2:val2
-Use schema? [Y/n]: y
-```
 
 ### Pipeline File config
 
@@ -180,7 +127,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Query* | yes | `query` | String | Query. Please always add `{TIMESTAMP_CONDITION}` constant to the where clause so the agent can make queries based on the timestamp 
 *Collect since*     | yes | `days_to_backfill`     | Integer                   | Collect data starting N days ago
 *Query interval*    | yes | `interval`             | Integer                   | Query data every N seconds
-*Delay*             | no  | `delay`                | Integer                   | Collect data with a specified delay, e.g. the pipeline will retrieve data until `now -(minus) delay`, it will not fetch the latest data immediately
+*Delay*             | no  | `delay`                | Integer                   | Seconds, Collect data with a specified delay, e.g. the pipeline will retrieve data until `now -(minus) delay`, it will not fetch the latest data immediately
 *Values* | yes | `values` | object | Key-value pairs. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation). If `what` property is not static - instead of an actual target type specify a property name where the target type is stored
 *Count records?* | no | `count_records` | Bool | to include amount of records as separate metric, default `false`
 *Dimensions* | yes | `dimensions` | List of strings | Names of columns that will be used as dimensions, columns may only be strings. These fields may be missing in a record
@@ -214,6 +161,7 @@ All properties are required
       "name": "timestamp_unix_ms"
     },
     "interval": 86400,
+    "delay": 3600,
     "query": "SELECT * FROM test WHERE {TIMESTAMP_CONDITION} AND Country = 'USA'",
     "use_schema": true
   },
@@ -231,6 +179,7 @@ All properties are required
     "properties": {"key1": "val1", "key2":  "val2"},
     "tags": {"key1": "val1", "key2":  "val2"},
     "interval": 86400,
+    "delay": 3600,
     "query": "SELECT * FROM test WHERE {TIMESTAMP_CONDITION} AND Country = 'USA'"
   }
 ]
@@ -248,7 +197,7 @@ Property | Required | Value type in config file | Description
 `pipeline_id` | yes | String | Unique pipeline identifier
 `query` | yes | String | Query. Please always add `{TIMESTAMP_CONDITION}` constant to the where clause so the agent can make queries based on timestamp 
 `interval`  | yes | Integer     | Query data every N seconds
-`delay`     | no | Integer      | Collect data with a specified delay, e.g. the pipeline will retrieve data until `now -(minus) delay`, it will not fetch the latest data immediately
+`delay`     | no | Integer      | Seconds, Collect data with a specified delay, e.g. the pipeline will retrieve data until `now -(minus) delay`, it will not fetch the latest data immediately
 `timestamp` | yes | Object | Names of columns which will be used as dimensions, columns may only be strings
 `days_to_backfill` | no | Integer | Collect data starting N days ago
 `max_number_of_metrics` | no | Integer | Set this field if you want to save only a certain number of records to the filesystem

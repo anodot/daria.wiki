@@ -50,6 +50,15 @@ Property | Required |  Value type | Description
 `dimensions` | yes | Array | Dimensions names
 `properties`| no | Object | Dimensions with static values to pass to Anodot. Object with key-value pairs 
 `tags` | no | Object | Tags. Object with key-value pairs
+`dvpConfig` | no | Object | Defines the way missing data points will be completed in this schema
+`baseRollup` | yes | String | Defines which is the minimal Anodot rollup to complete the data for. The possible values are: SHORTROLLUP (1 minute), MEDIUMROLLUP (5 minutes), LONGROLLUP (1 hour), LONGLONGROLLUP (1 day), WEEKLY (1 week). Default: MEDIUMROLLUP
+`maxDVPDurationHours ` | yes | Integer | The number of hours Anodot will complete missing data points for a metric. The maximal completion period depends on the stream's interval. Daily streams can be filled up to 31 days (744 hours), hourly streams up to 7 days (168 hours) and less than hourly streams can be filled up to 1 day (24 hours)
+`preventNoData` | no | bool | Keep this as "true". If not provided, will be set automatically
+`gaugeValue / counterValue` | no | Object | The definition for gauge (average) or counter (sum) aggregation type measures in the stream related to this schema
+`keepLastValue` | no | bool | True - use the last received value as the completion value. False - set the completion value manually. Default: false
+`value` | no | Float | The completion value to use, in case keepLastValue is false. Default: 0.0
+
+
 
 #### Example
 
@@ -66,7 +75,13 @@ Property | Required |  Value type | Description
     "query_file": "/usr/src/app/data/sage_queries/query.txt",
     "interval": 5,
     "days_to_backfill": 7,
-    "delay": 1
+    "delay": 1,
+    "dvpConfig": {
+      "baseRollup": "LONGROLLUP",
+      "maxDVPDurationHours": 24,
+      "gaugeValue": {"keepLastValue": true},
+      "counterValue": {"value": 0}
+    }
   }
 ]
 ```

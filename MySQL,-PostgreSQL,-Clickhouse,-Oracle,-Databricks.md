@@ -100,6 +100,22 @@ Property | Type | Description
 }
 ```
 
+#### Microsoft SQL Server example:
+```json
+[
+  {
+    "type": "mssql",
+    "name": "test_mssql",
+    "config": {
+      "connection_string": "sqlserver://host:1433;database=test",
+      "hikariConfigBean.useCredentials": true,
+      "hikariConfigBean.username": "user",
+      "hikariConfigBean.password": "password"
+    }
+  }
+]
+```
+
 #### Databricks example:
 ```json
 [
@@ -113,6 +129,7 @@ Property | Type | Description
   }
 ]
 ```
+
 Option `hikariConfigBean.autoCommit": true` - is required for databrics.
 How to get connection string see [here](https://docs.databricks.com/integrations/bi/jdbc-odbc-bi.html#jdbc-configuration-and-connection-parameters) (remove `jdbc:` from the beginning)
 

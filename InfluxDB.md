@@ -218,7 +218,7 @@ Property | Required | Property name in config file | Value type in config file |
   {
     "source": "test_influx",
     "pipeline_id": "test_influx_file_full",
-    "query": "SELECT cpu_value,hdd_value,hostaname FROM cpu_test,hdd_test WHERE {TIMESTAMP_CONDITION} AND 1=1",
+    "query": "SELECT cpu_value,hdd_value FROM cpu_test,hdd_test WHERE {TIMESTAMP_CONDITION} AND 1=1",
     "value": {"cpu_value": "counter", "hdd_value": "counter"},
     "dimensions": {
       "required": [],

@@ -3,6 +3,7 @@
 * [Pipeline CLI config](#pipeline-cli-config)
 * [Pipeline file config](#pipeline-file-config)
 * [Raw pipeline file config](#raw-pipeline-file-config)
+* [Dynamic tags](#dynamic-tags)
 
 Supported versions: MySQL 5.7+, MySQL 8.0+, PostgreSQL 9.4+, Clickhouse, Oracle 12+ 
 
@@ -237,4 +238,32 @@ Property | Required | Value type in config file | Description
     "send_data_format": "JSON"
   }
 ]
+```
+
+
+###Transformation scripts and dynamic tags
+
+All JDBC pipelines that use schema support custom transformation scripts, they can be specified under the `transform_script` key in the pipeline configuration and they must use JavaSCript. This script is applied to the raw data before it's transformed into Anodot metrics. To manipulate the data you need to iterate over the `records` object.
+Also, JDBC schema pipelines have the `__tags` internal variable in the Javascript transformation stage, the pipeline checks if this variable contains any data and if yes, it adds this data to the current metric `tags` field.
+Using these two features we can implement dynamic tags addition. Imagine the data we extracted from a storage has the column `tags` that contains a string of tags in the format: `('tag1','value1') ('tag2','value2')`
+Here is an example how we can add those tags to Anodot metrics:
+```
+// iterate over all data records
+for (var i = 0; i < records.length; i++) {
+    // split a string of tags by space to have an array of pairs in brackets
+    var tags_strings = record.value['tags'].split(" ")
+    var tags;
+    for (var j = 0; j < tags_strings.length; j++) {
+        // define a regex to extract tags from the string and apply it to every string
+        r = /\(\'([^']+)\'[^']+\'([^']+)\'/g
+        res = r.exec(tags_strings[j];
+        if (records[i].value['__tags'] === null) {
+            records[i].value['__tags'] = {}
+        }
+        tag = res[1]
+        val = res[2]
+        // add the tag and the value to the __tags dictionary that later will be added to the Anodot metric tags 
+        records[i].value['__tags'][tag] = [val]
+    }
+}
 ```

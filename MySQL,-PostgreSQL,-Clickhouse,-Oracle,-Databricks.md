@@ -252,7 +252,7 @@ Property | Required | Value type in config file | Description
 
 ### Transformation scripts and dynamic tags
 
-All JDBC pipelines that use schema support custom transformation scripts, they can be specified under the `transform_script` key in the pipeline configuration and they must use JavaScript. This script is applied to the raw data before it's transformed into Anodot metrics. To manipulate the data you need to iterate over the `records` object.
+All JDBC pipelines that use schema support custom transformation scripts, they can be specified under the `transform_script` key in the pipeline configuration and they must use JavaScript. This script is applied to the raw data before it's transformed into Anodot metrics. To manipulate the data you need to iterate over the `records` object that is accessible in the transform script.
 
 Also, JDBC schema pipelines have the `__tags` internal variable in the JavaScript transformation stage, the pipeline checks if this variable contains any data and if yes, it adds this data to the current metric `tags` field.
 

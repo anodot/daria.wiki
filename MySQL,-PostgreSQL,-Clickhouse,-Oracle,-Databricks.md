@@ -187,7 +187,10 @@ Property | Type | Description
     "interval": 86400,
     "delay": 3600,
     "query": "SELECT * FROM test WHERE {TIMESTAMP_CONDITION} AND Country = 'USA'",
-    "use_schema": true
+    "use_schema": true,
+    "transform_script": {
+      "file": "/path/to/file/transform.js"
+    }
   },
   {
     "source": "test_mysql",

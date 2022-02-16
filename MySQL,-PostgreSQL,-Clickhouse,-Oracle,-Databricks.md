@@ -153,6 +153,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Static dimensions* | no | `properties` | Object with key-value pairs | Dimensions with static values to pass to Anodot.
 *Tags* | no | `tags` | Object with key-value pairs | Tags
 *Use schema* | no | `use_schema` | Boolean | Should the pipeline use schema to send metrics to Anodot. Default - true
+*Transform script* | no | `transform_script` | Object | A JS script that can be used to apply any kind of transformations to the original data
 
 #### `Timestamp` object properties:
 Property | Type | Description
@@ -161,6 +162,11 @@ Property | Type | Description
 `name` | String | Property name
 
 All properties are required
+
+#### `transform_script` object properties:
+Property | Type | Description
+---------|------|------------
+`file` | String | Path to the python script 
 
 
 #### Examples

@@ -3,7 +3,7 @@
 * [Pipeline CLI config](#pipeline-cli-config)
 * [Pipeline file config](#pipeline-file-config)
 * [Raw pipeline file config](#raw-pipeline-file-config)
-* [Dynamic tags](#dynamic-tags)
+* [Transformation scripts and dynamic tags](#transformation-scripts-and-dynamic-tags)
 
 Supported versions: MySQL 5.7+, MySQL 8.0+, PostgreSQL 9.4+, Clickhouse, Oracle 12+ 
 

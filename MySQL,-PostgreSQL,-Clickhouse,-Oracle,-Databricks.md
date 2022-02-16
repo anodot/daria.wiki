@@ -243,29 +243,39 @@ Property | Required | Value type in config file | Description
 
 ### Transformation scripts and dynamic tags
 
-All JDBC pipelines that use schema support custom transformation scripts, they can be specified under the `transform_script` key in the pipeline configuration and they must use JavaSCript. This script is applied to the raw data before it's transformed into Anodot metrics. To manipulate the data you need to iterate over the `records` object.
+All JDBC pipelines that use schema support custom transformation scripts, they can be specified under the `transform_script` key in the pipeline configuration and they must use JavaScript. This script is applied to the raw data before it's transformed into Anodot metrics. To manipulate the data you need to iterate over the `records` object.
 
-Also, JDBC schema pipelines have the `__tags` internal variable in the Javascript transformation stage, the pipeline checks if this variable contains any data and if yes, it adds this data to the current metric `tags` field.
+Also, JDBC schema pipelines have the `__tags` internal variable in the JavaScript transformation stage, the pipeline checks if this variable contains any data and if yes, it adds this data to the current metric `tags` field.
 
 Using these two features we can implement dynamic tags addition. Imagine the data we extracted from a storage has the column `tags` that contains a string of tags in the format: `('tag1','value1') ('tag2','value2')`
 Here is an example how we can add those tags to Anodot metrics:
 ```
-// iterate over all data records
+// iterate over all data records and contain raw data
 for (var i = 0; i < records.length; i++) {
-    // split a string of tags by space to have an array of pairs in brackets
+    // split a string of tags by space to have an array of pairs in brackets, now it contains ["('tag1','value1')", "('tag2','value2')"]
     var tags_strings = record.value['tags'].split(" ")
-    var tags;
-    for (var j = 0; j < tags_strings.length; j++) {
-        // define a regex to extract tags from the string and apply it to every string
-        r = /\(\'([^']+)\'[^']+\'([^']+)\'/g
-        res = r.exec(tags_strings[j];
+    for (var j = 0; j < tags_strings.length; j++) {        
         if (records[i].value['__tags'] === null) {
             records[i].value['__tags'] = {}
         }
+
+        // define a regex to extract tags from strings and apply it to every string
+        var r = /\(\'([^']+)\'[^']+\'([^']+)\'/g
+        var res = r.exec(tags_strings[j];
+
         tag = res[1]
         val = res[2]
+
         // add the tag and the value to the __tags dictionary that later will be added to the Anodot metric tags 
         records[i].value['__tags'][tag] = [val]
     }
+}
+```
+
+The resulting metric will contain:
+```
+"tags": {
+  "tag1": ["val1"],
+  "tag2": ["val2]
 }
 ```

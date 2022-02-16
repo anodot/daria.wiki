@@ -94,6 +94,7 @@ All properties are required
 
 * *Pipeline ID* - unique pipeline identifier (use a human-readable name so you could easily use it further)
 * *Measurement name* - metric name in InfluxDB from which to make a query. Also, this is added as dimension `measurement_category` to result
+* *Query* - custom query to InfluxDB. Column name from which SELECT query performed should be added into Dimensions/Values configuration fields. Please always add {TIMESTAMP_CONDITION} constant to the where clause (see **Advanced with Query** example)
 * *Value* - enter column names, separated with spaces or `*` to select all fields
 * *Target type* - represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation)
 * Dimensions. (**NOTE: Values for dimensions should be stored as [tags](https://docs.influxdata.com/influxdb/v1.7/concepts/glossary/#tag) in Influx DB.**)
@@ -151,7 +152,8 @@ Property | Required | Property name in config file | Value type in config file |
 ---------|----------|------------------------------|---------------------------|------------
 *Source* | yes | source | String | Source config name
 *Pipeline ID* | yes | `pipeline_id` | String | Unique pipeline identifier (use a human-readable name so you could easily use it further)
-*Measurement name* | yes | `measurement_name` | String | metric name in InfluxDB from which to make a query. Also, this is added as dimension `measurement_category` to result
+*Measurement name* | yes | `measurement_name` | String | metric name in InfluxDB from which to make a query. Also, this is added as dimension `measurement_category` to result. Required if `query` is not provided.
+*Query* | yes | `query` | String | Query. Required if `measurement_name` is not provided. Please always add {TIMESTAMP_CONDITION} constant to the where clause so the agent can make queries based on the timestamp
 *Value* | yes | `value` | List of strings | Value column names, columns may be only numeric. If you want to select all fields, use `["*"]`
 *Target type* | no | `target_type` | String | represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation)
 *Dimensions* | yes | `dimensions` | List of strings | Names of columns that will be used as dimensions, columns may only be strings. These fields may be missing in a record
@@ -160,6 +162,8 @@ Property | Required | Property name in config file | Value type in config file |
 *Delay* | no | `delay` | String | how much time to wait until data has arrived, default 0. Format: Number + unit, example: 10s, 15m, 1h
 *Interval* | no | `interval` | Integer | How often to make a query, integer, seconds. Default - 60 seconds
 *Filtering condition* | no | `filtering` | String | condition to add to the where clause (use InfluxDB query syntax)
+*Transformation* | no | `transform ` | String | See [transformations](https://github.com/anodot/daria/wiki/Transformations) page
+
 
 **Advanced configs**
 
@@ -207,3 +211,26 @@ Property | Required | Property name in config file | Value type in config file |
   }
 ]
 ```
+
+**Advanced with Query**:
+```json
+[
+  {
+    "source": "test_influx",
+    "pipeline_id": "test_influx_file_full",
+    "query": "SELECT cpu_value,hdd_value,hostaname FROM cpu_test,hdd_test WHERE {TIMESTAMP_CONDITION} AND 1=1",
+    "value": {"cpu_value": "counter", "hdd_value": "counter"},
+    "dimensions": {
+      "required": [],
+      "optional": ["zone", "hostname"]
+    },
+    "target_type": "gauge",
+    "properties": {"key1": "value1", "key2": "value2", "key3": "value3"},
+    "tags": {"key1": ["value1"], "key2": ["value2"], "key3": ["value3"]},
+    "delay": "10m",
+    "interval": "300",
+    "filtering": "zone == 'GF'"
+  }
+]
+```
+

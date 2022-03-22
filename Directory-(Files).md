@@ -65,9 +65,13 @@ File config example:
       "conf.spoolDir": "/home/test-directory-collector",
       "conf.filePattern": "*.csv",
       "conf.dataFormat": "DELIMITED",
+      "conf.dataFormatConfig.csvHeader": "NO_HEADER",
       "csv_mapping": {"0": "first_column_name", "1": "second_column_name"},
       "conf.dataFormatConfig.csvFileFormat": "CUSTOM",
-      "conf.dataFormatConfig.csvCustomDelimiter": "|"
+      "conf.dataFormatConfig.csvCustomDelimiter": "|",
+      "conf.postProcessing": "ARCHIVE",
+      "conf.archiveDir": "/data/processed",
+      "conf.retentionTimeMins": "7200"
     }
   }
 ]

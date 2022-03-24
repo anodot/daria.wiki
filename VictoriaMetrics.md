@@ -81,3 +81,44 @@ Property name in config file | Required | Value type in config file | Descriptio
   "tags": { "env": "prod" }
 }]
 ```
+
+
+### Using Protocol 3.0 and Anodot schema
+To enable schema for victoria metric pipelines you need to specify measurements and dimensions in the pipeline config. Note that only specified dimensions will be sent to Anodot, if the metric has other labels they will be ignored
+```
+  [{
+    "source": "test_victoria",
+    "pipeline_id": "test_promql_schema",
+    "query": "diff_dims[10000s]",
+    "days_to_backfill": 10,
+    "interval": 10000,
+    "dimensions": [
+      "instance",
+      "location",
+      "job"
+    ],
+    "values": {
+      "diff_dims": "gauge"
+    }
+  }]
+```
+
+If your query has aggregation functions like `rate`, you need to specify `aggregated_metric_name` in addition to dimension and values. The new name then has to be specified in the values config
+```
+  [{
+    "source": "test_victoria",
+    "pipeline_id": "test_promql_schema_rate",
+    "query": "rate(diff_dims[10000s])",
+    "days_to_backfill": 10,
+    "interval": 10000,
+    "aggregated_metric_name": "counter_rate",
+    "dimensions": [
+      "instance",
+      "location",
+      "job"
+    ],
+    "values": {
+      "counter_rate": "gauge"
+    }
+  }]
+```

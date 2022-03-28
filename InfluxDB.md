@@ -61,7 +61,7 @@ All properties are required
 
 #### Example
 ```json
-{
+[{
   "type": "influx",
   "name": "influx_source",
   "config": {
@@ -71,7 +71,7 @@ All properties are required
     "password": "password",
     "offset": 90
   }
-}
+}]
 ```
 
 ### Pipeline CLI config
@@ -165,13 +165,13 @@ Property | Required | Property name in config file | Value type in config file |
 
 **Simple**:
 ```json
-{
+[{
   "source": "test_influx",
   "pipeline_id": "test_influx_file_short",
   "measurement_name": "cpu_test",
   "value": {"usage_active": "gauge", "usage_idle": "gauge"},
   "dimensions": ["cpu", "host", "zone"]
-}
+}]
 ```
 
 **Advanced**:

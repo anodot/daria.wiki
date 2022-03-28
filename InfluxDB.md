@@ -10,10 +10,6 @@ Data is written to measurement name `agent_timestamps` with tag `pipeline_id` an
 * *Username*
 * *Password*
 * *Database*
-* *Write InfluxDB API url* - ex. `http://influx:8086` or `https://influx:8086`. The agent needs to store its state in influx so if you have read-only access to your data, here you can specify a different DB for writing
-* *Username*
-* *Password*
-* *Write Database*
 * *Initial offset* - string, specify the date in the format "dd/MM/yyyy HH:mm" from which to pull data from or amount of days (integer) ago. By default, data is pulled from the current timestamp.
 
 #### Example:
@@ -38,10 +34,6 @@ InfluxDB API url: http://influx:8086
 Username: user_ro
 Password: password
 Database: test
-Write InfluxDB API url: http://influx_for_writing:8086
-Username: user
-Password: password
-Write Database: test
 Initial offset []: 90
 Source config created
 ```
@@ -63,10 +55,6 @@ Property | Type | Required | Description
 `db` | String | yes | Influx database name
 `username` | String | no | Influx username
 `password` | String | no | Password 
-`write_host` | String | no | URL to influx API, e.g. "http://influx:8086" for writing agent state. If not specified it writes to a previous one
-`write_db` | String | no | Influx database name
-`write_username` | String | no | Influx username
-`write_password` | String | no | Password 
 `offset` | String | no | Specify the date in the format "dd/MM/yyyy HH:mm" from which to pull data from or amount of days (integer) ago. If the string is empty, data is pulled from the beginning.
 
 All properties are required
@@ -81,10 +69,6 @@ All properties are required
     "db": "test",
     "username": "user",
     "password": "password",
-    "write_host": "http://influx_to_write:8086",
-    "write_db": "test",
-    "write_username": "user",
-    "write_password": "password",
     "offset": 90
   }
 }

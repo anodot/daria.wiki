@@ -180,7 +180,7 @@ Property | Required | Value type in config file | Description
 ]
 ```
 
-### Configuration dimensions, measurements and tags
+### Configuration of dimensions, measurements and tags
 
 With Observium integration, we introduced a new way of configuring dimensions, measurements and tags, it is done by adding a configuration with corresponding keys `measurements_configurations`, `dimension_configurations`, `tag_configurations`.
 

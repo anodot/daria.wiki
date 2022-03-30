@@ -198,17 +198,7 @@ Here's an example of such configuration:
         "strict": false
       }
     ]
-  },
-  "Storage units": {
-        "value_path": "storage_units",
-        "transformations": [
-          {
-            "type": "function",
-            "name": "divide",
-            "args": [8]
-          }
-        ]
-    }
+  }
 }
 ```
 
@@ -219,9 +209,39 @@ The structure of this config is the next:
   `transformations` - specify a list of transformations that will be applied to the extracted value in order they are listed. As an example, you might want to send the extracted value in upper case, extract a part of a substring from it, or transform the value to bytes if it's stored in bits.
   Every transformation is an object, it must contain the `type` key. Possible values are `function` and `lookup`.
 
-Transformation funcitons
+#### Transformation functions
+A function configuration must have a `name` field that contains a function name to be applied to a value and might contain the `args` field, which contains a list of arguments to be passed to a function. For example, to divide a value by 8 write:
+```
+{
+  "type": "function",
+  "name": "divide",
+  "args": [8]
+}
+```
 
 List of supported transformation functions:
-`to_upper` - make the string uppercase, no arguments needed.
-`regex_substring`
-`divide`
+`to_upper()` - Make a string uppercase. Example:
+```
+{
+  "type": "function",
+  "name": "to_upper"
+}
+```
+
+`regex_substring(pattern, repl)` Extract a substring using a regex. Example, get the first group of the regex that matches everything after the dot:
+```
+{
+  "type": "function",
+  "name": "regex_substring",
+  "args": [".+\\.(.+)", "\\g<1>"]
+}
+```
+
+`divide(denominator: int|float)` - divide a value. Example:
+```
+{
+  "type": "function",
+  "name": "divide",
+  "args": [8]
+}
+```

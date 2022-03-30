@@ -1,3 +1,10 @@
+* [Source config](#source-file-config)
+* [Pipeline config](#pipeline-file-config)
+* [Default dimensions](#default-dimensions-list)
+* [Default measurements](#default-measurements-list)
+* [Configuration of dimensions, measurements and tags](#configuration-of-dimensions-measurements-and-tags)
+** test
+
 Observium integration extracts data from the Observium MySQL database, it stores only the latest values, so extracting historical data is not available.
 
 ### Source file config
@@ -174,7 +181,7 @@ Property | Required | Value type in config file | Description
 ]
 ```
 
-### Configuring dimensions, measurements and tags
+### Configuration dimensions, measurements and tags
 
 With Observium integration, we introduced a new way of configuring dimensions, measurements and tags, it is done by adding a configuration with corresponding keys `measurements_configurations`, `dimension_configurations`, `tag_configurations`.
 

@@ -31,6 +31,7 @@
     * [MongoDB](https://github.com/anodot/daria/wiki/MongoDB)
     * [MySQL, PostgreSQL, Clickhouse, Oracle, Databricks](https://github.com/anodot/daria/wiki/MySQL,-PostgreSQL,-Clickhouse,-Oracle,-Databricks)
     * [Observium](https://github.com/anodot/daria/wiki/Observium)
+    * [RRD](https://github.com/anodot/daria/wiki/RRD)
     * [Sage](https://github.com/anodot/daria/wiki/Sage)
     * [SNMP](https://github.com/anodot/daria/wiki/SNMP)
     * [SolarWinds](https://github.com/anodot/daria/wiki/SolarWinds)

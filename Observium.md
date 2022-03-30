@@ -227,7 +227,8 @@ A function configuration must have a `name` field that contains a function name 
 }
 ```
 
-List of supported transformation functions:
+#### List of supported transformation functions:
+
 `to_upper()` - Make a string uppercase. Example:
 ```
 {

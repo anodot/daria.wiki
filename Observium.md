@@ -11,24 +11,23 @@ All properties are required
 #### `config` object properties:
 Property | Type | Required | Description
 ---------|------|----------|------------
-`url`      |String| yes | Observium URL
-`endpoint` | String | yes | From which endpoint to collect data. Available options are: `ports`, `mempools`, `processors`, `storage`
-`username` | String | yes | API username
-`password` | String | yes | API password
-`verify_ssl` | Boolean | no | Whether to verify SSL certificates on HTTP queries
-`query_timeout` | Integer | no | HTTP query timeout
+`host`     | String | yes | Observium MySQL database host
+`port`     | String | no | Observium MySQL port
+`username` | String | no | Observium MySQL username
+`password` | String | no | Observium MySQL password
+`databse`  | Boolean | yes | Observium MySQL database name
 
 **Example**
 ```json
 [
   {
     "type": "observium",
-    "name": "observium_ports",
+    "name": "observium",
     "config": {
-      "url": "http://some-server:8080",
-      "username": "admin",
-      "password": "admin",
-      "endpoint": "ports"
+      "host": "mysql",
+      "port": "3306",
+      "username": "root",
+      "database": "observium"
     }
   }
 ]
@@ -42,7 +41,6 @@ Property | Required | Value type in config file | Description
 `source`      | yes | String   | Source config name
 `pipeline_id` | yes | String   | Unique pipeline identifier
 `interval`    | yes | Integer  | Query data every N seconds
-`count_records` | no | Boolean | Whether to include the number of records as a separate metric, default `false`
 `dimensions`  | no | Object | Which fields to use as dimensions. If not specified, default dimensions will be used, see the list below 
 `values`      | no | Object | Value columns with target types. If not specified, default values will be used, see the list below
 `request_params`      | no | Object | Key-value pairs to pass as query parameters when querying data in order to filter results on the Observium side. See the list of allowed parameters below

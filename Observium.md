@@ -1,3 +1,5 @@
+Observium integration extracts data from the Observium MySQL database, it stores only the latest values, so extracting historical data is not available.
+
 ### Source file config
 
 Property | Type

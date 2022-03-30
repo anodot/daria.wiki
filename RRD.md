@@ -1,4 +1,4 @@
-The RRD integration reads data from RRD files that can be provided in a directory or in an archive. Please make sure that these files are updated with the same interval as specified in the pipeline configuration.
+The RRD integration reads data from RRD files that can be provided in a directory or in an archive. Please make sure that these files are updated with the same interval as specified in the pipeline configuration, otherwise, the data might be missing.
 
 ### Source file config
 

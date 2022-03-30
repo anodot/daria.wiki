@@ -41,49 +41,42 @@ Property | Required | Value type in config file | Description
 `source`      | yes | String   | Source config name
 `pipeline_id` | yes | String   | Unique pipeline identifier
 `interval`    | yes | Integer  | Query data every N seconds
-`dimensions`  | no | Object | Which fields to use as dimensions. If not specified, default dimensions will be used, see the list below 
-`values`      | no | Object | Value columns with target types. If not specified, default values will be used, see the list below
-`request_params`      | no | Object | Key-value pairs to pass as query parameters when querying data in order to filter results on the Observium side. See the list of allowed parameters below
-`rename_dimensions_mapping` | no | Key-value pairs that represent dimensions to be renamed and their new corresponding names
-`tags` | no | Tags that will be added to all metrics
-`properties` | no | Dimensions with static values that will be added to all metrics
+`delay`       | no  | Integer  | Delay in minutes
+`query`       | yes | String   | A MySQL query to extract data from the database
+`default_values_type` | no | String | If this field is specified, you can omit specifying measurements and dimensions, a list of default measurements and dimensions will bu used. Possible values: ports, mempools, processors, storage. See the list of default values below
+`dimensions`  | no  | Object | Which fields to use as dimensions. If not specified, default dimensions will be used, see the list below 
+`dimension_configurations` | no | Object | A configuration that describes how to create dimensions, see the ... to learn more
+`values`      | no  | Object | Value columns with target types. If not specified, default values will be used, see the list below
+`measurement_configurations` | no | Object | A configuration that describes how to create measurements, see the ... to learn more
+`tags`        | no  | Tags that will be added to all metrics
+`tag_configurations` | no | Object | A configuration that describes how to create tags, see the ... to learn more
+`timestamp`   | yes | Object | An object describing how to extract the timestamp from data. Contains `name` and `type` fields. `name` - column name where the timestamp is stored. `type` - only `unix` is supported currently
+`properties`  | no  | Dimensions with static values that will be added to all metrics
 
-### Allowed query parameters list
-#### Ports endpoint
-`location`, `device_id`, `group`, `disable`, `deleted`, `ignore`, `ifSpeed`, `ifType`, `hostname`, `ifAlias`, `ifDescr`, `port_descr_type`, `errors`, `alerted`, `state`, `cbqos`, `mac_accounting`
-
-#### Mempools endpoint
-`group_id`, `device_id`, `mempool_descr`
-
-#### Processors endpoint
-`group_id`, `device_id`, `processor_descr`
-
-#### Storage endpoint
-`group_id`, `device_id`, `storage_descr`
 
 ### Default dimensions list
-#### Ports endpoint
+#### Ports
 ```
 ['ifName', 'ifAlias', 'ifDescr', 'ifSpeed', 'sysName', 'location', 'processor_type', 'processor_name', 'Memory_Pool_ID', 'Memory_Pool_Description', 'Memory_Pool_Vendor', 'storage_description', 'storage_type']
 ```
 
-#### Mempools endpoint
+#### Mempools
 ```
 ['mempool_id', 'mempool_descr', 'mempool_mib']
 ```
 
-#### Processors endpoint
+#### Processors
 ```
 ['processor_type', 'processor_descr']
 ```
 
-#### Storage endpoint
+#### Storage
 ```
 ['storage_descr', 'storage_type']
 ```
 
 ### Default measurements list
-#### Ports endpoint
+#### Ports
 ```
 {
     "ifInUcastPkts": "counter",
@@ -124,17 +117,17 @@ Property | Required | Value type in config file | Description
 }
 ```
 
-#### Mempools endpoint
+#### Mempools
 ```
 {"mempool_perc": "gauge", "mempool_used": "counter", "mempool_free": "counter", "mempool_total": "counter"}
 ```
 
-#### Processors endpoint
+#### Processors
 ```
 {"processor_usage": "gauge"}
 ```
 
-#### Storage endpoint
+#### Storage
 ```
 {"storage_free": "counter", "storage_used": "counter", "storage_perc": "gauge"}
 ```
@@ -143,11 +136,38 @@ Property | Required | Value type in config file | Description
 ```
 [
 {
-    "source": "observium_storage",
-    "pipeline_id": "observium_storage",
-    "interval": 600,
-    "dimensions": ["storage_size"],
-    "values": {"storage_perc": "gauge"}
+    "source": "observium",
+    "pipeline_id": "observium_mempools",
+    "interval": 3600,
+    "default_values_type": "mempools",
+    "dimensions": [
+      "Memory_Pool_ID",
+      "Memory_Pool_Description",
+      "Memory_Pool_Vendor",
+      "Vendor"
+    ],
+    "dimension_configurations": {
+      "Vendor": {
+        "value_path": "vendor",
+        "transformations": [
+          {
+            "type": "function",
+            "name": "regex_substring",
+            "args": ["(.+)\\..+", "\\g<1>"]
+          }
+        ]
+      },
+      "Memory_Pool_ID": {
+        "value_path": "mempool_id"
+      },
+      "Memory_Pool_Description": {
+        "value_path": "mempool_descr"
+      },
+      "Memory_Pool_Vendor": {
+        "value_path": "mempool_mib"
+      }
+    },
+    "query": "select m.*, d.sysName, dl.location, ml.vendor from mempools m join devices d on d.device_id = m.device_id join devices_locations dl on dl.device_id = m.device_id join mempools_lookup ml on ml.mempool_id = m.mempool_id and ml.device_id = m.device_id"
   }
 ]
 ```

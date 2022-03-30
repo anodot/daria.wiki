@@ -288,7 +288,7 @@ If the data from the Observium database contains only abbreviations, they can be
 }
 ```
 
-This lookup will compare the original value, like `IA`, with values from the `Abbreviation` column of the `states.csv` file using the `equals` function, and if the value is found, will return the corresponding value from the `Full_name` column. If it wasn't found - `other` string will be returned as a default value.
+This lookup will compare the original value, like `IA`, with values from the `Abbreviation` column of the `states.csv` file using the `equals` function, and if the value is found, will return the corresponding value from the `Full_name` column. If it wasn't found - the `other` string will be returned as a default value.
 
 #### Lookup compare functions
 `equals` - return only values with the exact match

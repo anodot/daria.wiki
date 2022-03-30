@@ -142,7 +142,7 @@ Property | Required | Value type in config file | Description
 {"storage_free": "counter", "storage_used": "counter", "storage_perc": "gauge"}
 ```
 
-#### Example
+#### Pipeline configuration example
 ```
 [
 {
@@ -287,4 +287,24 @@ If the data from the Observium database contains only abbreviations, they can be
   "default": "other"
 }
 ```
-Additionally, the lookup with the name `STATES` must be configured under the key `lookups` at the root of the pipeline configuration (see the example of the [pipeline configuration](#pipeline-file-config).
+
+This lookup will compare the original value, like `IA`, with values from the `Abbreviation` column of the `states.csv` file using the `equals` function, and if the value is found, will return the corresponding value from the `Full_name` column. If it wasn't found - `other` string will be returned as a default value.
+
+#### Lookup compare functions
+`equals` - return only values with the exact match
+
+`startswith` - match to keys that start with a provided value
+
+`contains` - match to keys that have a provided value as a substring
+
+`regex_contains` - match a provided value to keys as a regular expression
+
+
+Additionally, the lookup with the name `STATES` must be configured under the key `lookups` at the root of the pipeline configuration (see the example of the [pipeline configuration example](#pipeline-configuration-example). Example:
+```
+"STATES": {
+  "type": "file",
+  "path": "/home/user/observium/states.csv",
+  "format": "CSV"
+}
+```

@@ -300,11 +300,4 @@ This lookup will compare the original value, like `IA`, with values from the `Ab
 `regex_contains` - match a provided value to keys as a regular expression
 
 
-Additionally, the lookup with the name `STATES` must be configured under the key `lookups` at the root of the pipeline configuration (see the example of the [pipeline configuration example](#pipeline-configuration-example). Example:
-```
-"STATES": {
-  "type": "file",
-  "path": "/home/user/observium/states.csv",
-  "format": "CSV"
-}
-```
+Additionally, the lookup with the name `STATES` must be configured under the key `lookups` at the root of the pipeline configuration (see the example of the [pipeline configuration example](#pipeline-configuration-example).

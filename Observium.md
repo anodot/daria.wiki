@@ -3,6 +3,8 @@
 * [Default dimensions](#default-dimensions-list)
 * [Default measurements](#default-measurements-list)
 * [Configuration of dimensions, measurements and tags](#configuration-of-dimensions-measurements-and-tags)
+* [Transformation functions](#transformation-functions)
+* [Lookup transformations](#lookup-transformations)
 
 Observium integration extracts data from the Observium MySQL database, it stores only the latest values, so extracting historical data is not available.
 
@@ -148,6 +150,13 @@ Property | Required | Value type in config file | Description
     "pipeline_id": "observium_mempools",
     "interval": 3600,
     "default_values_type": "mempools",
+    "lookups": {
+      "STATES": {
+        "type": "file",
+        "path": "/home/user/states.csv",
+        "format": "CSV"
+      }
+    },
     "dimensions": [
       "Memory_Pool_ID",
       "Memory_Pool_Description",
@@ -254,3 +263,28 @@ A function configuration must have a `name` field that contains a function name 
   "args": [8]
 }
 ```
+
+
+### Lookup transformations
+
+Lookup transformations are used to take the original value and find a value that corresponds to it in a predefined mapping that exists somewhere. Currently, only lookup in a CSV file is supported.
+
+As an example, there might be a CSV file that contains state abbreviations and full names, like
+```
+Abbreviation,Full_name
+KS,Kansas
+IA,Iowa
+```
+
+If the data from the Observium database contains only abbreviations, they can be substituted with a full name using lookups. To do that you will need such a configuration:
+```
+{
+  "type": "lookup",
+  "name": "STATES",
+  "key": "Abbreviation",
+  "value": "Full_name",
+  "compare_function": "equals",
+  "default": "other"
+}
+```
+Additionally, the lookup with the name `STATES` must be configured under the key `lookups` at the root of the pipeline configuration (see the example of the [pipeline configuration](#pipeline-file-config).

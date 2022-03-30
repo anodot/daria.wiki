@@ -3,7 +3,6 @@
 * [Default dimensions](#default-dimensions-list)
 * [Default measurements](#default-measurements-list)
 * [Configuration of dimensions, measurements and tags](#configuration-of-dimensions-measurements-and-tags)
-** test
 
 Observium integration extracts data from the Observium MySQL database, it stores only the latest values, so extracting historical data is not available.
 

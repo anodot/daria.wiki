@@ -211,7 +211,9 @@ Here's an example of such configuration:
 The structure of this config is the next:
 1. `DESTINATION_STATE` - is the final name of the field (tag, dimension or measurement; in this case it's a dimension) that will be sent to Anodot.
 2. The config might contain two keys: `value_path` and `transformations`.
+  
   `value_path` - is the name of a field from which the value will be extracted. As an example, the `ports` table in the Observium database contains the column `port_label`. You must specify this column in your MySQL query and a value for the dimension `DESTINATION_STATE` will be taken from this column
+  
   `transformations` - specify a list of transformations that will be applied to the extracted value in order they are listed. As an example, you might want to send the extracted value in upper case, extract a part of a substring from it, or transform the value to bytes if it's stored in bits.
   Every transformation is an object, it must contain the `type` key. Possible values are `function` and `lookup`.
 

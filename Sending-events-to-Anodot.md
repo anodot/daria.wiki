@@ -29,12 +29,9 @@ Key           | Description
 
 Any key of the mapping might be omitted or the whole mapping might not be specified. In that case, Agent will assume that the name of a data source field corresponds to the Anodot event parameter. For example, the `title` event parameter will be extracted from the `title` column of a CSV file that contains the event description.
 
-The required fields that must always be present in your source data are:
-`title`
-`category`
-`startDate`
+The **required** fields that must always be present in your source data are: `title`, `category` and `startDate`
 
-Example of a configuration:
+Example of a pipeline configuration:
 ```
 {
     "source": "csv_events_directory",

@@ -16,18 +16,23 @@ Property       | Type    | Required | Description
 `mapping`      | Object  | No       | Mapping of input fields to the fields of Anodot events
 
 `mapping` keys:
-Key           | Required | Description
---------------|----------|-------------
-`title`       | _required_ | The event's title
-`description` | _optional_ | A description of the event
-`type`        | _optional_ | Currently it's automatically set to `SUPPRESS` so you don't need to specify it
-`category`    | _required_ | The name of the pre-defined category that the event belongs to (e.g deployments, marketing_campaigns, holidays) [required]. If a relevant category does not exist, create one. To create a new category, see [create category](https://docs.anodot.com/#create-event-category)
-`source`      | _optional_ | Currently it's automatically set to `Agent` so you don't need to specify it
-`startDate`   | _required_ | The start time of the event. Needs to be in epochtime (seconds)
-`endDate`     | _optional_ | The end time of the event. Needs to be in epochtime (seconds)
-`properties`  | _optional_ | An list of fields to use as event properties
+Key           | Description
+--------------|-------------
+`title`       | The event's title
+`description` | A description of the event
+`type`        | Currently it's automatically set to `SUPPRESS` so you don't need to specify it
+`category`    | The name of the pre-defined category that the event belongs to (e.g deployments, marketing_campaigns, holidays) [required]. If a relevant category does not exist, create one. To create a new category, see [create category](https://docs.anodot.com/#create-event-category)
+`source`      | Currently it's automatically set to `Agent` so you don't need to specify it
+`startDate`   | The start time of the event. Needs to be in epochtime (seconds)
+`endDate`     | The end time of the event. Needs to be in epochtime (seconds)
+`properties`  | An list of fields to use as event properties
 
 Any key of the mapping might be omitted or the whole mapping might not be specified. In that case, Agent will assume that the name of a data source field corresponds to the Anodot event parameter. For example, the `title` event parameter will be extracted from the `title` column of a CSV file that contains the event description.
+
+The required fields that must always be present in your source data are:
+`title`
+`category`
+`startDate`
 
 Example of a configuration:
 ```

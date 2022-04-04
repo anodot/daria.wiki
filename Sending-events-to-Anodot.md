@@ -8,7 +8,6 @@ Events directory source configuration is the same as regular directory source, c
 
 ### Pipeline configuration
 
-#### `config` object properties:
 Property       | Type    | Required | Description
 ---------------|---------|----------| -----------
 `source`       | String  | Yes      | Name of the source the pipeline will use

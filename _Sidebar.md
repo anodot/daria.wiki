@@ -41,3 +41,4 @@
     * [Thanos](https://github.com/anodot/daria/wiki/Thanos)
     * [VictoriaMetrics](https://github.com/anodot/daria/wiki/VictoriaMetrics)
     * [Zabbix](https://github.com/anodot/daria/wiki/Zabbix)
+* [Sendind events to Andoot](https://github.com/anodot/daria/wiki/Sending-events-to-Anodot)

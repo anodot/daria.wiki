@@ -1,5 +1,5 @@
 - [Supported functions](#supported-functions)
-- [Change values depending on a conditionъ(#change-values-depending-on a-condition)
+- [Change values depending on a condition](#change-values-depending-on a-condition)
 - [Set dimensions by applying a function to a value](#set-dimensions-by-applying-a-function-to-a-value)
 
 ## Supported functions

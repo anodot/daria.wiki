@@ -92,7 +92,7 @@ Property | Type | Required | Description
 `properties` | Object | No |
 `tags` | Object | No |
 `rename_dimensions_mapping` | Object | No |
-`transform` | Object | No | To learn more about transformations visit this [page](#https://github.com/anodot/daria/wiki/Transformations)
+`transform` | Object | No | To learn more about transformations visit this [page](https://github.com/anodot/daria/wiki/Transformations)
 `convert_bytes_into_bits` | Boolean | No |
 `graph_ids` | List | No | Query only specified graph ids (`local_graph_id` in cacti database)
 `add_graph_name_dimension` | Bool | No | Add graph name as a dimension to metrics. Default false

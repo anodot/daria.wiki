@@ -17,7 +17,7 @@ str:truncate(<string>, <length>)
 
 ## Change field values depending on a condition
 
-All transformations are specified in a CSV file. In each row, you specify a result dimension, value, and condition. Rules are applied in the order they appear in the file.
+All transformations are specified in a CSV file. In each row, you specify a field path, resulting value and a condition. Rules are applied in the order they appear in the file.
 
 ### Example:
 
@@ -51,7 +51,7 @@ Result:
 
 ## Set dimensions by applying a function to a value
 
-Another option is to specify a resulting dimension name and the function which result will be set into this dimension.
+Another option is to specify a resulting field name and the function the result of which will be set into it.
 
 Input data:
 ```json

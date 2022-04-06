@@ -1,6 +1,21 @@
+- [Transformation config](#transformation-config)
 - [Supported functions](#supported-functions)
 - [Change field values depending on a condition](#change-field-values-depending-on-a-condition)
 - [Set dimensions by applying a function to a value](#set-dimensions-by-applying-a-function-to-a-value)
+
+## Transformation config
+
+Transformation configuration is a JSON object that might contain one of two keys: `file` or `config`.
+The `file` field contains the path to a transformation CSV file, the `config` field contains the transformations itself in the comma-separated format.
+Example:
+```
+"transform": {
+  "file": "/home/cacti_transform.csv"
+},
+"transform": {
+  "config": "dimensions/host_name,zeus.snmplabs.com,'dimensions/host_name' == 'value=zeus.snmplabs.com'"
+}
+```
 
 ## Supported functions
 You can use these functions to transform your data:

@@ -1,3 +1,8 @@
+- [Source config](#source-config)
+- [Source file config](#source-file-config)
+- [Pipeline config](#pipeline-config)
+- [Pipeline file config](#pipeline-file-config)
+
 ### Source config
 - *Mysql connection string* - connection string to access the cacti MySQL database
 - *Path to the directory containing rrd files* - this directory should contain all .rrd files that are used in cacti, you should provide this directory in order for the agent to be able to read data from rrd files.
@@ -85,9 +90,9 @@ Property | Type | Required | Description
 `days_to_backfill` | Integer | No
 `delay` | Integer | No |
 `properties` | Object | No |
-`Tags` | Object | No |
+`tags` | Object | No |
 `rename_dimensions_mapping` | Object | No |
-`transform` | Object | No |
+`transform` | Object | No | To learn more about transformations visit this [page](#https://github.com/anodot/daria/wiki/Transformations)
 `convert_bytes_into_bits` | Boolean | No |
 `graph_ids` | List | No | Query only specified graph ids (`local_graph_id` in cacti database)
 `add_graph_name_dimension` | Bool | No | Add graph name as a dimension to metrics. Default false

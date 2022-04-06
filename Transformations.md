@@ -32,18 +32,18 @@ Source:
 Transformations file:
 ```csv
 country_code,AU,'country' == 'Australia'
-country_code,RU,'country' == 'Russia'
+country_code,RU,'country' == 'New Zeland'
 ```
 
-Result:
+After the transformations are applied, the data will contain an additional field named `country_code`:
 ```json
 [
   {
-    "properties": {"country": "Australia", "country_code": "AU", "target_type": "counter", "what": "count"},
+    "properties": {"country_code": "AU", "country": "Australia", "target_type": "counter", "what": "count"},
     "value": 1
   },
   {
-    "properties": {"country": "Russia", "country_code": "RU", "target_type": "counter", "what": "count"},
+    "properties": {"country_code": "NZ", "country": "New Zeland", "target_type": "counter", "what": "count"},
     "value": 1
   }
 ]

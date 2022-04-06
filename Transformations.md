@@ -6,6 +6,7 @@
 ## Transformation configuration
 
 Transformation configuration is a JSON object that might contain one of two keys: `file` or `config`.
+
 The `file` field contains the path to a transformation CSV file, the `config` field contains the transformations itself in the comma-separated format.
 Example:
 ```

@@ -1,3 +1,7 @@
+- [Supported functions](#supported-functions)
+- [Change values depending on a conditionъ(#change-values-depending-on a-condition)
+- [Set dimensions by applying a function to a value](#set-dimensions-by-applying-a-function-to-a-value)
+
 ## Supported functions
 You can use these functions to transform your data:
 ```
@@ -11,7 +15,7 @@ str:trim(<string>)
 str:truncate(<string>, <length>)
 ```
 
-## Set dimensions depending on a condition
+## Change values depending on a condition
 
 All transformations are specified in a CSV file. In each row, you specify a result dimension, value, and condition. Rules are applied in the order they appear in the file.
 

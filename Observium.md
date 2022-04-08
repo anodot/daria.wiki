@@ -183,7 +183,7 @@ Property | Required | Value type in config file | Description
         "value_path": "mempool_mib"
       }
     },
-    "query": "select m.*, d.sysName, dl.location, ml.vendor from mempools m join devices d on d.device_id = m.device_id join devices_locations dl on dl.device_id = m.device_id join mempools_lookup ml on ml.mempool_id = m.mempool_id and ml.device_id = m.device_id"
+    "query": "SELECT m.*, d.sysName, dl.location, ml.vendor FROM mempools m JOIN devices d ON d.device_id = m.device_id JOIN devices_locations dl ON dl.device_id = m.device_id JOIN mempools_lookup ml ON ml.mempool_id = m.mempool_id AND ml.device_id = m.device_id WHERE {TIMESTAMP_CONDITION}"
   }
 ]
 ```

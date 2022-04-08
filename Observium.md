@@ -51,8 +51,7 @@ Property | Required | Value type in config file | Description
 `source`      | yes | String   | Source config name
 `pipeline_id` | yes | String   | Unique pipeline identifier
 `interval`    | yes | Integer  | Query data every N seconds
-`delay`       | no  | Integer  | Delay in minutes
-`query`       | yes | String   | A MySQL query to extract data from the database
+`query`       | yes | String   | A MySQL query to extract data from the database, the query must contain the '{TIMESTAMP_CONDITION}' in the where clause so the agent can make queries based on the timestamp
 `default_values_type` | no | String | If this field is specified, you can omit specifying measurements and dimensions, a list of default measurements and dimensions will bu used. Possible values: ports, mempools, processors, storage. See the list of default values below
 `dimensions`  | no  | Object | Which fields to use as dimensions. If not specified, default dimensions will be used, see the list below 
 `dimension_configurations` | no | Object | A configuration that describes how to create dimensions, see the ... to learn more

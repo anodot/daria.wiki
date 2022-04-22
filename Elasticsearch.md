@@ -1,7 +1,7 @@
-* [Source config](source-config)
-* [Source file config](source-file-config)
-* [Pipeline config](pipeline-config)
-* [Pipeline file config](pipeline-file-config)
+* [Source config](#source-config)
+* [Source file config](#source-file-config)
+* [Elasticsearch Query](#elasticsearch-query)
+* [Pipeline config](#pipeline-config)
 
 
 ### Source config

@@ -1,5 +1,6 @@
 * [Source config](#source-config)
 * [Source file config](#source-file-config)
+* [Using basic authentication](#using-basic-authentication)
 * [Elasticsearch Query](#elasticsearch-query)
 * [Pipeline config](#pipeline-config)
 
@@ -55,6 +56,32 @@ Property | Type | Required | Description
       "query_interval_sec": 5,
       "conf.offsetField": "timestamp",
       "conf.initialOffset": "now-3d/d"
+    }
+  }
+]
+```
+
+### Using basic authentication
+If you need to use basic authentication for the ElasticSearch source, your agent version should be >= 3.37.0. To enable basic authentication, add these keys to the source configuration: `conf.useSecurity`, `conf.securityConfig.securityUser`, `conf.securityConfig.securityPassword`.
+Example:
+```
+[
+  {
+    "type": "elastic",
+    "name": "test_elastic",
+    "config": {
+      "conf.httpUris": [
+        "http://es:9200"
+      ],
+      "conf.isIncrementalMode": true,
+      "conf.index": "test",
+      "conf.offsetField": "timestamp_unix_ms",
+      "conf.initialOffset": "now-1595d",
+      "query_interval_sec": 1,
+      "conf.queryInterval": "${1 * SECONDS}",
+      "conf.useSecurity": true,
+      "conf.securityConfig.securityUser": "username",
+      "conf.securityConfig.securityPassword": "password"
     }
   }
 ]

@@ -1,6 +1,6 @@
 * [Source config](#source-config)
 * [Source file config](#source-file-config)
-* [Using basic authentication](#using-basic-authentication)
+* [Using base authentication](#using-base-authentication)
 * [Elasticsearch Query](#elasticsearch-query)
 * [Pipeline config](#pipeline-config)
 
@@ -61,7 +61,7 @@ Property | Type | Required | Description
 ]
 ```
 
-### Using basic authentication
+### Using base authentication
 If you need to use basic authentication for the ElasticSearch source, your agent version should be >= 3.37.0. To enable basic authentication, add these keys to the source configuration: `conf.useSecurity`, `conf.securityConfig.securityUser`, `conf.securityConfig.securityPassword`.
 Example:
 ```

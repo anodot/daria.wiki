@@ -1,3 +1,9 @@
+* [Source config](source-config)
+* [Source file config](source-file-config)
+* [Pipeline config](pipeline-config)
+* [Pipeline file config](pipeline-file-config)
+
+
 ### Source config
 - *Cluster HTTP URIs* - specify multiple URLs separated with coma
 - *Index* - Optional index to define the scope of the query. Enter an index name or a pattern

@@ -48,9 +48,9 @@ Property | Type | Required | Description
 `source` | String | Yes | 
 `pipeline_id` | String | Yes |
 `step` | Integer | Yes | Step that is used in RRD files. If not specified, `interval` will be used as a step
-`interval` | Integer | Yes |
+`interval` | Integer | Yes | How often to read the data from rrd files, unit - seconds
 `days_to_backfill` | Integer | No
-`delay` | Integer | No | Delay in minutes
+`delay` | Integer | No | Amount of time to wait before fetching data, units - minutes
 `properties` | Object | No |
 `Tags` | Object | No |
 `convert_bytes_into_bits` | Boolean | No |

@@ -47,7 +47,7 @@ Property name in config file | Required | Value type in config file | Descriptio
 `aggregated_metric_name`     | no      | String                    | The name that will be applied to query results that aggregate multiple metrics (for example increase() or rate() functions)
 `days_to_backfill`           | yes     | Integer                   | Collect data starting N days ago
 `interval`                   | yes     | Integer                   | Query data every N seconds
-`delay`                      | no      | Integer                   | Collect data with a specified delay, e.g. the pipeline will retrieve data until `now -(minus) delay`, it will not fetch the latest data immediately
+`delay`                      | no      | Integer                   | Collect data with a specified delay, e.g. the pipeline will retrieve data until `now -(minus) delay`, it will not fetch the latest data immediately, unit - minutes
 `properties`                 | no      | Object with key-value pairs | Dimensions with static values to pass to Anodot.
 `tags`                       | no      | Object with key-value pairs | Tags
 `dimensions`                 | no      | List of dimensions          | List of dimensions to extract from query results, needed only when using metric 3.0 protocol

@@ -102,21 +102,20 @@ Would you like to see the result data preview? [Y/n]: n
 ### Pipeline File config
 
 #### Properties list
-Property | Required | Type
----------|----------|--------------------------
-`source` | yes | String
-`pipeline_id` | yes | String
-`query` | yes | Object
-`days_to_backfill` | no | Integer
-`interval` | yes | Integer
-`values` | yes | Object
-`measurement_names` | yes | Object
-`dimensions` | no | Object
-`delay` | no | Object
-`tags` | no | Object
-`properties` | no | Object
-`delay` | no | Integer
-`filter` | no | Object
+Property | Required | Type | Description
+---------|----------|------|--------------------
+`source` | yes | String            |
+`pipeline_id` | yes | String       | Unique pipeline identifier (use human-readable names)
+`query` | yes | Object             |
+`days_to_backfill` | no | Integer  | Collect data starting N days ago
+`interval` | yes | Integer         | How often to read the data from rrd files, unit - seconds
+`values` | yes | Object            |
+`measurement_names` | yes | Object |
+`dimensions` | no | Object         |
+`tags` | no | Object               |
+`properties` | no | Object         |
+`delay` | no | Integer             | Amount of time to wait before fetching data, units - minutes
+`filter` | no | Object             |
 
 
 #### `filter` object properties:

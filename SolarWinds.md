@@ -100,21 +100,21 @@ Would you like to see the result data preview? [Y/n]: n
 ### Pipeline File config
 
 #### Properties list
-Required | Property name in config file | Value type in the config file | Description
----------|------------------------------|-------------------------------|------------
-yes      | `source`                | String  |
-yes      | `pipeline_id`           | String  |
-yes      | `query`                 | String  |
-no       | `days_to_backfill`      | Integer |
+Required | Property name in config file | Value type | Description
+---------|------------------------------|------------|------------
+yes      | `source`                | String  | Source name
+yes      | `pipeline_id`           | String  | Unique human-readable pipeline identifier
+yes      | `query`                 | String  | A MySQL query to fetch data from SolarWinds databse
+no       | `days_to_backfill`      | Integer | Collect data starting N days ago
 yes      | `interval`              | Integer | How often to read the data from rrd files, unit - seconds
 no       | `delay`                 | Integer | Amount of time to wait before fetching data, units - seconds
 yes      | `timestamp`             | Object with key-value pairs |
 no       | `count_records`         | Boolean |
 yes      | `values`                | Object with key-value pairs |
 yes      | `measurement_names`     | Object with key-value pairs |
-no       | `dimensions`            | Object with key-value pairs |
-no       | `tags`                  | Object with key-value pairs |
-no       | `properties`            | Object with key-value pairs |
+no       | `dimensions`            | Object with key-value pairs | Names of columns that will be used as dimensions, columns may only be strings
+no       | `tags`                  | Object with key-value pairs | Metric tags
+no       | `properties`            | Object with key-value pairs | Dimensions with static values to pass to Anodot
 
 #### `timestamp` object properties:
 Property | Type | Description

@@ -86,9 +86,9 @@ Property | Type | Required | Description
 `source` | String | Yes | 
 `pipeline_id` | String | Yes |
 `step` | Integer | Yes |
-`interval` | Integer | Yes |
+`interval` | Integer | Yes | How often to read the data from rrd files, unit - seconds
 `days_to_backfill` | Integer | No
-`delay` | Integer | No |
+`delay` | Integer | No | Amount of time to wait before fetching data, units - minutes
 `properties` | Object | No |
 `tags` | Object | No |
 `rename_dimensions_mapping` | Object | No |

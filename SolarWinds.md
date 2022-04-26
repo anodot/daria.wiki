@@ -100,21 +100,21 @@ Would you like to see the result data preview? [Y/n]: n
 ### Pipeline File config
 
 #### Properties list
-Property | Required | Property name in config file | Value type in the config file
----------|----------|------------------------------|--------------------------
-*Source*      | yes      | `source`                | String
-*Pipeline ID* | yes      | `pipeline_id`           | String
-*Query*       | yes      | `query`                 | String
-*Days to backfill* | no  | `days_to_backfill`      | Integer
-*Interval*    | yes      | `interval`              | Integer
-*Delay*       | no       | `delay`                 | Integer
-*Timestamp*   | yes      | `timestamp`             | Object with key-value pairs
-*Count records*| no      | `count_records`         | Boolean
-*Metrics*     | yes      | `values`                | Object with key-value pairs
-*Metric names*| yes      | `measurement_names`     | Object with key-value pairs
-*Dimensions*  | no       | `dimensions`            | Object with key-value pairs
-*Tags*        | no       | `tags`                  | Object with key-value pairs
-*Static dimensions* | no | `properties`            | Object with key-value pairs
+Required | Property name in config file | Value type in the config file
+---------|------------------------------|--------------------------
+yes      | `source`                | String
+yes      | `pipeline_id`           | String
+yes      | `query`                 | String
+no       | `days_to_backfill`      | Integer
+yes      | `interval`              | Integer
+no       | `delay`                 | Integer
+yes      | `timestamp`             | Object with key-value pairs
+no       | `count_records`         | Boolean
+yes      | `values`                | Object with key-value pairs
+yes      | `measurement_names`     | Object with key-value pairs
+no       | `dimensions`            | Object with key-value pairs
+no       | `tags`                  | Object with key-value pairs
+no       | `properties`            | Object with key-value pairs
 
 #### `timestamp` object properties:
 Property | Type | Description

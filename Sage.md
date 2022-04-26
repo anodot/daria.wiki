@@ -39,8 +39,8 @@ Property | Required |  Value type | Description
 ---------|----------|----------------------------|------------
 `source` | yes | String | Source config name
 `pipeline_id`| yes | String | Unique pipeline identifier (use a human-readable name so you could easily use it further)
-`interval` | yes | Integer | How often to make a query
-`delay` | no | Integer | default 0, how much time to wait until data is ready
+`interval` | yes | Integer | How often to make a query, unit - minutes
+`delay` | no | Integer | default 0, how much time to wait until data is ready, unit - minutes
 `days_to_backfill` | no | Integer | default 0, days t backfill
 `static_what` | no | bool | If measurement_name is static. Default `true`
 `count_records` | no | bool | to include the number of records as separate metric, default false

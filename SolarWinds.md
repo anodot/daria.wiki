@@ -100,21 +100,21 @@ Would you like to see the result data preview? [Y/n]: n
 ### Pipeline File config
 
 #### Properties list
-Required | Property name in config file | Value type in the config file
----------|------------------------------|--------------------------
-yes      | `source`                | String
-yes      | `pipeline_id`           | String
-yes      | `query`                 | String
-no       | `days_to_backfill`      | Integer
-yes      | `interval`              | Integer
-no       | `delay`                 | Integer
-yes      | `timestamp`             | Object with key-value pairs
-no       | `count_records`         | Boolean
-yes      | `values`                | Object with key-value pairs
-yes      | `measurement_names`     | Object with key-value pairs
-no       | `dimensions`            | Object with key-value pairs
-no       | `tags`                  | Object with key-value pairs
-no       | `properties`            | Object with key-value pairs
+Required | Property name in config file | Value type in the config file | Description
+---------|------------------------------|-------------------------------|------------
+yes      | `source`                | String  |
+yes      | `pipeline_id`           | String  |
+yes      | `query`                 | String  |
+no       | `days_to_backfill`      | Integer |
+yes      | `interval`              | Integer | How often to read the data from rrd files, unit - seconds
+no       | `delay`                 | Integer | Amount of time to wait before fetching data, units - seconds
+yes      | `timestamp`             | Object with key-value pairs |
+no       | `count_records`         | Boolean |
+yes      | `values`                | Object with key-value pairs |
+yes      | `measurement_names`     | Object with key-value pairs |
+no       | `dimensions`            | Object with key-value pairs |
+no       | `tags`                  | Object with key-value pairs |
+no       | `properties`            | Object with key-value pairs |
 
 #### `timestamp` object properties:
 Property | Type | Description

@@ -83,17 +83,17 @@ Created pipeline cacti_test
 #### Properties list
 Property | Type | Required | Description
 ---------|------|----------|------------
-`source` | String | Yes | 
-`pipeline_id` | String | Yes |
-`step` | Integer | Yes |
+`source` | String | Yes | Source name
+`pipeline_id` | String | Yes | Unique human-readable pipeline identifier
+`step` | Integer | Yes | RRD file step
 `interval` | Integer | Yes | How often to read the data from rrd files, unit - seconds
-`days_to_backfill` | Integer | No
+`days_to_backfill` | Integer | No | Collect data starting N days ago
 `delay` | Integer | No | Amount of time to wait before fetching data, units - minutes
-`properties` | Object | No |
-`tags` | Object | No |
-`rename_dimensions_mapping` | Object | No |
+`properties` | Object | No | Dimensions with static values to pass to Anodot.
+`tags` | Object | No | Metric tags
+`rename_dimensions_mapping` | Object | No | An object with original dimension names as keys and new dimension names as values
 `transform` | Object | No | To learn more about transformations visit this [page](https://github.com/anodot/daria/wiki/Transformations)
-`convert_bytes_into_bits` | Boolean | No |
+`convert_bytes_into_bits` | Boolean | No | Should the pipeline convert data into bits from bytes
 `graph_ids` | List | No | Query only specified graph ids (`local_graph_id` in cacti database)
 `add_graph_name_dimension` | Bool | No | Add graph name as a dimension to metrics. Default false
 

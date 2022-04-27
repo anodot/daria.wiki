@@ -154,7 +154,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Tags* | no | `tags` | Object with key-value pairs | Tags
 *Use schema* | no | `use_schema` | Boolean | Should the pipeline use schema to send metrics to Anodot. Default - true
 *Transform script* | no | `transform_script` | Object | A JS script that can be used to apply any kind of transformation to the original data
-*Watermark in local timezone* | no | `watermark_in_local_timezone` | Boolean | If the watermark should be calculated based on the local timezone, default - `false`
+*Watermark in local timezone* | no | `watermark_in_local_timezone` | Boolean | If the watermark should be calculated based on the local timezone. This option is needed if your Anodot account timezone is not UTC, but your local timezone. Default - `false`
 
 #### `Timestamp` object properties:
 Property | Type | Description

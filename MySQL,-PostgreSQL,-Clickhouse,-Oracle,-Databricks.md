@@ -132,7 +132,7 @@ Property | Type | Description
 ```
 
 Option `hikariConfigBean.autoCommit": true` - is required for databrics.
-How to get connection string see [here](https://docs.databricks.com/integrations/bi/jdbc-odbc-bi.html#jdbc-configuration-and-connection-parameters) (remove `jdbc:` from the beginning)
+How to get a connection string see [here](https://docs.databricks.com/integrations/bi/jdbc-odbc-bi.html#jdbc-configuration-and-connection-parameters) (remove `jdbc:` from the beginning)
 
 
 ### Pipeline File config
@@ -146,14 +146,15 @@ Property | Required | Property name in config file | Value type in config file |
 *Collect since*     | yes | `days_to_backfill`     | Integer                   | Collect data starting N days ago
 *Query interval*    | yes | `interval`             | Integer                   | Query data every N seconds
 *Delay*             | no  | `delay`                | Integer                   | Seconds, Collect data with a specified delay, e.g. the pipeline will retrieve data until `now -(minus) delay`, it will not fetch the latest data immediately
-*Values* | yes | `values` | object | Key-value pairs. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation). If `what` property is not static - instead of an actual target type specify a property name where the target type is stored
+*Values* | yes | `values` | object | Key-value pairs. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation). If the `what` property is not static - instead of an actual target type specify a property name where the target type is stored
 *Count records?* | no | `count_records` | Bool | to include amount of records as separate metric, default `false`
 *Dimensions* | yes | `dimensions` | List of strings | Names of columns that will be used as dimensions, columns may only be strings. These fields may be missing in a record
 *Timestamp* | yes | `timestamp` | Object | Names of columns which will be used as dimensions, columns may only be strings
 *Static dimensions* | no | `properties` | Object with key-value pairs | Dimensions with static values to pass to Anodot.
 *Tags* | no | `tags` | Object with key-value pairs | Tags
 *Use schema* | no | `use_schema` | Boolean | Should the pipeline use schema to send metrics to Anodot. Default - true
-*Transform script* | no | `transform_script` | Object | A JS script that can be used to apply any kind of transformations to the original data
+*Transform script* | no | `transform_script` | Object | A JS script that can be used to apply any kind of transformation to the original data
+*Watermark in local timezone | no | `watermark_in_local_timezone` | Boolean | If the watermark should be calculated based on the local timezone, default - `false`
 
 #### `Timestamp` object properties:
 Property | Type | Description

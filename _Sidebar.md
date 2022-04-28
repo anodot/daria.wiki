@@ -17,9 +17,7 @@
 * Integrations
     * [Cacti](https://github.com/anodot/daria/wiki/Cacti)
     * [Directory (Files)](https://github.com/anodot/daria/wiki/Directory-(Files))
-    * Elasticsearch
-        * [Elasticsearch](https://github.com/anodot/daria/wiki/Elasticsearch)
-        * [Authentication](https://github.com/anodot/daria/wiki/Elasticsearch-authentication)
+    * [Elasticsearch](https://github.com/anodot/daria/wiki/Elasticsearch)
     * [InfluxDB](https://github.com/anodot/daria/wiki/InfluxDB)
     * Kafka
         * [Config list](https://github.com/anodot/daria/wiki/Kafka)

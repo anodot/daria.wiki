@@ -16,7 +16,7 @@ Pipelines state:
 * pipeline_destination_latency_seconds - amount of time Anodot processes one batch
 * pipeline_source_latency_seconds - amount of time to execute a query to the source
 * pipeline_status
-* pipeline_avg_lag - seconds, average time difference between last datapoint set and the current time  
+* pipeline_avg_lag - seconds, the average time difference between the last datapoint set and the current time. If this value is constantly increasing than probably pipeline can't process all the data in time
 
 Other:
 * kafka_consumer_lag for each topic

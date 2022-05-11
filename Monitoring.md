@@ -10,12 +10,13 @@ Streamsets state:
 * streamsets_non_heap_memory_used_bytes
 
 Pipelines state:
-* pipeline_incoming_records
-* pipeline_outgoing_records
+* pipeline_incoming_records_total
+* pipeline_outgoing_records_total
 * pipeline_error_records
 * pipeline_destination_latency_seconds - amount of time Anodot processes one batch
 * pipeline_source_latency_seconds - amount of time to execute a query to the source
 * pipeline_status
+* pipeline_avg_lag - seconds, average time difference between last datapoint set and the current time  
 
 Other:
 * kafka_consumer_lag for each topic
@@ -32,8 +33,8 @@ Set an environmental variable `MONITORING_SEND_TO_CLIENT=false` for the agent co
 
 
 ### Monitoring the agent with Prometheus
-You can add the agent as a target for Prometheus. Metric are available on `http://<agent-host>/metrics`
+You can add the agent as a target for Prometheus. Metric are available on `http://<agent-host>:8080/metrics`
 
 ### Recommended alerts to set:
 - Non-negative delta for `pipeline_outgoing_records_total` equals 0 or no data.
-  This will allow to track if a pipeline stops sending data 
+  This will allow tracking if a pipeline stops sending data 

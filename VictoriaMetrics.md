@@ -59,7 +59,7 @@ Property name in config file | Required | Value type in config file | Descriptio
 **Simple**:
 ```json
 [{
-  "query": "match[]={__name__!=\"\"}",
+  "query": "{__name__=~"go_gc_.*"}",
   "days_to_backfill": 3,
   "interval": 10,
   "pipeline_id": "victoria_test",
@@ -70,7 +70,7 @@ Property name in config file | Required | Value type in config file | Descriptio
 **Advanced**:
 ```json
 [{
-  "query": "match[]={__name__!=\"\"}",
+  "query": "{__name__=~"go_gc_.*"}",
   "days_to_backfill": 3,
   "interval": 10,
   "pipeline_id": "victoria_test",

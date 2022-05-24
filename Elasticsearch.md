@@ -1,6 +1,7 @@
 * [Source config](#source-config)
 * [Source file config](#source-file-config)
 * [Using base authentication](#using-base-authentication)
+* [Using self-signed-ssl-certificates](#using-self-signed-ssl-certificates)
 * [Elasticsearch Query](#elasticsearch-query)
 * [Pipeline config](#pipeline-config)
 

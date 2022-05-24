@@ -87,6 +87,61 @@ Example:
 ]
 ```
 
+### Using self-signed SSL certificates
+There is no option to disable SSL verification, so if your certificate is self-signed you need to import it to the truststore. To do so follow these steps:
+1. Download the certificate
+```
+echo -n | openssl s_client -connect $HOST:$PORTNUMBER | openssl x509 > /tmp/$SERVERNAME.cert
+```
+2. Copy the certificate to the streamsets pods/containers
+Plain docker/docker-compose installation
+```
+docker cp /tmp/$SERVERNAME.cert anodot-sdc:/data/
+```
+
+Kubernetes installation
+```
+kubectl cp /tmp/$SERVERNAME.cert streamsets-agent-0:/data/
+```
+3. Import the certificate using keytool
+Plain docker/docker-compose installation
+```
+docker exec anodot-sdc keytool -import -alias ca -file /data/$SERVERNAME.cert -keystore /data/cacerts -storepass changeit -noprompt
+```
+
+Kubernetes installation
+```
+kubectl exec streamsets-agent-0 keytool -import -alias ca -file /data/$SERVERNAME.cert -keystore /data/cacerts -storepass changeit -noprompt
+```
+If you have multiple streamsets instances running you need to repeat steps 2-3 for every one of them
+
+After importing certificates you need to specify the truststore location in your source config, example:
+```
+[
+  {
+    "type": "elastic",
+    "name": "test_elastic",
+    "config": {
+      "conf.httpUris": [
+        "http://es:9200"
+      ],
+      "conf.isIncrementalMode": true,
+      "conf.index": "test",
+      "conf.offsetField": "timestamp_unix_ms",
+      "conf.initialOffset": "now-1595d",
+      "query_interval_sec": 1,
+      "conf.queryInterval": "${1 * SECONDS}",
+      "conf.useSecurity": true,
+      "conf.securityConfig.securityUser": "username",
+      "conf.securityConfig.securityPassword": "password",
+      "conf.securityConfig.sslTrustStorePath": "/data/cacerts",
+      "conf.securityConfig.sslTrustStorePassword": "changeit"
+    }
+  }
+]
+```
+
+
 ### Elasticsearch Query
 Define the query that the origin uses to return data from Elasticsearch. You can define any valid Elasticsearch query. 
 *Important note:* aggregations are not supported 

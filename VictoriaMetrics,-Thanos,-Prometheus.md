@@ -54,8 +54,8 @@ Property name in config file | Required | Value type in config file | Descriptio
 `values`                     | no      | List of metric names        | List of metric names to extract from query results, needed only when using metric 3.0 protocol. Note: VictoriaMetrics supports only one metric per query.
 `uses_schema`                | no      | Boolean                     | Whether the pipeline uses schema or not
 `transform`                  | no      | Object                      | Object containing either transformation file path or transformation configuration, see [transformations](https://github.com/anodot/daria/wiki/Transformations) page for more details
-#### Examples
 `request_headers`            | no      | Object                      | Key-value pairs of custom headers to be used in queries
+#### Examples
 
 **Simple**:
 ```json

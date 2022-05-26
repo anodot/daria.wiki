@@ -79,7 +79,8 @@ Property name in config file | Required | Value type in config file | Descriptio
   "aggregated_metric_name": "my_metric",
   "delay": 10,
   "properties": { "version": "1.10" },
-  "tags": { "env": "prod" }
+  "tags": { "env": "prod" },
+  "request_headers": { "Host": "victoriametrics-prod1.com" }
 }]
 ```
 

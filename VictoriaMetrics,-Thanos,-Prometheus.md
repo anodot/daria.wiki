@@ -6,7 +6,7 @@
 
 Property | Type | Description
 ---------|------|------------
-`type` | String | Specify source type. Value - `victoria`
+`type` | String | Specify source type: `victoria`, `prometheus`, `thanos`
 `name` | String | Unique source name - also the config file name
 `config` | Object | Source configuration
 
@@ -15,11 +15,11 @@ All properties are required
 #### `config` object properties:
 Property | Type | Required | Description
 ---------|------|----------| -----------
-url      |String| yes     | VictoriaMetrics URL, e.g. `http://victoriametrics:8428`
+url      |String| yes      | URL to fetch data from, e.g. `http://victoriametrics:8428`
 username | String | no     | username
 password | String | no     | password
 verify_ssl | Boolean | no  | whether to verify SSL certificate when connecting via HTTPS, default: `true`
-query_timeout | Integer | no | VictoriaMetrics query timeout in seconds, 15 by default
+query_timeout | Integer | no | Query timeout in seconds, 15 by default
 
 **Example**
 ```json
@@ -43,7 +43,7 @@ Property name in config file | Required | Value type in config file | Descriptio
 -----------------------------|----------|---------------------------|------------
 `source`                     | yes     | String                    | Source config name
 `pipeline_id`                | yes     | String                    | Unique pipeline identifier (use human-readable name so you could easily use it further)
-`query`                      | yes     | String                    | Query to export data from VictoriaMetrics, query may contain any [PromQL selector](https://prometheus.io/docs/prometheus/latest/querying/basics/#querying-prometheus)
+`query`                      | yes     | String                    | Query to export data, query may contain any [PromQL selector](https://prometheus.io/docs/prometheus/latest/querying/basics/#querying-prometheus)
 `aggregated_metric_name`     | no      | String                    | The name that will be applied to query results that aggregate multiple metrics (for example increase() or rate() functions)
 `days_to_backfill`           | yes     | Integer                   | Collect data starting N days ago
 `interval`                   | yes     | Integer                   | Query data every N seconds
@@ -55,6 +55,7 @@ Property name in config file | Required | Value type in config file | Descriptio
 `uses_schema`                | no      | Boolean                     | Whether the pipeline uses schema or not
 `transform`                  | no      | Object                      | Object containing either transformation file path or transformation configuration, see [transformations](https://github.com/anodot/daria/wiki/Transformations) page for more details
 #### Examples
+`request_headers`            | no      | Object                      | Key-value pairs of custom headers to be used in queries
 
 **Simple**:
 ```json
@@ -84,7 +85,7 @@ Property name in config file | Required | Value type in config file | Descriptio
 
 
 ### Using Protocol 3.0 and Anodot schema
-To enable schema for victoria metric pipelines you need to specify measurements and dimensions in the pipeline config. Note that only specified dimensions will be sent to Anodot, if the metric has other labels they will be ignored
+To enable schema for PromQL metric pipelines you need to specify measurements and dimensions in the pipeline config. Note that only specified dimensions will be sent to Anodot, if the metric has other labels they will be ignored
 ```
   [{
     "source": "test_victoria",

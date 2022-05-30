@@ -245,7 +245,8 @@ Property | Required | Value type in config file | Description
       "type": "unix_ms",
       "name": "timestamp_unix_ms"
     },
-    "send_data_format": "JSON"
+    "send_data_format": "JSON",
+    "timezone": "Europe/London"
   }
 ]
 ```

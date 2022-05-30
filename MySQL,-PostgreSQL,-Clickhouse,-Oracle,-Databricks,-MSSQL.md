@@ -208,7 +208,8 @@ Property | Type | Description
     "tags": {"key1": "val1", "key2":  "val2"},
     "interval": 86400,
     "delay": 3600,
-    "query": "SELECT * FROM test WHERE {TIMESTAMP_CONDITION} AND Country = 'USA'"
+    "query": "SELECT * FROM test WHERE {TIMESTAMP_CONDITION} AND Country = 'USA'",
+    "timezone": "Europe/London"
   }
 ]
 ```
@@ -245,8 +246,7 @@ Property | Required | Value type in config file | Description
       "type": "unix_ms",
       "name": "timestamp_unix_ms"
     },
-    "send_data_format": "JSON",
-    "timezone": "Europe/London"
+    "send_data_format": "JSON"
   }
 ]
 ```

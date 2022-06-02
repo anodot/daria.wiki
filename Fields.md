@@ -68,7 +68,7 @@ KS,Kansas
 IA,Iowa
 ```
 
-If the data from the Observium database contains only abbreviations, they can be substituted with a full name using lookups. To do that you will need such a configuration:
+If source data contains abbreviations, they can be substituted with a full name using lookups. To do that you will need such a configuration:
 ```
 {
   "type": "lookup",

@@ -14,6 +14,7 @@
 * [Automated pipelines creation](https://github.com/anodot/daria/wiki/Automated-pipelines-creation)
 * [Filtering](https://github.com/anodot/daria/wiki/Filtering)
 * [Transformation files](https://github.com/anodot/daria/wiki/Transformations)
+* [Fields](https://github.com/anodot/daria/wiki/Fields)
 * Integrations
     * [Cacti](https://github.com/anodot/daria/wiki/Cacti)
     * [Directory (Files)](https://github.com/anodot/daria/wiki/Directory-(Files))

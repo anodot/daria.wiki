@@ -20,8 +20,6 @@ Property | Required | Value type in config file | Description
 
 Each `entity` is a `field`, to learn about fields visit the [fields wiki page](https://github.com/anodot/daria/wiki/Fields)
 
-Entity config is an object where a key is a field name and a value is field configuration.
-
 #### Pipeline configuration example
 ```
 [

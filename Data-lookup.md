@@ -2,6 +2,26 @@
 
 Lookup transformations are used to take the original value and find a value that corresponds to it in a predefined mapping that exists somewhere. Currently, only lookup in a CSV file is supported.
 
+Lookups configuration is an object where each key is a lookup name, and a value is an object with lookups configuration.
+
+#### `lookups` configuration
+Property | Required | Type | Description
+---------|----------|------|------------
+`type`   | yes      | String | Type of a lookup. Currently, only `file` lookups are supported
+`format` | yes      | String | Format of a lookup file. Currently, only the CSV format is supported
+`path`   | yes      | String | Path to the file with lookup data
+
+#### Example of a lookups configuration:
+```
+"lookups": {
+  "region": {
+    "type": "file",
+    "format": "CSV",
+    "path": "/home/test-datasets/topology/region_1653903037.csv"
+  }
+}
+```
+
 As an example, there might be a CSV file that contains state abbreviations and full names, like
 ```
 Abbreviation,Full_name

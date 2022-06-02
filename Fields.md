@@ -2,7 +2,6 @@
 * [Field configuration](#field-configuration)
 * [Transformation functions](#transformation-functions)
 * [Lookup transformations](#lookup-transformations)
-* [Lookup compare functions](#lookup-compare-functions)
 
 `Field` - is a general concept of an item that can be extracted from source data. Currently, fields are used in Observium and Topology integrations.
 
@@ -103,3 +102,5 @@ A function configuration must have a `name` field that contains a function name 
 }
 ```
 
+### Lookup transformations
+To learn about lookup transformations visit the [data lookup wiki page](https://github.com/anodot/daria/wiki/Data-lookup)

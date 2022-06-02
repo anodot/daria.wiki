@@ -1,8 +1,5 @@
 * [Topology sources](#topology-sources)
 * [Pipeline config](#pipeline-file-config)
-* [Configuration of dimensions, measurements and tags](#configuration-of-dimensions-measurements-and-tags)
-* [Transformation functions](#transformation-functions)
-* [Lookup transformations](#lookup-transformations)
 
 Topology pipelines are used to send data to Anodot topology API, one pipeline sends one topology entity. To create a topology pipeline run the command `agent pipeline create-topology -f path/to/topology.json`.
 

@@ -14,7 +14,8 @@ Property | Required | Value type in config file | Description
 `source`      | yes | String   | Source config name
 `pipeline_id` | yes | String   | Unique pipeline identifier
 `interval`    | yes | Integer  | Query data every N seconds
-`entity`      | yes | Object | Configuration of the topology entity
+`entity`      | yes | Object   | Configuration of the topology entity
+`lookups`     | no | Object    | Configuration of [lookups](https://github.com/anodot/daria/wiki/Data-lookup)
 
 `entity` - is an object, where a key is a topology entity type and a value is entity configuration. Available topology entities are: `region`, `site`, `node`, `cell`, `card`, `interface`, `link`, `service`, `application` and `logical_group`.
 

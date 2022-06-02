@@ -10,11 +10,14 @@ Example of `field` usage:
 ```
 "dimension_configurations": {
   "DESTINATION_STATE": {
-    "value_path": "port_label",
+    "type": "variable",
+    "value_path": ["port_label", "port"],
+    "concat_by": "_",
     "transformations": [
       {
         "type": "function",
-        "name": "to_upper"
+        "name": "substring",
+        "args": [0, 2]
       },
       {
         "type": "lookup",

@@ -52,6 +52,7 @@ Property | Required | Type | Description
 ---------|----------|------|------------
 `type`   | yes      | String | Value `function`
 `name`   | yes      | String | A name of a transformation function to apply
+`args`   | no       | Array  | A list of arguments to pass to a function
 
 #### `lookup` transformation configuration
 Property | Required | Type | Description

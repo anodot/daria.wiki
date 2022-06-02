@@ -41,19 +41,19 @@ Property | Required | Type | Description
 `value`             | no  | String       | A value that is used for a field if it's a `constant` field
 `transformations`   | yes | Array        | An array of transformations to apply to the extracted value
 
-### `transformations` object configuration
+#### `transformations` object configuration
 Property | Required | Type | Description
 ---------|----------|------|------------
 `type`   | yes      | String |  Possible values are `function` and `lookup`
 `name`   | yes      | String | A name of a transformation function to apply or a lookup to use
 
-### `function` transformation configuration
+#### `function` transformation configuration
 Property | Required | Type | Description
 ---------|----------|------|------------
 `type`   | yes      | String | Value `function`
 `name`   | yes      | String | A name of a transformation function to apply
 
-### `lookup` transformation configuration
+#### `lookup` transformation configuration
 Property | Required | Type | Description
 ---------|----------|------|------------
 `type`   | yes      | String | Value `lookup`
@@ -64,7 +64,7 @@ Property | Required | Type | Description
 `default`| no | String | A value to be used if the original value wasn't found in the lookup
 `strict` | no | Boolean | `true` by default, when enabled the lookup will throw an exception if more than one value was found during lookup. When disabled, lookup results will be sorted and the first value will be used
 
-#### Transformation functions
+### Transformation functions
 A function configuration must have a `name` field that contains a function name to be applied to a value and might contain the `args` field, which contains a list of arguments to be passed to a function. For example, to divide a value by 8 write:
 ```
 {
@@ -74,7 +74,7 @@ A function configuration must have a `name` field that contains a function name 
 }
 ```
 
-#### List of transformation functions:
+### List of transformation functions:
 
 `to_upper()` - Make a string uppercase. Example:
 ```
@@ -127,7 +127,7 @@ If source data contains abbreviations, they can be substituted with a full name 
 
 This lookup will compare the original value, like `IA`, with values from the `Abbreviation` column of the `states.csv` file using the `equals` function, and if the value is found, will return the corresponding value from the `Full_name` column. If it wasn't found - the `other` string will be returned as a default value.
 
-#### Lookup compare functions
+### Lookup compare functions
 `equals` - return only values with the exact match
 
 `startswith` - match to keys that start with a provided value

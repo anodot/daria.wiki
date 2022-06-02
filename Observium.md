@@ -190,7 +190,7 @@ Property | Required | Value type in config file | Description
 
 ### Configuration of dimensions, measurements and tags
 
-With Observium integration, we introduced a new way of configuring dimensions, measurements and tags, it is done by adding a configuration with corresponding keys `measurements_configurations`, `dimension_configurations`, `tag_configurations`. Each value in these configurations is a `field`. To learn about fields visit the [fields wiki page](https://github.com/anodot/daria/wiki/Field)
+With Observium integration, we introduced a new way of configuring dimensions, measurements and tags, it is done by adding a configuration with corresponding keys `measurements_configurations`, `dimension_configurations`, `tag_configurations`. Each value in these configurations is a `field`. To learn about fields visit the [fields wiki page](https://github.com/anodot/daria/wiki/Fields)
 
 Each field key is the final name of the field (tag, dimension or measurement) that will be sent to Anodot.
 

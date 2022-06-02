@@ -2,6 +2,7 @@
 * [Field configuration](#field-configuration)
 * [Transformation functions](#transformation-functions)
 * [Lookup transformations](#lookup-transformations)
+* [Lookup compare functions](#lookup-compare-functions)
 
 `Field` - is a general concept of an item that can be extracted from source data. Currently, fields are used in Observium and Topology integrations.
 
@@ -19,6 +20,23 @@ Property | Required | Type | Description
 `type`   | yes      | String |  Possible values are `function` and `lookup`
 `name`   | yes      | String | A name of a transformation function to apply or a lookup to use
 
+### `function` transformation configuration
+Property | Required | Type | Description
+---------|----------|------|------------
+`type`   | yes      | String | Value `function`
+`name`   | yes      | String | A name of a transformation function to apply
+
+### `lookup` transformation configuration
+Property | Required | Type | Description
+---------|----------|------|------------
+`type`   | yes      | String | Value `lookup`
+`name`   | yes      | String | A name of a lookup to use
+`key`    | yes      | String | A column name to match the transformed value
+`value`  | yes      | String | A column name to take value from, when it's matched by a key
+`compare_function`  | no | String | Name of a function to use when searching for a key. Default - `equals`
+`default`| no | String | A value to be used if the original value wasn't found in the lookup
+`strict` | no | Boolean | `true` by default, when enabled the lookup will throw an exception if more than one value was found during lookup. When disabled, lookup results will be sorted and the first value will be used
+
 #### Transformation functions
 A function configuration must have a `name` field that contains a function name to be applied to a value and might contain the `args` field, which contains a list of arguments to be passed to a function. For example, to divide a value by 8 write:
 ```
@@ -29,7 +47,7 @@ A function configuration must have a `name` field that contains a function name 
 }
 ```
 
-#### List of supported transformation functions:
+#### List of transformation functions:
 
 `to_upper()` - Make a string uppercase. Example:
 ```

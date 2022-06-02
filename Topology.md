@@ -3,7 +3,7 @@
 
 Topology pipelines are used to send data to Anodot topology API, one pipeline sends one topology entity. To create a topology pipeline run the command `agent pipeline create-topology -f path/to/topology.json`.
 
-`NOTICE: To be able to use topology pipelines a topology user must be created for your Anodot account. To learn how to create a topology user see the [docs](https://docs.anodot.com/#topology-user)`
+NOTICE: To be able to use topology pipelines a topology user must be created for your Anodot account. To learn how to create a topology user see the [docs](https://docs.anodot.com/#topology-user)
 
 ### Topology sources
 Topology pipelines use regular agent data sources, so create a source and specify its name in the topology configuration. Currently, only `directory` data source that reads CSV files is supported.

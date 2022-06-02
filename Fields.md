@@ -1,6 +1,7 @@
 * [Field configuration](#field-configuration)
 * [Field configuration](#field-configuration)
 * [Transformation functions](#transformation-functions)
+* [List of transformation functions](#list-of-transformation-functions)
 * [Lookup transformations](#lookup-transformations)
 
 `Field` - is a general concept of an item that can be extracted from source data. Currently, fields are used in Observium and Topology integrations.

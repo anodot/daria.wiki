@@ -6,6 +6,30 @@
 
 `Field` - is a general concept of an item that can be extracted from source data. Currently, fields are used in Observium and Topology integrations.
 
+Example of `field` usage:
+```
+"dimension_configurations": {
+  "DESTINATION_STATE": {
+    "value_path": "port_label",
+    "transformations": [
+      {
+        "type": "function",
+        "name": "to_upper"
+      },
+      {
+        "type": "lookup",
+        "name": "DEST_GROUP_CATEGORY",
+        "key": "ABBREVIATION",
+        "value": "STATE",
+        "compare_function": "contains",
+        "default": "other",
+        "strict": false
+      }
+    ]
+  }
+}
+```
+
 ### Field configuration
 Property | Required | Type | Description
 ---------|----------|---------------------------|------------

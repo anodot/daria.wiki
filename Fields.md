@@ -3,7 +3,7 @@
 * [Transformation functions](#transformation-functions)
 * [Lookup transformations](#lookup-transformations)
 
-`Field` - is a general concept of an item that can be extracted from the data. Currently, fields are used in Observium and Topology integrations.
+`Field` - is a general concept of an item that can be extracted from source data. Currently, fields are used in Observium and Topology integrations.
 
 ### Field configuration
 Property | Required | Type | Description

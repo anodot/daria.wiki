@@ -61,6 +61,7 @@ Property | Required | Value type in config file | Description
 `tag_configurations` | no | Object | A configuration that describes how to create tags, see the ... to learn more
 `timestamp`   | yes | Object | An object describing how to extract the timestamp from data. Contains `name` and `type` fields. `name` - column name where the timestamp is stored. `type` - only `unix` is supported currently
 `properties`  | no  | Dimensions with static values that will be added to all metrics
+`lookups`     | no  | Object | Configuration of [lookups](https://github.com/anodot/daria/wiki/Data-lookup)
 
 
 ### Default dimensions list

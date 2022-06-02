@@ -190,40 +190,9 @@ Property | Required | Value type in config file | Description
 
 ### Configuration of dimensions, measurements and tags
 
-With Observium integration, we introduced a new way of configuring dimensions, measurements and tags, it is done by adding a configuration with corresponding keys `measurements_configurations`, `dimension_configurations`, `tag_configurations`.
+With Observium integration, we introduced a new way of configuring dimensions, measurements and tags, it is done by adding a configuration with corresponding keys `measurements_configurations`, `dimension_configurations`, `tag_configurations`. Each value in these configurations is a `field`. To learn about fields visit the [fields wiki page](https://github.com/anodot/daria/wiki/Field)
 
-Here's an example of such configuration:
-```
-"dimension_configurations": {
-  "DESTINATION_STATE": {
-    "value_path": "port_label",
-    "transformations": [
-      {
-        "type": "function",
-        "name": "to_upper"
-      },
-      {
-        "type": "lookup",
-        "name": "DEST_GROUP_CATEGORY",
-        "key": "ABBREVIATION",
-        "value": "STATE",
-        "compare_function": "contains",
-        "default": "other",
-        "strict": false
-      }
-    ]
-  }
-}
-```
-
-The structure of this config is the next:
-1. `DESTINATION_STATE` - is the final name of the field (tag, dimension or measurement; in this case it's a dimension) that will be sent to Anodot.
-2. The config might contain two keys: `value_path` and `transformations`.
-  
-  `value_path` - is the name of a field from which the value will be extracted. As an example, the `ports` table in the Observium database contains the column `port_label`. You must specify this column in your MySQL query and a value for the dimension `DESTINATION_STATE` will be taken from this column
-  
-  `transformations` - specify a list of transformations that will be applied to the extracted value in order they are listed. As an example, you might want to send the extracted value in upper case, extract a part of a substring from it, or transform the value to bytes if it's stored in bits.
-  Every transformation is an object, it must contain the `type` key. Possible values are `function` and `lookup`.
+Each field key is the final name of the field (tag, dimension or measurement) that will be sent to Anodot.
 
 #### Transformation functions
 To learn about transformation functions visit the [transformation docs page](https://github.com/anodot/daria/wiki/Fields#transformation-functions)

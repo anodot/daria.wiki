@@ -23,6 +23,73 @@ Entity config is an object where a key is a field name and a value is field conf
 #### Pipeline configuration example
 ```
 [
-
+{
+    "source": "topology_site_source",
+    "pipeline_id": "topology_site",
+    "interval": 300,
+    "entity": {
+      "site": {
+        "id": {
+          "type": "variable",
+          "value_path": "attributes.name"
+        },
+        "parentRegionId": {
+          "type": "variable",
+          "value_path": "attributes.name",
+          "transformations": [
+            {
+              "type": "function",
+              "name": "substring",
+              "args": [
+                0,
+                2
+              ]
+            },
+            {
+              "type": "lookup",
+              "name": "region",
+              "key": "Short Name",
+              "value": "Full Name"
+            }
+          ]
+        },
+        "name": {
+          "type": "variable",
+          "value_path": "attributes.name"
+        },
+        "type": {
+          "type": "constant",
+          "value": "Mobile RAN"
+        },
+        "domain": {
+          "type": "constant",
+          "value": "RAN"
+        },
+        "latitude": {
+          "type": "variable",
+          "value_path": "attributes.p_lat"
+        },
+        "longitude": {
+          "type": "variable",
+          "value_path": "attributes.p_lon"
+        },
+        "address": {
+          "type": "variable",
+          "value_path": [
+            "attributes.street",
+            "attributes.house"
+          ],
+          "concat_by": ", "
+        }
+      }
+    },
+    "lookups": {
+      "region": {
+        "type": "file",
+        "format": "CSV",
+        "path": "/home/topology/region.csv"
+      }
+    }
+  }
 ]
 ```

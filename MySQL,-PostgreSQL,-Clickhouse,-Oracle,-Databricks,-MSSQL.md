@@ -287,6 +287,6 @@ The resulting metric will contain:
 ```
 "tags": {
   "tag1": ["val1"],
-  "tag2": ["val2]
+  "tag2": ["val2"]
 }
 ```

@@ -50,8 +50,7 @@
 Required resources depend really on amount of data you want to stream. In general, agent can process ~1000 eps per 1,5 vCPU. 
 That means that if you need to process 10000eps, you'll need to have 15 vCPU
 
-Memory allocation depends on a number of pipelines to create. Each pipeline represents a single query to run (or a kafka topic to consume).
-For every 70 pipelines you'll need 16GB RAM.
+Memory allocation depends on a number of pipelines to create. Each pipeline represents a single query to run (or a kafka topic to consume). Each pipeline requires 300-500 Mb. So for the standard server with 8Gb memory there shouldn't be more than 25 pipelines.
 
 Minimum requirement: 6GB RAM, 4vCPU
 

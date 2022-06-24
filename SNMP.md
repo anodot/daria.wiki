@@ -15,7 +15,7 @@ All properties are required
 #### `config` object properties:
 Property | Type | Required | Description
 ---------|------|----------| -----------
-`url` | String | Yes | SNMP device URL
+`hosts` | Array | Yes | List of SNMP device URLs (default PORT is 161)
 `read_community` | String | Yes | SNMP read community
 `query_timeout` | Integer | No | Timeout value for SNMP query
 
@@ -49,7 +49,6 @@ Property | Required |  Value type | Description
 `measurement_names` | no | Object | Key-value pairs (`property:name`)
 `dimensions` | no | Array | List of OIDS that will be used as dimensions
 `properties`| no | Object | Dimensions with static values to pass to Anodot. Object with key-value pairs
-`rename_dimensions_mapping`| no | Object | Key-value pairs to rename dimensions accordingly
 `tags` | no | Object | Tags. Object with key-value pairs
 `transform` | no | Object | See [transformations](https://github.com/anodot/daria/wiki/Transformations) page
 
@@ -60,18 +59,25 @@ Property | Required |  Value type | Description
   {
     "source": "snmp",
     "pipeline_id": "snmp",
-    "oids": ["1.3.6.1.2.1.2.1.0", "1.3.6.1.2.1.1.1.0"],
-    "values": {"1.3.6.1.2.1.2.1.0": "gauge"},
-    "measurement_names": {"1.3.6.1.2.1.2.1.0": "cpu_avg"},
-    "dimensions": ["1.3.6.1.2.1.1.1.0"],
-    "interval": "5m",
-    "rename_dimensions_mapping": {"sysName": "host_name"},
+    "values": {
+      "1.3.6.1.2.1.5.14.0": "counter",
+      "1.3.6.1.2.1.5.1.0": "counter"
+    },
+    "measurement_names": {
+      "1.3.6.1.2.1.5.14.0": "icmp_out_msgs",
+      "1.3.6.1.2.1.5.1.0": "icmp_in_msgs"
+    },
+    "dimensions": ["system_description", "system_location"],
+    "dimension_value_paths": {
+      "system_description": "1.3.6.1.2.1.1.1.0",
+      "system_location": "1.3.6.1.2.1.1.6.0"
+    },
     "transform": {
-      "config": "dimensions/sysName,zeus.snmplabs.com,'dimensions/sysName' == 'value=zeus.snmplabs.com'"
-    }
+      "config": "dimensions/host_name,zeus.snmplabs.com,'dimensions/host_name' == 'value=zeus.snmplabs.com (you can change this!)'"
+    },
+    "interval": "5m"
   }
 ]
-
 ```
 
 ### Raw pipeline file config

@@ -43,11 +43,11 @@ Property | Required |  Value type | Description
 `source` | yes | String | Source config name
 `pipeline_id`| yes | String | Unique pipeline identifier (use a human-readable name so you could easily use it further)
 `interval` | yes | Integer | How often to query data, unit - seconds
-`dimension_value_paths` | yes | Array | List of OIDs with dimension name that will be used as dimensions
-`oids` | no | List | List of OIDS to retrieve from a device
+`dimension_value_paths` | yes | Object | Key-value pairs of OIDs with dimension names that will be used as dimensions (`dimension_name:oid`)
+`oids` | no | List | List of OIDs to retrieve from a device
 `values` | yes | Object | Key-value pairs (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are `gauge` (average aggregation), `counter` (sum aggregation), `running_counter` (will calculate the difference between the last value and current value)
-`measurement_names` | yes | Object | Key-value pairs (`property:name`)
-`dimensions` | no | Array | List of OIDS that will be used as dimensions
+`measurement_names` | yes | Object | Key-value pairs (`oid:name`)
+`dimensions` | no | Array | List of OIDs that will be used as dimensions
 `properties`| no | Object | Dimensions with static values to pass to Anodot. Object with key-value pairs
 `tags` | no | Object | Tags. Object with key-value pairs
 `transform` | no | Object | See [transformations](https://github.com/anodot/daria/wiki/Transformations) page

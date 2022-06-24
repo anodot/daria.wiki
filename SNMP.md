@@ -46,7 +46,7 @@ Property | Required |  Value type | Description
 `dimension_value_paths` | yes | Array | List of OIDs with dimension name that will be used as dimensions
 `oids` | no | List | List of OIDS to retrieve from a device
 `values` | yes | Object | Key-value pairs (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are `gauge` (average aggregation), `counter` (sum aggregation), `running_counter` (will calculate the difference between the last value and current value)
-`measurement_names` | no | Object | Key-value pairs (`property:name`)
+`measurement_names` | yes | Object | Key-value pairs (`property:name`)
 `dimensions` | no | Array | List of OIDS that will be used as dimensions
 `properties`| no | Object | Dimensions with static values to pass to Anodot. Object with key-value pairs
 `tags` | no | Object | Tags. Object with key-value pairs

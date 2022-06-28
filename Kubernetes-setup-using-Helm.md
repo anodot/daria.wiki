@@ -39,6 +39,11 @@ streamsets:
     requests:
      cpu: 2
      memory: 8Gi
+
+securityContext:
+  runAsUser: 20159
+  runAsGroup: 20159
+  fsGroup: 20159
 ```
 
 - Add helm repo 

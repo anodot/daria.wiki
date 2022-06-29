@@ -10,15 +10,38 @@ Transformation configuration is a JSON object that might contain one of two keys
 The `file` field contains the path to a transformation CSV file, the `config` field contains the transformations itself in the comma-separated format.
 Example:
 ```
-"transform": {
-  "file": "/home/cacti_transform.csv"
-},
-"transform": {
-  "config": "dimensions/host_name,zeus.snmplabs.com,'dimensions/host_name' == 'value=zeus.snmplabs.com'"
-}
+[{
+    "pipeline_id": "pipeline",
+    ...
+    "transform": {
+      "file": "/usr/src/app/agent-data/pipelines/cacti_transform.csv"
+    }
+}]
+```
+`/usr/src/app/agent-data/pipelines/cacti_transform.csv` file example:
+```csv
+country_code,AU,'country' == 'Australia'
+country_code,RU,'country' == 'New Zeland'
+```
+File structure:
+- Column 1 - field to write value to
+- Column 2 - a value to write (can be a constant or result of one of the transformation function, see the list further below)
+- Column 3 - a condition. When the result is true, the transformation will be done, if false - ignored. Specifying the condition is optional. If condition is not specified the transformation will always be applied
+
+All transformations are applied in the order they appear in the file
+
+Instead of a file transformation rules can be specified directly in the json config like this:
+```
+[{
+    "pipeline_id": "pipeline",
+    ...
+    "transform": {
+      "config": "dimensions/host_name,zeus.snmplabs.com,'dimensions/host_name' == 'value=zeus.snmplabs.com'"
+    }
+}]
 ```
 
-## Supported functions
+## Supported functions for transforming data
 You can use these functions to transform your data:
 ```
 str:regExCapture(<string>, <regEx>, <group>)
@@ -31,13 +54,30 @@ str:trim(<string>)
 str:truncate(<string>, <length>)
 ```
 
-## Change field values depending on a condition
+## Supported functions expressions for conditions
+```
+==
+!=
+contains
+startsWith
+endsWith
+matches
+```
+For combining multiple conditions `&&` and `||` operators can be used as well as a negation operator `!`.
 
-All transformations are specified in a CSV file. In each row, you specify a field path, resulting value and a condition. Rules are applied in the order they appear in the file.
+Please note that keeping spaces between literals is very important!
 
-### Example:
+Condition examples:
+```
+"prop2" matches "[a-z]+"
+"prop" == "val" && !(prop2' contains 'val2)
+'prop' == 'val' || 'prop2' contains 'val2'
+```
 
-Source:
+
+### Example with data:
+
+Input data:
 ```json
 [
   {"country": "Australia", "value": 1},

@@ -37,8 +37,7 @@
     * Splunk
         * [How to configure](https://github.com/anodot/daria/wiki/Splunk.-Configuration-steps)
         * [Config list](https://github.com/anodot/daria/wiki/Splunk)
-    * [Thanos](https://github.com/anodot/daria/wiki/Thanos)
     * [Topology](https://github.com/anodot/daria/wiki/Topology)
-    * [VictoriaMetrics](https://github.com/anodot/daria/wiki/VictoriaMetrics)
+    * [VictoriaMetrics, Thanos, Prometheus](https://github.com/anodot/daria/wiki/VictoriaMetrics,-Thanos,-Prometheus)
     * [Zabbix](https://github.com/anodot/daria/wiki/Zabbix)
 * [Sending events to Anodot](https://github.com/anodot/daria/wiki/Sending-events-to-Anodot)

@@ -25,10 +25,25 @@ query_timeout | Integer | no | Query timeout in seconds, 15 by default
 ```json
 [
   {
-  "name": "test_ victoria",
+  "name": "test_victoria",
   "type": "victoria",
   "config": {
     "url": "http://victoriametrics:8428",
+    "username": "",
+    "password": ""
+  }
+}
+]
+```
+
+**Example**
+```json
+[
+  {
+  "name": "prometheus_server",
+  "type": "prometheus",
+  "config": {
+    "url": "http://prometheus_server:8428",
     "username": "",
     "password": ""
   }

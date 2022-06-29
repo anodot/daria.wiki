@@ -1,6 +1,5 @@
 * [Source file config](#source-file-config)
 * [Pipeline file config](#pipeline-file-config)
-* [Data transformation](#data-transformation)
 
 ### Source file config
 
@@ -102,7 +101,7 @@ Property name in config file | Required | Value type in config file | Descriptio
 
 ### Using Protocol 3.0 and Anodot schema
 To enable schema for PromQL metric pipelines you need to specify measurements and dimensions in the pipeline config. Note that only specified dimensions will be sent to Anodot, if the metric has other labels they will be ignored
-```
+```json
   [{
     "source": "test_victoria",
     "pipeline_id": "test_promql_schema",
@@ -121,7 +120,7 @@ To enable schema for PromQL metric pipelines you need to specify measurements an
 ```
 
 If your query has aggregation functions like `rate`, you need to specify `aggregated_metric_name` in addition to dimension and values. The new name then has to be specified in the values config
-```
+```json
   [{
     "source": "test_victoria",
     "pipeline_id": "test_promql_schema_rate",

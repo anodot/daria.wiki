@@ -49,7 +49,6 @@ Property | Required |  Value type | Description
 `source` | yes | String | Source config name
 `pipeline_id` | yes | String | Unique pipeline identifier (use a human-readable name so you could easily use it further)
 `interval` | yes | Integer | Query data every N seconds
-`timestamp`| yes | Object | Names of columns that will be used as dimensions, columns may only be strings
 `values` | yes | object | Key-value pairs. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation)
 `dimensions` | yes | Object | Names of columns that will be used as dimensions, columns may only be strings. These fields may be missing in a record
 `tags` | no | Object with key-value pairs | Tags
@@ -61,12 +60,6 @@ Property | Type | Description
 ---------|------|------------
 `required` | List of strings | These properties are always present in a record
 `optional` | List of strings | These properties may be missing in a record
-
-#### `timestamp` object properties:
-Property | Type | Description
----------|------|------------
-`type` | String | Should be `unix`
-`name` | String | Should be `timestamp_unix`
 
 #### Example
 ```json

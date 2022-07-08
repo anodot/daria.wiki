@@ -75,8 +75,8 @@ Property | Type | Description
     "source": "prtg",
     "pipeline_id": "prtg",
     "values": {
-      "ICMP: "counter",
-      "Ping": "gauge"
+      "Measurement 1": "counter",
+      "Measurement 2": "gauge"
     },
     "dimensions": {
       "required": ["Dimension 1", "Dimension 2"],
@@ -89,4 +89,5 @@ Property | Type | Description
     "interval": 300,
     "tags": {"key1": "value1", "key2": "value2"}
   }
+]
 ```

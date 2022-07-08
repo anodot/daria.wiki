@@ -1,6 +1,5 @@
 * [Source file config](#source-file-config)
 * [Pipeline file config](#pipeline-file-config)
-* [Raw pipeline file config](#raw-pipeline-file-config)
 
 
 ### Source file config
@@ -26,4 +25,3 @@ Property | Type | Required | Description
 `password` | String | No | Authentication password
 
 ### Pipeline file config
-### Raw pipeline file config

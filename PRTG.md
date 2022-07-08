@@ -13,16 +13,16 @@ Property | Type | Description
 #### `config` object properties:
 Property | Type | Required | Description
 ---------|------|----------| -----------
-`url` | String | Yes | URL to fetch data from
-`verify_ssl` | Boolean | No | whether to verify SSL certificate when connecting via HTTPS, default: `true`
-`authentication` | Object | No | Authentication details config
+`url` | String | yes | URL to fetch data from
+`verify_ssl` | Boolean | no | whether to verify SSL certificate when connecting via HTTPS, default: `true`
+`authentication` | Object | no | Authentication details config
 
 #### `authentication` object properties:
 Property | Type | Required | Description
 ---------|------|----------| -----------
-`type` | String | No | Authentication type. Available options: `['basic']`
-`username` | String | No | Authentication username
-`password` | String | No | Authentication password
+`type` | String | yes | Authentication type. Available options: `['basic']`
+`username` | String | yes | Authentication username
+`password` | String | yes | Authentication password
 
 #### Example
 ```json
@@ -43,3 +43,26 @@ Property | Type | Required | Description
 ```
 
 ### Pipeline file config
+#### Properties list
+Property | Required |  Value type | Description
+---------|----------|----------------------------|------------
+`source` | yes | String | Source config name
+`pipeline_id` | yes | String | Unique pipeline identifier (use a human-readable name so you could easily use it further)
+`interval` | yes | Integer | Query data every N seconds
+`timestamp`| yes | Object | Names of columns that will be used as dimensions, columns may only be strings
+`values` | yes | object | Key-value pairs. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation)
+`dimensions` | yes | Object | Names of columns that will be used as dimensions, columns may only be strings. These fields may be missing in a record
+`tags` | no | Object with key-value pairs | Tags
+`watermark_in_local_timezone` | no | Boolean | If the watermark should be calculated based on the local timezone. This option is needed if your Anodot account timezone is not UTC, but your local timezone. Default - `false`
+`timezone` | no | String | A timezone of a timestamp field if its type is string, e.g. Europe/London, default UTC
+
+#### `Dimensions` object properties:
+Property | Type | Description
+---------|------|------------
+`required` | List of strings | These properties are always present in a record
+`optional` | List of strings | These properties may be missing in a record
+#### `timestamp` object properties:
+Property | Type | Description
+---------|------|------------
+`type` | String | Should be `unix`
+`name` | String | Should be `timestamp_unix`

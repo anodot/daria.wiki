@@ -28,7 +28,7 @@ Property | Type | Required | Description
 ```json
 [
   {
-    "name": "test_prtg_xml",
+    "name": "prtg",
     "type": "prtg",
     "config": {
       "url": "http://some_host:80/file.xml",
@@ -61,8 +61,32 @@ Property | Type | Description
 ---------|------|------------
 `required` | List of strings | These properties are always present in a record
 `optional` | List of strings | These properties may be missing in a record
+
 #### `timestamp` object properties:
 Property | Type | Description
 ---------|------|------------
 `type` | String | Should be `unix`
 `name` | String | Should be `timestamp_unix`
+
+#### Example
+```json
+[
+  {
+    "source": "prtg",
+    "pipeline_id": "prtg",
+    "values": {
+      "ICMP: "counter",
+      "Ping": "gauge"
+    },
+    "dimensions": {
+      "required": ["Dimension 1", "Dimension 2"],
+      "optional": []
+    },
+    "timestamp": {
+      "name": "timestamp_unix",
+      "type": "unix"
+    },
+    "interval": 300,
+    "tags": {"key1": "value1", "key2": "value2"}
+  }
+```

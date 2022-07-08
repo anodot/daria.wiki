@@ -24,4 +24,22 @@ Property | Type | Required | Description
 `username` | String | No | Authentication username
 `password` | String | No | Authentication password
 
+#### Example
+```json
+[
+  {
+    "name": "test_prtg_xml",
+    "type": "prtg",
+    "config": {
+      "url": "http://some_host:80/file.xml",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin"
+      }
+    }
+  }
+]
+```
+
 ### Pipeline file config

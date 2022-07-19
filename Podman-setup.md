@@ -8,17 +8,17 @@
 registries = ['docker.io']
 ```
 
-* [Install from script](#install-from-script)
-* [Install from Docker images](#install-from-docker-images)
+* [Deploy from script](#deploy-from-script)
+* [Deploy from Docker images](#deploy-from-docker-images)
 
 
-### Install from script
+### Deploy from script
 1. Download [agent.zip](files/agent.zip)
 2. Run `unzip agent.zip`
 3. Run `podman-compose pull` (it uses _docker-compose.yml_ by default)
 4. Run `podman-compose up -d`
 
-### Install from Docker images
+### Deploy from Docker images
 1. Copy existing Docker images to Podman
 ```bash
 podman pull docker-daemon:anodot/daria:latest

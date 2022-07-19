@@ -1,4 +1,4 @@
-**Supported helm version**: helm3
+**Supported helm version**: helm2
 
 1. Install PostgreSQL database
 

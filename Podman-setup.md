@@ -25,4 +25,13 @@ podman pull docker-daemon:anodot/streamsets:latest
 podman pull docker-daemon:anodot/daria:latest
 podman pull docker-daemon:postgres:9.6.19
 ```
-2.
+2. Create compose file or use one from [agent.zip](files/agent.zip) archive
+3. Run `podman-compose up -d`
+4. Verify all three containers are running. Run `podman ps`
+```bash
+CONTAINER ID  IMAGE                               COMMAND     CREATED        STATUS            PORTS                  
+3dbac8f95f54  docker.io/anodot/streamsets:latest  dc -exec    2 minutes ago  Up 2 minutes ago                         
+d7db9c1b960b  docker.io/library/postgres:9.6.19   postgres    2 minutes ago  Up 2 minutes ago                         
+107dc63ba838  docker.io/anodot/daria:latest       /start.sh   2 minutes ago  Up 2 minutes ago  0.0.0.0:8080->8080/tcp
+```
+

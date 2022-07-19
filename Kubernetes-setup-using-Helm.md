@@ -12,15 +12,20 @@ helm repo add bitnami https://charts.bitnami.com/bitnami
 ```yaml
 image:
   tag: "10.12.0"
-postgresqlDatabase: agent
-postgresqlUsername: postgres
-postgresqlPassword: postgres
-persistence:
-  size: "2Gi"
+
+auth:
+  postgresPassword: postgres
+  database: agent
+  username: postgres
+  password: postgres
+
+primary:
+  persistence:
+    size: "2Gi"
 ```
 - Install release 
 ```
-helm install -f postgres-values.yaml agent-db bitnami/postgresql 
+helm install -f postgres-values.yaml agent-db bitnami/postgresql --version 11.6.17
 ```
 
 2. Install StreamSets engine

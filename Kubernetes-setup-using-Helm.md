@@ -45,9 +45,7 @@ streamsets:
      cpu: 2
      memory: 8Gi
 
-securityContext:
-  runAsUser: 20159
-  runAsGroup: 20159
+podSecurityContext:
   fsGroup: 20159
 ```
 

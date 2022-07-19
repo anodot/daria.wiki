@@ -1,3 +1,6 @@
+* [Deploy from script](#deploy-from-script)
+* [Deploy from Docker images](#deploy-from-docker-images)
+
 ### Prerequisites
 - Podman & podman-compose. [Podman installation guide](https://podman.io/getting-started/installation), [podman-compose installation guide](https://github.com/containers/podman-compose#Installation)
 - Add registry
@@ -7,10 +10,6 @@
 [registries.search]
 registries = ['docker.io']
 ```
-
-* [Deploy from script](#deploy-from-script)
-* [Deploy from Docker images](#deploy-from-docker-images)
-
 
 ### Deploy from script
 1. Download [agent.zip](files/agent.zip)

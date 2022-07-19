@@ -29,12 +29,12 @@ helm install -f postgres-values.yaml agent-db bitnami/postgresql --version 11.6.
 ```
 
 2. Install StreamSets engine
-- Create values file
+- Create values file. Change tag value to the latest agent release version
 ```yaml
 persistence:
   enabled: true
 streamsets:
-  tag: 3.3.1
+  tag: 3.43.0
   env:
     SDC_JAVA_OPTS: "-Xmx6096m -Xms6096m -server"
   resources:
@@ -62,10 +62,10 @@ helm install -f streamsets-values.yaml streamsets anodot/streamsets
 
 3. Install the agent
 
-- Create values file 
+- Create values file. Change tag value to the latest agent release version 
 ```yaml
 image:
-  tag: 3.4.0
+  tag: 3.43.0
 env:
 - name: AGENT_DB_HOST
   value: "agent-db-postgresql"

@@ -75,6 +75,8 @@ env:
   value: 'postgres'
 - name: AGENT_DB
   value: 'agent'
+- name: LISTEN_PORT
+  value: '8080'
 
 ```
 - Install release 

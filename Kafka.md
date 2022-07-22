@@ -22,34 +22,6 @@ Supported versions: Kafka  `0.10`, `0.11`, `1.0+`, `2.0+`
 - (advanced) *Max Batch Size (records)* - how many records to send to further pipeline stages. Default - 1000 records
 - (advanced) *Batch Wait Time (ms)* - how much time to wait until batch will reach its size. Default - 1000 ms
 
-#### Example:
-
-```
-> agent source create
-Choose source (mongo, kafka, influx): kafka
-Enter a unique name for this source config: kafka_test_topic
-Kafka broker connection string: kafka:9092,kafka2:9092
-Topic list: test_topic
-Number of threads [1]: 5
-Initial offset (EARLIEST, LATEST, TIMESTAMP) [EARLIEST]:
-Source config created
->
-> agent source create -a
-Choose source (mongo, kafka, influx): kafka
-Enter unique name for this source config: kafka_test
-Kafka version (0.10, 0.11, 2.0+) [2.0+]: 
-Kafka broker connection string: kafka:9092
-Kafka Configuration []: key1:value1,key2:value2,key3:value3
-Topic list: test_topic,test_topic2
-Number of threads [1]: 5
-Initial offset (EARLIEST, LATEST, TIMESTAMP) [EARLIEST]:
-Data format (JSON, DELIMITED, AVRO) [JSON]: DELIMITED
-Change fields names (format - key:val,key2:val2,key3:val3): 1:time,20:dim1,31:val,37:dim2
-Max Batch Size (records) [1000]:
-Batch Wait Time (ms) [1000]:
-Source config created
-```
-
 ### Source file config
 
 Property | Type | Description
@@ -154,44 +126,6 @@ If your JSON data has a nested structure you can specify a path to the required 
 
 To specify these fields in pipeline config you can type `transaction/type` and `transaction/status`
 
-#### Example:
-
-```
-> agent pipeline create
-Choose source config (kafka_test) [kafka_test]: 
-Pipeline ID (must be unique): test
-Count records? [y/N]: y
-Measurement name: transactions_count
-Value columns with target types. Example - property:counter property2:gauge []: amount:gauge duration:gauge
-Measurement names. Example -  property:what property2:what2 []: amount:transaction_amount duration:transaction_duration
-Timestamp property name: time
-Timestamp property type (string, unix, unix_ms) [unix]: unix_ms
-Required dimensions [[]]: transaction/type transaction/status
-Optional dimensions [[]]: location
-Consumer group name [agent_kafka]:
-Created pipeline test
->
-> agent pipeline create -a
-Choose source config (kafka_test): kafka_test
-Pipeline ID (must be unique): test
-Count records? [y/N]: y
-Measurement name: transactions_count
-Is `what` property static?: y
-Values array path []: 
-Value columns with target types. Example - property:counter property2:gauge []: value:agg_type
-Measurement names. Example -  property:what property2:what2 []: value:name 
-Timestamp property name: time
-Timestamp property type (string, unix, unix_ms) [unix]: string
-Timezone (UTC): Europe/Berlin
-Timestamp format string: yyyy-MM-dd'T'HH:mm:ss.SSSZ
-Required dimensions [[]]: dim1 dim2
-Optional dimensions [[]]:
-Consumer group name [agent_kafka]:
-Static dimensions []: key1:value1 key2:value2 key3:value3
-Tags []: key1:value1 key2:value2 key3:value3
-Created pipeline test
-```
-
 ### Pipeline File config
 
 #### Properties list
@@ -215,6 +149,7 @@ Property | Required | Value type in config file | Description
 `timezone` | no | String | A timezone of a timestamp field if its type is string, e.g. Europe/London, default UTC
 `header_attributes` | no | Array | A list of dimensions that should be extracted from Kafka message headers
 `periodic_watermark` | no | Object | Configuration for agent to send watermarks to Anodot periodically
+`partitions` | no | Array | Take records only from a specific partition. `conf.numberOfThreads` in the source config should be equal to the number of partitions.
 
 #### `timestamp` object properties:
 Property | Type | Description
@@ -274,7 +209,8 @@ Property | Type | Description
     "override_source": {
         "conf.consumerGroup": "my_group"
     },
-    "header_attributes": ["topic"]
+    "header_attributes": ["topic"],
+    "partitions": [0, 2, 15]
   }
 ]
 ```

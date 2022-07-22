@@ -6,7 +6,7 @@
     * [Sources](https://github.com/anodot/daria/blob/master/agent/src/agent/api/docs/routes/sources.md)
     * [Pipelines](https://github.com/anodot/daria/blob/master/agent/src/agent/api/docs/routes/pipelines.md)
 * [Kubernetes setup using Helm](https://github.com/anodot/daria/wiki/Kubernetes-setup-using-helm)
-* [Podman setup] (https://github.com/anodot/daria/wiki/Podman-setup)
+* [Podman setup](https://github.com/anodot/daria/wiki/Podman-setup)
 * [Creating pipelines](https://github.com/anodot/daria/wiki/Creating-pipelines)
 * [Test sources](https://github.com/anodot/daria/wiki/Test-sources)
 * [Data formats (JSON, CSV, AVRO, LOG)](https://github.com/anodot/daria/wiki/Data-formats-(JSON,-CSV,-AVRO,-LOG))

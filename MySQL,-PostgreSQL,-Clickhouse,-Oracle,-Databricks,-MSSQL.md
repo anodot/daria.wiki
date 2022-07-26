@@ -197,8 +197,6 @@ Property | Type | Description
     "source": "test_mysql",
     "pipeline_id": "test_mysql_file_full",
     "values": {"Clicks": "gauge","Impressions": "gauge"},
-    "target_types": ["gauge", "gauge"],
-    "count_records": true,
     "dimensions": ["AdSize", "Country"],
     "timestamp": {
       "type": "datetime",

@@ -4,40 +4,6 @@ Influx integration requires write access to store state of pipelines (last proce
 
 Data is written to measurement name `agent_timestamps` with tag `pipeline_id` and a field `last_timestamp`. Example: `agent_timestamps,pipeline_id=<pipeline_id> last_timestamp=<timestamp>`
 
-### Source CLI config
-
-* *InfluxDB API url* - ex. `http://influx:8086` or `https://influx:8086`
-* *Username*
-* *Password*
-* *Database*
-* *Initial offset* - string, specify the date in the format "dd/MM/yyyy HH:mm" from which to pull data from or amount of days (integer) ago. By default, data is pulled from the current timestamp.
-
-#### Example:
-
-```
-> agent source create
-Choose source (mongo, kafka, influx): influx
-Enter a unique name for this source config: influx_source
-InfluxDB API url: http://influx:8086
-Username: user
-Password: password
-Database: test
-Initial offset []: 19/03/2019 12:53
-Source config created
-```
-
-```
-> agent source create
-Choose source (mongo, kafka, influx): influx
-Enter a unique name for this source config: influx_source
-InfluxDB API url: http://influx:8086
-Username: user_ro
-Password: password
-Database: test
-Initial offset []: 90
-Source config created
-```
-
 ### Source file config
 
 Property | Type | Description
@@ -97,37 +63,6 @@ Pipeline forms a query `SELECT {dimensions},{values} FROM {measurement} WHERE (t
 
 Illegal characters `.`, `<` and space are replaced with underscores `_`
 
-#### Example:
-
-```
-> agent pipeline create
-Choose source config (influx_source) [influx_source]:
-Choose destination (http) [http]:
-Pipeline ID (must be unique): influx_cpu
-Measurement name: cpu
-Value columns names: usage_active usage_idle
-Target type (counter, gauge) [gauge]:
-Dimensions: cpu host zone
-Delay [0s]: 
-Interval, seconds [60]: 
-Created pipeline influx_cpu
->
-> agent pipeline create -a
-Choose source config (influx_source) [influx_source]:
-Choose destination (http) [http]:
-Pipeline ID (must be unique): influx_cpu
-Measurement name: cpu
-Value: *
-Target type (counter, gauge) [gauge]:
-Required dimensions: cpu host
-Optional dimensions: zone
-Static dimensions []: key1:value1 key2:value2 key3:value3
-Tags []: key1:value1 key2:value2 key3:value3
-Delay [0s]: 3m
-Interval, seconds [60]: 
-Filtering condition []: host = 'msk-air-trn1'
-Created pipeline influx_cpu
-```
 
 ### Pipeline File config
 
@@ -138,7 +73,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Pipeline ID* | yes | `pipeline_id` | String | Unique pipeline identifier (use a human-readable name so you could easily use it further)
 *Measurement name* | yes | `measurement_name` | String | metric name in InfluxDB from which to make a query. Also, this is added as dimension `measurement_category` to result. Required if `query` is not provided.
 *Query* | yes | `query` | String | Query. Required if `measurement_name` is not provided. Please always add {TIMESTAMP_CONDITION} constant to the where clause so the agent can make queries based on the timestamp
-*Value* | yes | `value` | List of strings | Value column names, columns may be only numeric. If you want to select all fields, use `["*"]`
+*Value* | yes | `values` | List of strings | Value column names, columns may be only numeric. If you want to select all fields, use `["*"]`
 *Target type* | no | `target_type` | String | represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation)
 *Dimensions* | yes | `dimensions` | List of strings | Names of columns that will be used as dimensions, columns may only be strings. These fields may be missing in a record
 *Static dimensions* | no | `properties` | Object with key-value pairs | Dimensions with static values to pass to Anodot as dimensions.
@@ -169,7 +104,7 @@ Property | Required | Property name in config file | Value type in config file |
   "source": "test_influx",
   "pipeline_id": "test_influx_file_short",
   "measurement_name": "cpu_test",
-  "value": {"usage_active": "gauge", "usage_idle": "gauge"},
+  "values": {"usage_active": "gauge", "usage_idle": "gauge"},
   "dimensions": ["cpu", "host", "zone"]
 }]
 ```
@@ -181,7 +116,7 @@ Property | Required | Property name in config file | Value type in config file |
     "source": "test_influx",
     "pipeline_id": "test_influx_file_full",
     "measurement_name": "cpu_test",
-    "value": {"usage_active": "gauge", "usage_idle": "gauge"},
+    "values": {"usage_active": "gauge", "usage_idle": "gauge"},
     "dimensions": {
       "required": ["cpu", "host"],
       "optional": ["zone"]
@@ -203,7 +138,7 @@ Property | Required | Property name in config file | Value type in config file |
     "source": "test_influx",
     "pipeline_id": "test_influx_file_full",
     "query": "SELECT cpu_value,hdd_value FROM cpu_test,hdd_test WHERE {TIMESTAMP_CONDITION} AND 1=1",
-    "value": {"cpu_value": "counter", "hdd_value": "counter"},
+    "values": {"cpu_value": "counter", "hdd_value": "counter"},
     "dimensions": {
       "required": [],
       "optional": ["zone", "hostname"]

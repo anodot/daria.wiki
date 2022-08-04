@@ -25,7 +25,7 @@ Key           | Description
 `source`      | Currently it's automatically set to `Agent` so you don't need to specify it
 `startDate`   | The start time of the event. Needs to be in epochtime (seconds)
 `endDate`     | The end time of the event. Needs to be in epochtime (seconds)
-`properties`  | An list of fields to use as event properties
+`properties`  | A list of CSV columns to use their values as event properties. Key - column name, value - value from a column
 
 Any key of the mapping might be omitted or the whole mapping might not be specified. In that case, Agent will assume that the name of a data source field corresponds to the Anodot event parameter. For example, the `title` event parameter will be extracted from the `title` column of a CSV file that contains the event description.
 

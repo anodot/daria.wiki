@@ -12,7 +12,7 @@ Supported versions: MySQL 5.7+, MySQL 8.0+, PostgreSQL 9.4+, Clickhouse, Oracle 
 
 ### Source CLI config
 
-* *Connection string* - format: `mysql://user@host:port/database`, `postgresql://user@host:port/database`, `clickhouse://clickhouse:8123/database`
+* *Connection string* - format: `mysql://user@host:port/database`, `postgresql://user@host:port/database`, `clickhouse://clickhouse:8123/database`, `impala://host:port/database`
 * *Username*
 * *Password*
 

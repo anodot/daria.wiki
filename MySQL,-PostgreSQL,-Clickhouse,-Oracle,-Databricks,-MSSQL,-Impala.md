@@ -131,6 +131,20 @@ Property | Type | Description
 ]
 ```
 
+#### Impala example:
+```json
+{
+  "name": "impala_source",
+  "type": "impala",
+  "config": {
+    "connection_string": "impala://<host>:<port>/<db_name>",
+    "hikariConfigBean.username": "user",
+    "hikariConfigBean.password": "password",
+    "hikariConfigBean.useCredentials": true
+  }
+}
+```
+
 Option `hikariConfigBean.autoCommit": true` - is required for databrics.
 How to get a connection string see [here](https://docs.databricks.com/integrations/bi/jdbc-odbc-bi.html#jdbc-configuration-and-connection-parameters) (remove `jdbc:` from the beginning)
 

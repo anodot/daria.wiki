@@ -46,6 +46,7 @@ Property | Required |  Value type | Description
 `count_records` | no | bool | to include the number of records as separate metric, default false
 `count_records_measurement_name` | no | String | `what` property for counting records
 `values` | yes | Object | Key-value pairs (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are `gauge` (average aggregation), `counter` (sum aggregation), `running_counter`. If what property is not static - instead of an actual target type specify a property name where the target type is stored
+`units` | no  | Object | Key-value pairs (`value:unit`). The value must be from the values column, units can be any.
 `measurement_names` | yes | Object | Key-value pairs (`property:name`). If what property is not static - instead of an actual what value specify a property name where it is stored.
 `dimensions` | yes | Array | Dimensions names
 `properties`| no | Object | Dimensions with static values to pass to Anodot. Object with key-value pairs 
@@ -71,6 +72,7 @@ Property | Required |  Value type | Description
     "count_records_measurement_name": "count_events",
     "measurement_names": {"property":  "measurement_name"},
     "values": {"property":  "gauge"},
+    "units": {"property":  "unit"},
     "dimensions": ["dim1", "dim2"],
     "query_file": "/usr/src/app/data/sage_queries/query.txt",
     "interval": 5,

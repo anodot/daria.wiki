@@ -189,6 +189,7 @@ for record in sdc.records:
     "source": "test_directory",
     "pipeline_id": "test",
     "values": {"Clicks": "gauge"},
+    "units": {"Clicks": "click_unit"}
     "measurement_names": {"Clicks": "clicks"},
     "dimensions": {
       "required": ["AdType", "metric"]

@@ -107,6 +107,12 @@ Property | Type | Required | Description
     "interval": 300,
     "rename_dimensions_mapping": {
         "dimension_name": "dimension_alias"
+    },
+    "values": {
+      "value_name": "value_nickname"
+    },
+    "units": {
+      "value_name": "value_units"
     }
 }]
 ```

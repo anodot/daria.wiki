@@ -74,6 +74,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Measurement name* | yes | `measurement_name` | String | metric name in InfluxDB from which to make a query. Also, this is added as dimension `measurement_category` to result. Required if `query` is not provided.
 *Query* | yes | `query` | String | Query. Required if `measurement_name` is not provided. Please always add {TIMESTAMP_CONDITION} constant to the where clause so the agent can make queries based on the timestamp
 *Value* | yes | `values` | List of strings | Value column names, columns may be only numeric. If you want to select all fields, use `["*"]`
+*Values units* | no | `units` | Object | Key-value pairs (`value:unit`). The value must be from the values column, units can be any.
 *Target type* | no | `target_type` | String | represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation)
 *Dimensions* | yes | `dimensions` | List of strings | Names of columns that will be used as dimensions, columns may only be strings. These fields may be missing in a record
 *Static dimensions* | no | `properties` | Object with key-value pairs | Dimensions with static values to pass to Anodot as dimensions.
@@ -117,6 +118,7 @@ Property | Required | Property name in config file | Value type in config file |
     "pipeline_id": "test_influx_file_full",
     "measurement_name": "cpu_test",
     "values": {"usage_active": "gauge", "usage_idle": "gauge"},
+    "units": {"usage_active": "sec", "usage_idle": "sec"},
     "dimensions": {
       "required": ["cpu", "host"],
       "optional": ["zone"]
@@ -139,6 +141,7 @@ Property | Required | Property name in config file | Value type in config file |
     "pipeline_id": "test_influx_file_full",
     "query": "SELECT cpu_value,hdd_value FROM cpu_test,hdd_test WHERE {TIMESTAMP_CONDITION} AND 1=1",
     "values": {"cpu_value": "counter", "hdd_value": "counter"},
+    "units": {"cpu_value": "%", "hdd_value": "GB"},
     "dimensions": {
       "required": [],
       "optional": ["zone", "hostname"]

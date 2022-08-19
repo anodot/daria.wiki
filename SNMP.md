@@ -46,6 +46,7 @@ Property | Required |  Value type | Description
 `dimension_value_paths` | yes | Object | Key-value pairs of OIDs with dimension names that will be used as dimensions (`dimension_name:oid`)
 `oids` | no | List | List of OIDs to retrieve from a device
 `values` | yes | Object | Key-value pairs (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are `gauge` (average aggregation), `counter` (sum aggregation), `running_counter` (will calculate the difference between the last value and current value)
+`units` | no  | Object | Key-value pairs (`value:unit`). The value must be from the values column, units can be any.
 `measurement_names` | yes | Object | Key-value pairs (`oid:name`)
 `dimensions` | no | Array | List of OIDs that will be used as dimensions
 `properties`| no | Object | Dimensions with static values to pass to Anodot. Object with key-value pairs
@@ -62,6 +63,10 @@ Property | Required |  Value type | Description
     "values": {
       "1.3.6.1.2.1.5.14.0": "counter",
       "1.3.6.1.2.1.5.1.0": "counter"
+    },
+    "units": {
+      "1.3.6.1.2.1.5.14.0": "unit_1",
+      "1.3.6.1.2.1.5.1.0": "unit_1"
     },
     "measurement_names": {
       "1.3.6.1.2.1.5.14.0": "icmp_out_msgs",

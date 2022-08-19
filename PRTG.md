@@ -50,6 +50,7 @@ Property | Required |  Value type | Description
 `pipeline_id` | yes | String | Unique pipeline identifier (use a human-readable name so you could easily use it further)
 `interval` | yes | Integer | Query data every N seconds
 `values` | yes | object | Key-value pairs. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation)
+`units` | no  | Object | Key-value pairs (`value:unit`). The value must be from the values column, units can be any.
 `dimensions` | yes | Object | Names of columns that will be used as dimensions, columns may only be strings. These fields may be missing in a record
 `tags` | no | Object with key-value pairs | Tags
 `watermark_in_local_timezone` | no | Boolean | If the watermark should be calculated based on the local timezone. This option is needed if your Anodot account timezone is not UTC, but your local timezone. Default - `false`
@@ -70,6 +71,10 @@ Property | Type | Description
     "values": {
       "Measurement 1": "counter",
       "Measurement 2": "gauge"
+    },
+    "units": {
+      "Measurement 1": "example_unit_1",
+      "Measurement 2": "example_unit_2"
     },
     "dimensions": {
       "required": ["Dimension 1", "Dimension 2"],

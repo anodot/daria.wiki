@@ -89,6 +89,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Count records?* | no | `count_records` | bool | to include the number of records as a separate metric, default false
 *Measurement name* | no | `count_records_measurement_name` | String | `what` property for counting records
 *Value columns with target types* | yes | `values` | Object | Key-value pairs (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are gauge (average aggregation), counter (sum aggregation). If what property is not static - instead of an actual target type specify a property name where the target type is stored
+*Values units* | no | `units` | Object | Key-value pairs (`value:unit`). The value must be from the values column, units can be any.
 *Measurement properties names* | yes | `measurement_names` | Object | Key-value pairs (`property:name`). If what property is not static - instead of an actual what value specify a property name where it is stored.
 *Dimensions* | yes | `dimensions` | Object | Dimensions object
 *Timestamp* | yes | `timestamp` | Object | Timestamp object
@@ -138,6 +139,7 @@ All properties are required
     "count_records_measurement_name": "clicks",
     "count_records": true,
     "values": {"amount": "gauge"},
+    "units": {"amount": "USD"},
     "measurement_names": {"amount": "name"},
     "dimensions": {
       "required": ["ver", "Country"],

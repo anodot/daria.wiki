@@ -56,6 +56,7 @@ Property | Required | Value type in config file | Description
 `dimensions`  | no  | Object | Which fields to use as dimensions. If not specified, default dimensions will be used, see the list below 
 `dimension_configurations` | no | Object | A configuration that describes how to create dimensions, see the ... to learn more
 `values`      | no  | Object | Value columns with target types. If not specified, default values will be used, see the list below
+`units`       | no  | Object | Key-value pairs (`value:unit`). The value must be from the values column, units can be any.
 `measurement_configurations` | no | Object | A configuration that describes how to create measurements, see the ... to learn more
 `tags`        | no  | Tags that will be added to all metrics
 `tag_configurations` | no | Object | A configuration that describes how to create tags, see the ... to learn more

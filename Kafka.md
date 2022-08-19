@@ -139,6 +139,7 @@ Property | Required | Value type in config file | Description
 `values_array_filter_metrics` | no | Values array filter metrics
 `count_records_measurement_name` | no | String | `what` property for counting records
 `values` | yes | Object | Key-value pairs (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are `gauge` (average aggregation), `counter` (sum aggregation), `running_counter`. If what property is not static - instead of an actual target type specify a property name where the target type is stored
+`units` | no  | Object | Key-value pairs (`value:unit`). The value must be from the values column, units can be any.
 `measurement_names` | yes | Object | Key-value pairs (`property:name`). If what property is not static - instead of an actual what value specify a property name where it is stored.
 `dimensions` | yes | Object | Dimensions object
 `timestamp` | yes | Object | Timestamp object
@@ -194,6 +195,7 @@ Property | Type | Description
     "count_records_measurement_name": "clicks",
     "count_records": true,
     "values": {"amount": "gauge"},
+    "units": {"amount": "USD"},
     "measurement_names": {"amount": "name"},
     "dimensions": {
       "required": ["ver", "Country"],

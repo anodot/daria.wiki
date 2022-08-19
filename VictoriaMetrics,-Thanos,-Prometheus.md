@@ -66,6 +66,7 @@ Property name in config file | Required | Value type in config file | Descriptio
 `tags`                       | no      | Object with key-value pairs | Tags
 `dimensions`                 | no      | List of dimensions          | List of dimensions to extract from query results, needed only when using metric 3.0 protocol
 `values`                     | no      | List of metric names        | List of metric names to extract from query results, needed only when using metric 3.0 protocol. Note: VictoriaMetrics supports only one metric per query.
+`units` | no  | Object | Key-value pairs (`value:unit`). The value must be from the values column, units can be any.
 `uses_schema`                | no      | Boolean                     | Whether the pipeline uses schema or not
 `transform`                  | no      | Object                      | Object containing either transformation file path or transformation configuration, see [transformations](https://github.com/anodot/daria/wiki/Transformations) page for more details
 `request_headers`            | no      | Object                      | Key-value pairs of custom headers to be used in queries
@@ -115,6 +116,9 @@ To enable schema for PromQL metric pipelines you need to specify measurements an
     ],
     "values": {
       "diff_dims": "gauge"
+    },
+    "units": {
+      "diff_dims": "unit"
     }
   }]
 ```
@@ -135,6 +139,9 @@ If your query has aggregation functions like `rate`, you need to specify `aggreg
     ],
     "values": {
       "counter_rate": "gauge"
+    },
+    "units": {
+      "counter_rate": "unit"
     }
   }]
 ```

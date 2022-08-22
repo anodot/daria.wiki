@@ -5,7 +5,7 @@
 * [Raw pipeline file config](#raw-pipeline-file-config)
 * [Transformation scripts and dynamic tags](#transformation-scripts-and-dynamic-tags)
 
-Supported versions: MySQL 5.7+, MySQL 8.0+, PostgreSQL 9.4+, Clickhouse, Oracle 12+ 
+Supported versions: MySQL 5.7+, MySQL 8.0+, PostgreSQL 9.4+, Clickhouse, Oracle 12+, Impala 1.4.0+ 
 
 ### System requirements
 4 CPU and 2.5 Gb RAM for 2000 records per second. Minimum RAM required: 4GB

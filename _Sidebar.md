@@ -16,6 +16,7 @@
 * [Filtering](https://github.com/anodot/daria/wiki/Filtering)
 * [Transformation files](https://github.com/anodot/daria/wiki/Transformations)
 * [Fields](https://github.com/anodot/daria/wiki/Fields)
+* [DVP Configuration](https://github.com/anodot/daria/wiki/DVP-Configuration)
 * Integrations
     * [Cacti](https://github.com/anodot/daria/wiki/Cacti)
     * [Directory (Files)](https://github.com/anodot/daria/wiki/Directory-(Files))

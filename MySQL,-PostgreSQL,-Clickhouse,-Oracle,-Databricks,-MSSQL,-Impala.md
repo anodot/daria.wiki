@@ -232,6 +232,7 @@ Property | Type | Description
 
 ### Raw pipeline file config
 
+Raw pipelines are designed specifically for test purposes only. Raw pipelines could be configured before standard pipeline usage. With this kind of pipelines, You can see what data is returned by the query to the data source. It does not make any changes or transformations with data or send data to Anodot.
 To create a raw pipeline use the command `agent pipeline create-raw -f path/to/config.json`
 
 #### Properties list

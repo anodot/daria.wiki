@@ -1,3 +1,9 @@
+
+#### Supported Integrations
+
+Clickhouse, File\Directory, Impala, Microsoft SQL, MongoDB, MySQL, Oracle, PostgreSQL, PromQL, Sage, Victoriametrics    
+
+
 #### Properties list
 
 Property | Required |  Value type | Description

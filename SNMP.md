@@ -44,7 +44,7 @@ Property | Required |  Value type | Description
 `pipeline_id`| yes | String | Unique pipeline identifier (use a human-readable name so you could easily use it further)
 `interval` | yes | Integer | How often to query data, unit - seconds
 `dimension_value_paths` | yes | Object | Key-value pairs of OIDs with dimension names that will be used as dimensions (`dimension_name:oid`)
-`oids` | no | List | List of OIDs to retrieve from a device
+`oid_table` | no | Object | Properties to process OIDs defined inside SNMP tables
 `values` | yes | Object | Key-value pairs (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are `gauge` (average aggregation), `counter` (sum aggregation), `running_counter` (will calculate the difference between the last value and current value)
 `units` | no  | Object | Key-value pairs (`value:unit`). The value must be from the values column, units can be any.
 `measurement_names` | yes | Object | Key-value pairs (`oid:name`)
@@ -53,6 +53,14 @@ Property | Required |  Value type | Description
 `tags` | no | Object | Tags. Object with key-value pairs
 `transform` | no | Object | See [transformations](https://github.com/anodot/daria/wiki/Transformations) page
 
+#### `oid_table` object properties:
+Property | Required | Type | Description
+---------|----------|------|------------
+`<name>` | yes | Object | SNMP Table name. Could be any
+`mib`    | yes | String | MIB Name. Without it is not possible to search dimensions or values by their names
+`values` | no  | Object | Key-value pairs of OID names and (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are `gauge` (average aggregation), `counter` (sum aggregation), `running_counter` (will calculate the difference between the last value and current value)
+`dimensions`| no  | Array | List of OIDs that will be used as dimensions.
+
 #### Example
 
 ```json
@@ -60,6 +68,16 @@ Property | Required |  Value type | Description
   {
     "source": "snmp",
     "pipeline_id": "snmp",
+    "oid_table": {
+      "ifTable": {
+        "mib": "IF-MIB",
+        "values": {
+          "ifMtu": "counter",
+          "ifSpeed": "gauge"
+        },
+        "dimensions": ["ifDescr", "ifType"]
+      }
+    },
     "values": {
       "1.3.6.1.2.1.5.14.0": "counter",
       "1.3.6.1.2.1.5.1.0": "counter"

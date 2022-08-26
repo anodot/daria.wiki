@@ -54,12 +54,12 @@ Property | Required | Value type in config file | Description
 `query`       | yes | String   | A MySQL query to extract data from the database, the query must contain the '{TIMESTAMP_CONDITION}' in the where clause so the agent can make queries based on the timestamp
 `default_values_type` | no | String | If this field is specified, you can omit specifying measurements and dimensions, a list of default measurements and dimensions will bu used. Possible values: ports, mempools, processors, storage. See the list of default values below
 `dimensions`  | no  | Object | Which fields to use as dimensions. If not specified, default dimensions will be used, see the list below 
-`dimension_configurations` | no | Object | A configuration that describes how to create dimensions, see the ... to learn more
+`dimension_configurations` | no | Object | A configuration that describes how to create dimensions, see the [Fields](https://github.com/anodot/daria/wiki/Fields) to learn more
 `values`      | no  | Object | Value columns with target types. If not specified, default values will be used, see the list below
 `units`       | no  | Object | Key-value pairs (`value:unit`). The value must be from the values column, units can be any.
-`measurement_configurations` | no | Object | A configuration that describes how to create measurements, see the ... to learn more
+`measurement_configurations` | no | Object | A configuration that describes how to create measurements, see the [Fields](https://github.com/anodot/daria/wiki/Fields) to learn more
 `tags`        | no  | Tags that will be added to all metrics
-`tag_configurations` | no | Object | A configuration that describes how to create tags, see the ... to learn more
+`tag_configurations` | no | Object | A configuration that describes how to create tags, see the [Fields](https://github.com/anodot/daria/wiki/Fields) to learn more
 `timestamp`   | yes | Object | An object describing how to extract the timestamp from data. Contains `name` and `type` fields. `name` - column name where the timestamp is stored. `type` - only `unix` is supported currently
 `properties`  | no  | Object | Dimensions with static values that will be added to all metrics
 `lookups`     | no  | Object | Configuration of [lookups](https://github.com/anodot/daria/wiki/Data-lookup)
@@ -88,7 +88,7 @@ Property | Required | Value type in config file | Description
 
 ### Default measurements list
 #### Ports
-```
+```json
 {
     "ifInUcastPkts": "counter",
     "ifInUcastPkts_rate": "counter",
@@ -129,24 +129,24 @@ Property | Required | Value type in config file | Description
 ```
 
 #### Mempools
-```
+```json
 {"mempool_perc": "gauge", "mempool_used": "counter", "mempool_free": "counter", "mempool_total": "counter"}
 ```
 
 #### Processors
-```
+```json
 {"processor_usage": "gauge"}
 ```
 
 #### Storage
-```
+```json
 {"storage_free": "counter", "storage_used": "counter", "storage_perc": "gauge"}
 ```
 
 #### Pipeline configuration example
-```
+```json
 [
-{
+  {
     "source": "observium",
     "pipeline_id": "observium_mempools",
     "interval": 3600,
@@ -183,6 +183,30 @@ Property | Required | Value type in config file | Description
       },
       "Memory_Pool_Vendor": {
         "value_path": "mempool_mib"
+      }
+    },
+    "values": {
+      "value_perc": "gauge",
+      "value_units_by_8": "counter"
+    },
+    "measurement_configurations": {
+      "value_units_by_8": {
+        "value_path": "value_units",
+        "transformations": [
+          {
+            "type": "function",
+            "name": "divide",
+            "args": [8]
+          }
+        ]
+      }
+    },
+    "tag_configurations": {
+      "INTERFACE_ALIAS": {
+        "value_path": "ifAlias"
+      },
+      "INTERFACE_DESCRIPTION": {
+        "value_path": "ifDescr"
       }
     },
     "query": "SELECT m.*, d.sysName, dl.location, ml.vendor FROM mempools m JOIN devices d ON d.device_id = m.device_id JOIN devices_locations dl ON dl.device_id = m.device_id JOIN mempools_lookup ml ON ml.mempool_id = m.mempool_id AND ml.device_id = m.device_id WHERE {TIMESTAMP_CONDITION}"

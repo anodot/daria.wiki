@@ -59,7 +59,7 @@ Standard recommendation: 8GB RAM, 12vCPU
 
 ## How to install
 #### Prerequisites
-- Docker & docker-compose. [Docker installation guide](https://docs.docker.com/install/), [docker-compose installation guide](https://docs.docker.com/compose/install)
+- Docker & docker-compose. [Docker installation guide](https://docs.docker.com/engine/install/)
 - An active Anodot account; the data destination.
 
 _Note: if you're going to work with the agent using REST API, you need to forward the 80 port from the agent docker container to your host machine. To do that uncomment the `ports` paragraph in the docker-compose.yaml file for the agent service (either taken from the [Install using docker compose](https://github.com/anodot/daria/wiki#install-using-docker-compose) section or downloaded as a part of the agent.zip archive from [Install using the shell script](https://github.com/anodot/daria/wiki#install-using-the-shell-script)). You can change the target port from 8080 to any other port if needed_

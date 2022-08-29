@@ -65,6 +65,19 @@ Standard recommendation: 8GB RAM, 12vCPU
 _Note: if you're going to work with the agent using REST API, you need to forward the 80 port from the agent docker container to your host machine. To do that uncomment the `ports` paragraph in the docker-compose.yaml file for the agent service (either taken from the [Install using docker compose](https://github.com/anodot/daria/wiki#install-using-docker-compose) section or downloaded as a part of the agent.zip archive from [Install using the shell script](https://github.com/anodot/daria/wiki#install-using-the-shell-script)). You can change the target port from 8080 to any other port if needed_
 
 ### Install using the shell script
+
+To download and install Compose standalone, run:
+```
+curl -SL https://github.com/docker/compose/releases/download/v2.7.0/docker-compose-linux-x86_64 -o /usr/local/bin/docker-compose
+```
+Apply executable permissions to the standalone binary in the target path for the installation.
+Test and execute compose commands using docker-compose
+
+If the command docker-compose fails after installation, check your path. You can also create a symbolic link to /usr/bin or any other directory in your path. For example:
+```
+ sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
+```
+
 1. Download [agent.zip](files/agent.zip)
 2. Run `unzip agent.zip`
 3. Run `./agent.sh install`

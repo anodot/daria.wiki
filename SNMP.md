@@ -58,6 +58,7 @@ Property | Required | Type | Description
 ---------|----------|------|------------
 `<name>` | yes | Object | SNMP Table name. Could be any
 `mib`    | yes | String | MIB Name. Without it is not possible to search dimensions or values by their names
+`use_indexes` | no | Array | List of table index numbers to request. If empty - whole table requested
 `values` | no  | Object | Key-value pairs of OID names and (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are `gauge` (average aggregation), `counter` (sum aggregation), `running_counter` (will calculate the difference between the last value and current value)
 `dimensions`| no  | Array | List of OIDs that will be used as dimensions.
 
@@ -71,6 +72,7 @@ Property | Required | Type | Description
     "oid_table": {
       "ifTable": {
         "mib": "IF-MIB",
+        "use_indexes": [2],
         "values": {
           "ifMtu": "counter",
           "ifSpeed": "gauge"

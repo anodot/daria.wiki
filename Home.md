@@ -19,7 +19,7 @@
 - **Pipeline** - pipelines connect sources and destinations with data processing and transformation stages.
 - **Raw pipeline** - are pipelines that pull data from a data source and save it to your local filesystem without any transformations. Desired output directory might be configured via the `LOCAL_DESTINATION_OUTPUT_DIR` environment variable in the agent docker container, by default it's `/usr/src/app/local-output`.
 
-![CLI config structure](https://github.com/anodot/daria/blob/master/docs/img/CLI_config_structure.svg)
+![CLI config structure](https://github.com/anodot/daria/blob/master/docs/img/CLI_config_structure_new.svg)
 
 #### What pipelines do:
 

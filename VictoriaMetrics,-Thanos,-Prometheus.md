@@ -70,6 +70,7 @@ Property name in config file | Required | Value type in config file | Descriptio
 `uses_schema`                | no      | Boolean                     | Whether the pipeline uses schema or not
 `transform`                  | no      | Object                      | Object containing either transformation file path or transformation configuration, see [transformations](https://github.com/anodot/daria/wiki/Transformations) page for more details
 `request_headers`            | no      | Object                      | Key-value pairs of custom headers to be used in queries
+`tag_configurations`         | no      | Object                      | Configure tags with dynamic values. Each value in these configurations is a `field`. To learn about fields visit the [fields wiki page](https://github.com/anodot/daria/wiki/Fields)
 #### Examples
 
 **Simple**:
@@ -119,6 +120,14 @@ To enable schema for PromQL metric pipelines you need to specify measurements an
     },
     "units": {
       "diff_dims": "unit"
+    },
+    "tag_configurations": {
+      "Tag_name1": {
+        "value_path": "property1"
+      },
+      "Tag_name2": {
+        "value_path": "property2"
+      }
     }
   }]
 ```

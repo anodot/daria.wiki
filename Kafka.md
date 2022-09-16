@@ -151,6 +151,8 @@ Property | Required | Value type in config file | Description
 `header_attributes` | no | Array | A list of dimensions that should be extracted from Kafka message headers
 `periodic_watermark` | no | Object | Configuration for agent to send watermarks to Anodot periodically
 `partitions` | no | Array | Take records only from a specific partition. `conf.numberOfThreads` in the source config should be equal to the number of partitions.
+`tag_configurations`         | no      | Object                      | Configure tags with dynamic values. Each value in these configurations is a `field`. To learn about fields visit the [fields wiki page](https://github.com/anodot/daria/wiki/Fields)
+
 
 #### `timestamp` object properties:
 Property | Type | Description
@@ -212,7 +214,15 @@ Property | Type | Description
         "conf.consumerGroup": "my_group"
     },
     "header_attributes": ["topic"],
-    "partitions": [0, 2, 15]
+    "partitions": [0, 2, 15],
+    "tag_configurations": {
+      "Tag_name1": {
+        "value_path": "property1"
+      },
+      "Tag_name2": {
+        "value_path": "property2"
+      }
+    }
   }
 ]
 ```

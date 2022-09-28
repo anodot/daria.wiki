@@ -83,4 +83,4 @@ Example of a JDBC pipeline configuration:
     "interval": 86400
   }
 ```
-`interval`, `timestamp`, `query` is required for any JDBC pipeline
+`interval`, `timestamp`, `query` is required for any JDBC pipeline.

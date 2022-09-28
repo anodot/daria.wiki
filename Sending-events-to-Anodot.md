@@ -1,6 +1,17 @@
 Agent supports a special type of pipeline, that can send events to Anodot. It's very similar to regular pipelines that send metrics, except that to create an event pipeline the command `agent pipeline create-events` is used.
 
-First, you need to create a source (currently only `directory` sources are supported), and then create an events pipeline using the command above.
+First, you need to create a source, and then create an events pipeline using the command above.
+
+### Supported sources:
+* `directory`
+* JDBC:
+    * `mysql`
+    * `mssql`
+    * `oracle`
+    * `postgres`
+    * `clickhouse`
+    * `databricks`
+    * `impala`
 
 ### Source configuration
 
@@ -14,6 +25,8 @@ Property       | Type    | Required | Description
 `pipeline_id`  | String  | Yes      | The pipeline id
 `pipeline_type`| String  | Yes      | Must be set to `events_pipeline`
 `mapping`      | Object  | No       | Mapping of input fields to the fields of Anodot events
+
+If you want use JDBC source, read [JDBC properties list](https://github.com/anodot/daria/wiki/MySQL,-PostgreSQL,-Clickhouse,-Oracle,-Databricks,-MSSQL,-Impala#properties-list) about specific JDBC properties.
 
 `mapping` keys:
 Key           | Description
@@ -31,7 +44,7 @@ Any key of the mapping might be omitted or the whole mapping might not be specif
 
 The **required** fields that must always be present in your source data are: `title`, `category` and `startDate`
 
-Example of a pipeline configuration:
+Example of a `directory` pipeline configuration:
 ```
 {
     "source": "csv_events_directory",
@@ -48,3 +61,26 @@ Example of a pipeline configuration:
     }
   }
 ```
+
+Example of a JDBC pipeline configuration:
+```
+  {
+    "source": "jdbc_source",
+    "pipeline_id": "jdbc_pipeline",
+    "pipeline_type": "events_pipeline",
+    "query": "SELECT * FROM events WHERE {TIMESTAMP_CONDITION}",
+    "timestamp": {
+      "type": "unix",
+      "name": "startDate"
+    },
+    "mapping": {
+      "description": "Description",
+      "properties": [
+        "status",
+        "Impact_Type"
+      ]
+    },
+    "interval": 86400
+  }
+```
+`interval`, `timestamp`, `query` is required for any JDBC pipeline

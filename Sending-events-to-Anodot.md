@@ -4,19 +4,20 @@ First, you need to create a source, and then create an events pipeline using the
 
 ### Supported sources:
 * `directory`
-* JDBC:
-    * `mysql`
-    * `mssql`
-    * `oracle`
-    * `postgres`
-    * `clickhouse`
-    * `databricks`
-    * `impala`
+* `mysql`
+* `mssql`
+* `oracle`
+* `postgres`
+* `clickhouse`
+* `databricks`
+* `impala`
 
 ### Source configuration
 
-Events directory source configuration is the same as regular directory source, check the [directory source configuration page](https://github.com/anodot/daria/wiki/Directory-(Files)#source-file-config).
-
+Event source configuration is the same as regular source.
+Check the configuration pages for:
+* [Directory source configuration page](https://github.com/anodot/daria/wiki/Directory-(Files)#source-file-config)
+* [MySQL, PostgreSQL, Clickhouse, Oracle, Databricks, MSSQL, Impala source configuration page](https://github.com/anodot/daria/wiki/MySQL,-PostgreSQL,-Clickhouse,-Oracle,-Databricks,-MSSQL,-Impala#source-file-config)
 ### Pipeline configuration
 
 Property       | Type    | Required | Description
@@ -26,7 +27,7 @@ Property       | Type    | Required | Description
 `pipeline_type`| String  | Yes      | Must be set to `events_pipeline`
 `mapping`      | Object  | No       | Mapping of input fields to the fields of Anodot events
 
-If you want use JDBC source, read [JDBC properties list](https://github.com/anodot/daria/wiki/MySQL,-PostgreSQL,-Clickhouse,-Oracle,-Databricks,-MSSQL,-Impala#properties-list) about specific JDBC properties.
+For not `directory` pipeline, check the MySQL, PostgreSQL, Clickhouse, Oracle, Databricks, MSSQL, Impala [properties list](https://github.com/anodot/daria/wiki/MySQL,-PostgreSQL,-Clickhouse,-Oracle,-Databricks,-MSSQL,-Impala#properties-list).
 
 `mapping` keys:
 Key           | Description
@@ -62,11 +63,11 @@ Example of a `directory` pipeline configuration:
   }
 ```
 
-Example of a JDBC pipeline configuration:
+Example of a `mysql`, `mssql`, `oracle`, `postgres`, `clickhouse`, `databricks`, `impala` pipeline configuration:
 ```
   {
-    "source": "jdbc_source",
-    "pipeline_id": "jdbc_pipeline",
+    "source": "mysql_source",
+    "pipeline_id": "mysql_pipeline",
     "pipeline_type": "events_pipeline",
     "query": "SELECT * FROM events WHERE {TIMESTAMP_CONDITION}",
     "timestamp": {
@@ -83,4 +84,4 @@ Example of a JDBC pipeline configuration:
     "interval": 86400
   }
 ```
-`interval`, `timestamp`, `query` is required for any JDBC pipeline.
+`interval`, `timestamp`, `query` is required for MySQL pipeline, check other [properties](https://github.com/anodot/daria/wiki/MySQL,-PostgreSQL,-Clickhouse,-Oracle,-Databricks,-MSSQL,-Impala#properties-list) for `mysql`, `mssql`, `oracle`, `postgres`, `clickhouse`, `databricks`, `impala` pipelines.

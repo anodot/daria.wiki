@@ -171,6 +171,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Transform script* | no | `transform_script` | Object | A JS script that can be used to apply any kind of transformation to the original data
 *Watermark in local timezone* | no | `watermark_in_local_timezone` | Boolean | If the watermark should be calculated based on the local timezone. This option is needed if your Anodot account timezone is not UTC, but your local timezone. Default - `false`
 *Missing Data Interval* | no | `query_missing_data_interval` | Integer | Interval (in seconds) for queries for the data points that are probably missing in previous *Query interval*. Agent will not backfill missing *Query interval* if they are loaded later after subsequent *Query interval* exist in Anodot
+*Notifications* | no | `notifications` | object | See [notifications](https://github.com/anodot/daria/wiki/Notification-configuration) page
 
 #### `Timestamp` object properties:
 Property | Type | Description

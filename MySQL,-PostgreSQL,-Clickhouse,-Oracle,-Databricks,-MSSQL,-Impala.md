@@ -164,12 +164,13 @@ Property | Required | Property name in config file | Value type in config file |
 *Values units* | no | `units` | Object | Key-value pairs (`value:unit`). The value must be from the values column, units can be any.
 *Count records?* | no | `count_records` | Bool | to include amount of records as separate metric, default `false`
 *Dimensions* | yes | `dimensions` | List of strings | Names of columns that will be used as dimensions, columns may only be strings. These fields may be missing in a record
-*Timestamp* | yes | `timestamp` | Object | Names of columns which will be used as dimensions, columns may only be strings
+*Timestamp* | yes | `timestamp` | Object | Names of columns that will be used as dimensions, columns may only be strings
 *Static dimensions* | no | `properties` | Object with key-value pairs | Dimensions with static values to pass to Anodot.
 *Tags* | no | `tags` | Object with key-value pairs | Tags
 *Use schema* | no | `use_schema` | Boolean | Should the pipeline use schema to send metrics to Anodot. Default - true
 *Transform script* | no | `transform_script` | Object | A JS script that can be used to apply any kind of transformation to the original data
 *Watermark in local timezone* | no | `watermark_in_local_timezone` | Boolean | If the watermark should be calculated based on the local timezone. This option is needed if your Anodot account timezone is not UTC, but your local timezone. Default - `false`
+*Missing Data Interval* | no | `query_missing_data_interval` | Integer | Interval (in seconds) for queries for the data points that are probably missing in previous *Query interval*. Agent will not backfill missing *Query interval* if they are loaded later after subsequent *Query interval* exist in Anodot
 
 #### `Timestamp` object properties:
 Property | Type | Description

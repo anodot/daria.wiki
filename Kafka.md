@@ -152,8 +152,8 @@ Property | Required | Value type in config file | Description
 `periodic_watermark` | no | Object | Configuration for agent to send watermarks to Anodot periodically
 `partitions` | no | Array | Take records only from a specific partition. `conf.numberOfThreads` in the source config should be equal to the number of partitions.
 `tag_configurations`         | no      | Object                      | Configure tags with dynamic values. Each value in these configurations is a `field`. To learn about fields visit the [fields wiki page](https://github.com/anodot/daria/wiki/Fields)
-
-
+`notifications` | no | Object | See [notifications](https://github.com/anodot/daria/wiki/Notification-configuration) page
+ 
 #### `timestamp` object properties:
 Property | Type | Description
 ---------|------|------------

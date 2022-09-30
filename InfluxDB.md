@@ -83,7 +83,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Interval* | no | `interval` | Integer | How often to make a query, integer, seconds. Default - 60 seconds
 *Filtering condition* | no | `filtering` | String | condition to add to the where clause (use InfluxDB query syntax)
 *Transformation* | no | `transform ` | String | See [transformations](https://github.com/anodot/daria/wiki/Transformations) page
-
+*Notifications* | No | `notifications` | object | See [notifications](https://github.com/anodot/daria/wiki/Notification-configuration) page
 
 **Advanced configs**
 

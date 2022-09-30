@@ -52,6 +52,7 @@ Property | Required |  Value type | Description
 `properties`| no | Object | Dimensions with static values to pass to Anodot. Object with key-value pairs
 `tags` | no | Object | Tags. Object with key-value pairs
 `transform` | no | Object | See [transformations](https://github.com/anodot/daria/wiki/Transformations) page
+`notifications` | No | Object | See [notifications](https://github.com/anodot/daria/wiki/Notification-configuration) page
 
 #### `oid_table` object properties:
 Property | Required | Type | Description

@@ -98,7 +98,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Timezone* | no | `timezone` | String | A timezone of a timestamp field if its type is string, e.g. Europe/London, default UTC
 *Transform script* | no | `transform_script` | Object | A python script that can be used to apply any kind of transformations to the original data
 *Tag configurations* |  no      | `tag_configurations`         | Object                      | Configure tags with dynamic values. Each value in these configurations is a `field`. To learn about fields visit the [fields wiki page](https://github.com/anodot/daria/wiki/Fields)
-*Notifications* | No | `notifications` | object | [Configurate notifications cases](https://github.com/anodot/daria/wiki/Notification-configuration)
+*Notifications* | No | `notifications` | object | See [notifications](https://github.com/anodot/daria/wiki/Notification-configuration) page
 
 #### `Value` object properties:
 Property | Type | Description

@@ -55,7 +55,7 @@ Property | Required |  Value type | Description
 `tags` | no | Object with key-value pairs | Tags
 `watermark_in_local_timezone` | no | Boolean | If the watermark should be calculated based on the local timezone. This option is needed if your Anodot account timezone is not UTC, but your local timezone. Default - `false`
 `timezone` | no | String | A timezone of a timestamp field if its type is string, e.g. Europe/London, default UTC
-
+`notifications` | no | object | See [notifications](https://github.com/anodot/daria/wiki/Notification-configuration) page
 #### `Dimensions` object properties:
 Property | Type | Description
 ---------|------|------------

@@ -55,6 +55,7 @@ Property | Type | Required | Description
 `Tags` | Object | No |
 `convert_bytes_into_bits` | Boolean | No |
 `dynamic_step` | Boolean | No | If this is set to true, the pipeline will take data with the lowest step that is available for RRD files
+ `notifications` | Object | No | See [notifications](https://github.com/anodot/daria/wiki/Notification-configuration) page
 
 #### Example
 

@@ -96,6 +96,7 @@ Property | Type | Required | Description
 `convert_bytes_into_bits` | Boolean | No | Should the pipeline convert data into bits from bytes
 `graph_ids` | List | No | Query only specified graph ids (`local_graph_id` in cacti database)
 `add_graph_name_dimension` | Bool | No | Add graph name as a dimension to metrics. Default false
+`notifications` | object | No | [Configurate notifications cases](https://github.com/anodot/daria/wiki/Notification-configuration)
 
 #### Example
 

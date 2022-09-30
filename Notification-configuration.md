@@ -24,7 +24,7 @@ Property | Type | Description
       "format": "yyyy-MM-dd HH:mm:ss.SSSSSSS"
     },
     "notifications": {
-    	"no_data" : "10h",
+    	"no_data" : "2h 30m",
     	"no_data_dvp": "12h"
     }
 }

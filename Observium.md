@@ -63,7 +63,7 @@ Property | Required | Value type in config file | Description
 `timestamp`   | yes | Object | An object describing how to extract the timestamp from data. Contains `name` and `type` fields. `name` - column name where the timestamp is stored. `type` - only `unix` is supported currently
 `properties`  | no  | Object | Dimensions with static values that will be added to all metrics
 `lookups`     | no  | Object | Configuration of [lookups](https://github.com/anodot/daria/wiki/Data-lookup)
-
+`notifications` | no | object | See [notifications](https://github.com/anodot/daria/wiki/Notification-configuration) page
 
 ### Default dimensions list
 #### Ports

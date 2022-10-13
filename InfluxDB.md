@@ -128,7 +128,7 @@ Property | Required | Property name in config file | Value type in config file |
     "tags": {"key1": ["value1"], "key2": ["value2"], "key3": ["value3"]},
     "delay": "10m",
     "interval": "300",
-    "filtering": "zone == 'GF'"
+    "filtering": "zone = 'GF'"
   }
 ]
 ```
@@ -151,7 +151,7 @@ Property | Required | Property name in config file | Value type in config file |
     "tags": {"key1": ["value1"], "key2": ["value2"], "key3": ["value3"]},
     "delay": "10m",
     "interval": "300",
-    "filtering": "zone == 'GF'"
+    "filtering": "zone = 'GF'"
   }
 ]
 ```

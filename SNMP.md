@@ -15,7 +15,7 @@ All properties are required
 #### `config` object properties:
 Property | Type | Required | Description
 ---------|------|----------| -----------
-`hosts` | Array | Yes | List of SNMP device URLs (default PORT is 161)
+`hosts` | Array | Yes | List of SNMP device URLs (default PORT is 161). The number of hosts for a single source shouldn't be more than 10 
 `read_community` | String | Yes | SNMP read community
 `query_timeout` | Integer | No | Timeout value for SNMP query
 

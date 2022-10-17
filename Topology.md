@@ -20,11 +20,11 @@ Property | Required | Value type in config file | Description
 #### Entiy config
 Property | Required | Type | Description
 ---------|----------|------|-------------
-`type` | yes | String | Type of entity. Available topology entities are: `region`, `site`, `node`, `cell`, `card`, `interface`, `link`, `service`, `application` and `logical_group`. (https://github.com/anodot/daria/wiki/Fields)
+`type` | yes | String | Type of entity. Available topology entities are: `region`, `site`, `node`, `cell`, `card`, `interface`, `link`, `service`, `application` and `logical_group`.
 `mapping` | yes | Object | Configuration of the topology entity
 
 
-Each `entity` is a `field`, to learn about fields visit the [fields wiki page]
+Each `entity` is a `field`, to learn about fields visit the [fields wiki page](https://github.com/anodot/daria/wiki/Fields)
 
 #### Pipeline configuration example
 ```

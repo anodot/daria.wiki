@@ -14,76 +14,84 @@ Property | Required | Value type in config file | Description
 `source`      | yes | String   | Source config name
 `pipeline_id` | yes | String   | Unique pipeline identifier
 `interval`    | yes | Integer  | Query data every N seconds
-`entity`      | yes | Object   | Configuration of the topology entity
+`entity`      | yes | Array    | Configuration of the topology entity
 `lookups`     | no | Object    | Configuration of [lookups](https://github.com/anodot/daria/wiki/Data-lookup)
 
-`entity` - is an object, where a key is a topology entity type and a value is entity configuration. Available topology entities are: `region`, `site`, `node`, `cell`, `card`, `interface`, `link`, `service`, `application` and `logical_group`.
+#### Entiy config
+Property | Required | Type | Description
+---------|----------|------|-------------
+`type` | yes | String | Type of entity. Available topology entities are: `region`, `site`, `node`, `cell`, `card`, `interface`, `link`, `service`, `application` and `logical_group`. (https://github.com/anodot/daria/wiki/Fields)
+`mapping` | yes | Object | Configuration of the topology entity
 
-Each `entity` is a `field`, to learn about fields visit the [fields wiki page](https://github.com/anodot/daria/wiki/Fields)
+
+Each `entity` is a `field`, to learn about fields visit the [fields wiki page]
 
 #### Pipeline configuration example
 ```
 [
-{
+  {
     "source": "topology_site_source",
     "pipeline_id": "topology_site",
     "interval": 300,
-    "entity": {
-      "site": {
-        "id": {
-          "type": "variable",
-          "value_path": "attributes.name"
-        },
-        "parentRegionId": {
-          "type": "variable",
-          "value_path": "attributes.name",
-          "transformations": [
-            {
-              "type": "function",
-              "name": "substring",
-              "args": [
-                0,
-                2
-              ]
-            },
-            {
-              "type": "lookup",
-              "name": "region",
-              "key": "Short Name",
-              "value": "Full Name"
-            }
-          ]
-        },
-        "name": {
-          "type": "variable",
-          "value_path": "attributes.name"
-        },
-        "type": {
-          "type": "constant",
-          "value": "Mobile RAN"
-        },
-        "domain": {
-          "type": "constant",
-          "value": "RAN"
-        },
-        "latitude": {
-          "type": "variable",
-          "value_path": "attributes.p_lat"
-        },
-        "longitude": {
-          "type": "variable",
-          "value_path": "attributes.p_lon"
-        },
-        "address": {
-          "type": "variable",
-          "value_path": [
-            "attributes.street",
-            "attributes.house"
-          ],
-          "concat_by": ", "
+    "entity": [
+      {
+        "type": "site",
+        "mapping": {
+          "id": {
+            "type": "variable",
+            "value_path": "attributes.name"
+          },
+          "parentRegionId": {
+            "type": "variable",
+            "value_path": "attributes.name",
+            "transformations": [
+              {
+                "type": "function",
+                "name": "substring",
+                "args": [
+                  2,
+                  0
+                ]
+              },
+              {
+                "type": "lookup",
+                "name": "region",
+                "key": "Short Name",
+                "value": "Full Name"
+              }
+            ]
+          },
+          "name": {
+            "type": "variable",
+            "value_path": "attributes.name"
+          },
+          "type": {
+            "type": "constant",
+            "value": "Mobile RAN"
+          },
+          "domain": {
+            "type": "constant",
+            "value": "RAN"
+          },
+          "latitude": {
+            "type": "variable",
+            "value_path": "attributes.p_lat"
+          },
+          "longitude": {
+            "type": "variable",
+            "value_path": "attributes.p_lon"
+          },
+          "address": {
+            "type": "variable",
+            "value_path": [
+              "attributes.street",
+              "attributes.house"
+            ],
+            "concat_by": ", "
+          }
         }
       }
-    },
+    ],
     "lookups": {
       "region": {
         "type": "file",

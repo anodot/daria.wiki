@@ -10,6 +10,7 @@
 * [Troubleshooting](#troubleshooting)
 * [Frequently asked questions](#frequently-asked-questions)
 
+
 ## Main concepts
 ### Agent structure
 ![agent structure](https://github.com/anodot/daria/blob/master/docs/img/system_description.svg)
@@ -78,7 +79,7 @@ If the command docker-compose fails after installation, check your path. You can
  sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
 ```
 
-1. Download [agent.zip](files/agent.zip)
+1. Download [agent.zip](https://github.com/anodot/daria/files/9888439/agent.zip)
 2. Run `unzip agent.zip`
 3. Run `./agent.sh install`
 

@@ -24,6 +24,10 @@
     * [Destination logs](#11-destination-logs)
     * [Update pipeline](#12-update-pipeline)
     * [Force delete pipeline](#13-force-delete-pipeline)
+* [Backup](#backup)
+* [Restore](#restore)
+    * [Restore Database](#1-restore-database)
+    * [Restore StreamSets](#2-restore-streamsets)
 
 
 ## Destination
@@ -263,3 +267,28 @@ Delete everything about pipeline if safe delete failed
 agent pipeline force-delete PIPELINE_ID
 ```
 **Arguments**: `PIPELINE_ID ` - pipeline id, required argument
+
+
+## Backup
+Backing up Agent's database into a single dump file
+
+```
+agent backup
+```
+
+## Restore
+### 1. Restore database
+Restores Agent's Database from the dump file. Just 
+
+```
+agent restore database FILE_NAME
+```
+**Arguments**: `FILE_NAME ` - absolute path to the database dump file
+
+
+### 2. Restore StreamSets
+Recreates or updates existing pipelines, their offsets and statuses using database info. If StreamSets instance related to the pipeline is not available, the pipeline will not be restored
+
+```
+agent restore streamsets
+```

@@ -283,7 +283,7 @@ Restores Agent's Database from the dump file. Just
 ```
 agent restore database FILE_NAME
 ```
-**Arguments**: `FILE_NAME ` - absolute path to the database dump file
+**Arguments**: `FILE_NAME` - absolute path to the database dump file
 
 
 ### 2. Restore StreamSets

@@ -1,5 +1,3 @@
-# Backup and Restore
-
 ## Docker
 These series of steps describes how to back up data from one Docker container and restore on the other
 

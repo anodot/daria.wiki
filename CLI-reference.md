@@ -294,4 +294,4 @@ Recreates or updates existing pipelines, their offsets and statuses using databa
 agent restore streamsets
 ```
 
-### For a more detailed description with examples see [Backup and Restore detailed](wiki/Backup-and-Restore-detailed)
+### For a more detailed description with examples see [[Backup-and-Restore-detailed]]

@@ -31,7 +31,7 @@ If StreamSets instance related to the pipeline is not available, the pipeline wi
 
 ```bash
 # Copy the dump file to a new container
-$ docker cp agent.dump anodot-agent:/usr/src/app/
+$ docker cp agent.dump anodot-agent-new:/usr/src/app/
 
 # Connect to the container
 $ docker exec -it anodot-agent-new bash

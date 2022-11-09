@@ -276,6 +276,7 @@ Backing up Agent's database into a single dump file
 agent backup
 ```
 
+
 ## Restore
 ### 1. Restore database
 Restores Agent's Database from the dump file. Just 
@@ -292,3 +293,5 @@ Recreates or updates existing pipelines, their offsets and statuses using databa
 ```
 agent restore streamsets
 ```
+
+### For a more detailed description with examples see [Backup and Restore detailed](#Backup-and-Restore-detailed)

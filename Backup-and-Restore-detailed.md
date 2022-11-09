@@ -48,17 +48,17 @@ Database `agent` successfully restored
 $ agent restore streamsets --use-available
 2022-11-09 12:50:52,983 - INFO - Get pipelines
 2022-11-09 12:50:52,989 - INFO - Get pipelines
-Creating pipeline `test_jdbc_mysql_tag`
-2022-11-09 12:50:53,111 - INFO - Create pipeline `test_jdbc_mysql_tag` in `http://dc2:18630`
-2022-11-09 12:50:53,171 - INFO - Get pipeline `test_jdbc_mysql_tag`
-2022-11-09 12:50:53,209 - INFO - Update pipeline `test_jdbc_mysql_tag` in `http://dc2:18630`
-2022-11-09 12:50:53,261 - INFO - Get pipeline status `test_jdbc_mysql_tag`
+Creating pipeline `pipeline_1`
+2022-11-09 12:50:53,111 - INFO - Create pipeline `pipeline_1` in `http://dc2:18630`
+2022-11-09 12:50:53,171 - INFO - Get pipeline `pipeline_1`
+2022-11-09 12:50:53,209 - INFO - Update pipeline `pipeline_1` in `http://dc2:18630`
+2022-11-09 12:50:53,261 - INFO - Get pipeline status `pipeline_1`
 Success
-Creating pipeline `test_jdbc_file_full_mysql`
-2022-11-09 12:50:53,323 - INFO - Create pipeline `test_jdbc_file_full_mysql` in `http://dc2:18630`
-2022-11-09 12:50:53,394 - INFO - Get pipeline `test_jdbc_file_full_mysql`
-2022-11-09 12:50:53,433 - INFO - Update pipeline `test_jdbc_file_full_mysql` in `http://dc2:18630`
-2022-11-09 12:50:53,482 - INFO - Get pipeline status `test_jdbc_file_full_mysql`
+Creating pipeline `pipeline_2`
+2022-11-09 12:50:53,323 - INFO - Create pipeline `pipeline_2` in `http://dc2:18630`
+2022-11-09 12:50:53,394 - INFO - Get pipeline `pipeline_2`
+2022-11-09 12:50:53,433 - INFO - Update pipeline `pipeline_2` in `http://dc2:18630`
+2022-11-09 12:50:53,482 - INFO - Get pipeline status `pipeline_2`
 Success
 StreamSets pipelines successfully restored
 ```

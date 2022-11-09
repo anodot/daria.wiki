@@ -43,7 +43,8 @@ $ agent restore database /usr/src/app/agent.dump
 Are you sure you want to restore `agent` database from the dump? All current data in the database will be overwritten [y/N]: y
 Database `agent` successfully restored
 
-# Restore StreamSets. Because pipelines are moving to other StreamSets instances, _--use-available_ is recommended
+# Restore StreamSets 
+# Because pipelines are moving to other StreamSets instances, _--use-available_ is recommended
 # You will an output for each pipeline restoring process, to which StreamSets instance it is assigned
 $ agent restore streamsets --use-available
 2022-11-09 12:50:52,983 - INFO - Get pipelines

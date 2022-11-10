@@ -61,3 +61,9 @@ Creating pipeline `pipeline_2`
 Success
 StreamSets pipelines successfully restored
 ```
+
+### 4. Verify pipeline statuses
+```
+agent pipeline list
+```
+Check there are no error statuses and that all required pipelines are running

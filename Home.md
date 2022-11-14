@@ -31,21 +31,41 @@
 
 
 ## Available integrations
-- Cacti - `cacti`
-- Clickhouse - `clickhouse`
-- Directory (Files) - `directory`
-- Elasticsearch - `elastic`
-- InfluxDB - `influx`
-- Kafka - `kafka`
-- MongoDB - `mongo`
-- MySQL - `mysql`
-- PostgreSQL - `postgres`
-- Sage - `sage`
-- Solarwinds - `solarwinds`
-- Splunk - `splunk`
-- VictoriaMetrics - `victoria`
-- Coralogix - `coralogix`
-- Zabbix - `zabbix`
+For more details regarding each integration, please go to the dedicated page for that integration.
+
+Monitoring Apps and tools:
+- Cacti
+- Observium
+- PRTG
+- Prometheus
+- Splunk
+- Solarwinds
+- VictoriaMetrics, Thanos, Prometheus
+- Zabbix
+
+Pub/Sub:
+- Kafka
+
+Files & Logs:
+- Coralogix
+- Directory (Files)
+- Elasticsearch
+- RRD
+
+Databases:
+- Clickhouse
+- Databricks
+- Impala
+- InfluxDB
+- MongoDB
+- MSSQL
+- MySQL
+- Oracle
+- PostgreSQL
+
+Other:
+- Sage
+- SNMP
 
 ## Required machine resources
 Required resources depend really on amount of data you want to stream. In general, agent can process ~1000 eps per 1,5 vCPU. 

@@ -39,8 +39,8 @@ Property | Type | Required | Description
 `conf.topicList` | Array | Yes | Topic list
 `conf.numberOfThreads` | Integer | No | Number of threads 
 `conf.kafkaAutoOffsetReset` | String | No | When to pull data from. Valid values are: `LATAEST` - from now, 'EARLIEST' - from the begining
-`conf.maxBatchSize` | Integer | No | how many records to send to further pipeline stages
-`conf.maxWaitTime` | Integer | No | how many time to wait until batch will reach it's size (ms)
+`conf.maxBatchSize` | Integer | No | number of records to send to further pipeline stages
+`conf.maxWaitTime` | Integer | No | time to wait until batch will reach its size (ms)
 `conf.kafkaOptions` | Array of objects | No | Array of configs
 `version` | String | no | Kafka version. Allowed values: `0.10`, `0.11`, `2.0+`. Default - `2.0+`
 `conf.dataFormat` | String | no | Allowed values: `JSON`, `DELIMITED`, `AVRO`. Default - `JSON`

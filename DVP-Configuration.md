@@ -4,7 +4,7 @@ Defines the way missing data points will be completed in the Anodot schema
 #### Supported Integrations
 If needed the DVP configuration object could be added to Pipeline configuration:
 
-Clickhouse, File\Directory, Impala, Microsoft SQL, MongoDB, MySQL, Oracle, PostgreSQL, PromQL, Sage, Victoriametrics    
+Clickhouse, File\Directory, Impala, Microsoft SQL, MongoDB, MySQL, Oracle, PostgreSQL, PromQL, Sage, Victoriametrics, Kafka
 
 
 #### Properties list

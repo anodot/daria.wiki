@@ -185,7 +185,7 @@ Property | Type | Description
 Property | Type | Description
 ---------|------|------------
 `bucket_size` | String | The bucket of what size you want to close after sending data. Possible values: _1m_, _5m_, _1h_, _1d_. For example, data is loaded into Kafka once per day, then if you set `bucket_size` to `1d`, after the data has been sent by the pipeline, today's bucket will be closed and Anodot will expect the next data point to arrive tomorrow.
-`delay` | Integer | How long to wait after the last data point was sent before sending the watermark. Delay must be less than Kafka data arrival interval. The value is in *seconds*
+`delay` | Integer | Time to wait in *seconds* after the `bucket_size` was reached. Example: Using bucket_size `5m` and delay of 90 seconds, the watermark for the 11:05 bucket, which holds data from 11:05:00 - 11:09:59 will be sent at 11:11:30. 90 seconds after the bucket close time.
 
 #### Example
 
@@ -232,6 +232,6 @@ Property | Type | Description
 
 
 ### Periodic watermarks
-When using metrics 3.0 and Anodot schema, Kafka pipelines don't send watermarks on data arrival as other pipelines do which might cause delays for data to appear in Anodot. If you know that data arrives in Kafka by schedule, you can configure pipelines to send watermarks periodically. It is possible to add this configuration only via file, not via CLI. To do it, add the `periodic_watermark` object to the pipeline configuration, you can find its description [here](https://github.com/anodot/daria/wiki/Kafka#periodic_watermark-object-properties).
+When using metrics 3.0 and Anodot schema, Kafka pipelines do not send watermarks on data arrival. You should configure pipelines to send watermarks periodically. It is possible to add this configuration only via file, not via CLI. To do it, add the `periodic_watermark` object to the pipeline configuration, you can find its description [here](https://github.com/anodot/daria/wiki/Kafka#periodic_watermark-object-properties).
 
-Agent application contains a script that runs every minute and checks if a watermark needs to be sent for any pipeline. Depending on the `bucket_size` from the `periodic_watermark` configuration and the last data timestamp from the Kafka pipeline, the script will calculate the next bucket start and send it to Anodot, thus the current bucket will be closed and no new metrics can be sent with timestamp less than the next bucket start.
+The Agent application contains a script that runs every minute and checks if a watermark needs to be sent for any pipeline. Depending on the `bucket_size` from the `periodic_watermark` configuration. The script will calculate the next bucket start and send it to Anodot, thus the current bucket will be closed and no new metrics can be sent with timestamp less than the next bucket start.

@@ -143,6 +143,28 @@ After importing certificates you need to specify the truststore location in your
 ```
 
 
+### New pipelines (version >=3.49.1)
+
+### Source file config
+
+Property | Type | Description
+---------|------|------------
+`type` | String | Specify source type: `elastic`
+`name` | String | Unique source name - also the config file name
+`config` | Object | Source configuration
+
+All properties are required
+
+#### `config` object properties:
+Property | Type | Required | Description
+---------|------|----------| -----------
+conf.httpUris|String| yes      | URL to fetch data from, e.g. `http://victoriametrics:8428`
+conf.index | String | yes | ElasticSearch index
+username | String | no     | username
+password | String | no     | password
+verify_ssl | Boolean | no  | whether to verify SSL certificate when connecting via HTTPS, default: `true`
+query_timeout | Integer | no | Query timeout in seconds, 15 by default
+
 ### Elasticsearch Query
 Define the query that the origin uses to return data from Elasticsearch. You can define any valid Elasticsearch query. 
 *Important note:* aggregations are not supported 
@@ -158,6 +180,15 @@ Example of the query:
 {
   "sort": [{"timestamp": {"order": "asc"}}],
   "query": {"range": {"timestamp": {"gt": ${OFFSET}}}}
+}
+```
+
+#### New pipelines (version >=3.49.1)
+You need to add a timestamp condition to your query, it should look like this
+```json
+{
+  "sort": [{"timestamp": {"order": "asc"}}],
+  "query": {"range": {"timestamp": {"gt": "$OFFSET", "lte": "$OFFSET+$INTERVAL"}}}
 }
 ```
 

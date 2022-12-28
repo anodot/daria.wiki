@@ -79,4 +79,4 @@ configBean.maxBatchWaitTime | String | no | how many time to wait until batch wi
 ]
 ```
 ### Pipeline config
-[Pipeline config](https://github.com/anodot/daria/wiki/Pipeline-configuration-(Elasticsearch,-MongoDb,-Splunk))
+[Pipeline config](https://github.com/anodot/daria/wiki/Pipeline-configuration-(MongoDb,-Splunk))

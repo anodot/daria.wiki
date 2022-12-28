@@ -6,26 +6,6 @@
 * [Pipeline config](#pipeline-config)
 
 
-### Source config
-- *Cluster HTTP URIs* - specify multiple URLs separated with coma
-- *Index* - Optional index to define the scope of the query. Enter an index name or a pattern
-- *Offset field* - must be of Elasticsearch type Date 
-- *Initial offset* - Offset value to use when the pipeline starts. Elasticsearch date math expression
-- *Query interval (seconds)* - Amount of time that the origin waits between queries
-
-#### Example
-```
-Choose source (influx, kafka, mongo, mysql, postgres, elastic): elastic
-Enter a unique name for this source config: es
-Cluster HTTP URIs: http://es:9200
-Connecting to the source. Check again after 2 seconds...
-Successfully connected to the source
-Index []: test
-Offset field [timestamp]: 
-Initial offset [now-3d/d]: 
-Query interval (seconds) [1]: 
-```
-
 ### Source file config
 Property | Type | Description
 ---------|------|------------
@@ -194,6 +174,75 @@ You need to add a timestamp condition to your query, it should look like this
 
 When you run the pipeline, the query returns all documents that have a timestamp field with a value greater than three days before the current time. The query sorts the results by timestamp.
 
+### Pipeline File config
 
-### Pipeline config
-[Pipeline config](https://github.com/anodot/daria/wiki/Pipeline-configuration-(Elasticsearch,-MongoDb,-Splunk))
+#### Properties list
+Property | Required | Property name in config file | Value type in config file | Description
+---------|----------|------------------------------|---------------------------|------------
+*Source* | yes | source | String | Source config name
+*Pipeline ID* | yes | `pipeline_id` | String | Unique pipeline identifier (use human-readable name so you could easily use it further)
+*Query file path* | Yes | `query_file` | String | Path to the file with a search query
+*Static what* | no | `static_what` | bool | If measurement_name is static
+*Count records?* | no | `count_records` | bool | to include the number of records as separate metric, default false
+*Measurement name* | no | `count_records_measurement_name` | String | `what` property for counting records
+*Value columns with target types* | yes | `values` | Object | Key-value pairs (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are gauge (average aggregation), counter (sum aggregation). If what property is not static - instead of an actual target type specify a property name where the target type is stored
+*Measurement properties names* | yes | `measurement_names` | Object | Key-value pairs (`property:name`). If what property is not static - instead of an actual what value specify a property name where it is stored.
+*Dimensions* | yes | `dimensions` | Array | Dimensions object
+*Timestamp* | yes | `timestamp` | Object | Timestamp object
+*Additional properties* | no | `properties` | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
+*Timezone* | no | `timezone` | String | A timezone of a timestamp field if its type is string, e.g. Europe/London, default UTC
+*days_to_backfill*          | yes     | Integer                   | Collect data starting N days ago
+*interval*                  | yes     | Integer                   | Query data every N seconds
+*delay*                  | no      | Integer                   | Collect data with a specified delay, e.g. the pipeline will retrieve data until `now -(minus) delay`, it will not fetch the latest data immediately, unit - minutes
+
+#### `Timestamp` object properties:
+Property | Type | Description
+---------|------|------------
+`type` | String | `string`, `unix` or `unix_ms`
+`name` | String | Property name
+`format` | String | Specify format if timestamp type is string
+
+Required properties are `type` and `name`
+
+All properties are required
+
+#### Example
+
+```json
+{
+    "source": "test_elastic",
+    "query_file": "/path/to/file",
+    "pipeline_id": "test",
+    "count_records_measurement_name": "clicks",
+    "count_records": true,
+    "days_to_backfill": 10,
+    "interval": 300,
+    "delay": 1,
+    "values": {"amount": "gauge"},
+    "measurement_names": {"amount": "name"},
+    "dimensions": ["Exchange", "optional_dim"],
+    "timestamp": {
+      "type": "string",
+      "name": "timestamp_string",
+      "format": "M/d/yyyy H:mm:ss"
+    },
+    "properties": {"key1": "value1", "key2": "value2", "key3": "value3"},
+    "tags": {"key1": "value1", "key2": "value2", "key3": "value3"}
+}
+```
+
+If your JSON data has nested structure you can specify path to required field with `/` sign. For example:
+
+```json
+
+    {
+      "amount": 100,
+      "transaction": {
+        "type": "SALE",
+        "status": "SUCCESS"
+      }
+    }
+```
+
+To specify these fields in pipeline config you can type `transaction/type` and `transaction/status`
+

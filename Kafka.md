@@ -77,7 +77,7 @@ All properties are required
     "conf.kafkaAutoOffsetReset": "LATEST",
     "conf.maxBatchSize": 1000,
     "conf.maxWaitTime": 1000,
-    "conf.kafkaOptions": [{"key": "security.protocol", "value": "SASL_PLAINTEXT"}, {"key": "sasl.mechanism", "value": "PLAIN"}],
+    "conf.kafkaOptions": [{"key": "security.protocol", "value": "SASL_PLAINTEXT"}, {"key": "sasl.mechanism", "value": "PLAIN"}, {"key": "sasl.jaas.config", "value": "org.apache.kafka.common.security.plain.PlainLoginModule required username='user' password='pass123'"}],
     "version": "0.10",
     "conf.dataFormat": "DELIMITED",
     "csv_mapping": {"0": "time", "1": "dim1", "2": "val"}

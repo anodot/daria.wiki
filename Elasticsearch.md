@@ -67,6 +67,7 @@ Example:
   }
 ]
 ```
+Additionally, the username and password keys can be used for basic authentication, but they can only be used if the pipeline has enabled schema. 
 
 ### Using self-signed SSL certificates
 There is no option to disable SSL verification, so if your certificate is self-signed you need to import it to the truststore. To do so follow these steps:
@@ -187,7 +188,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Measurement name* | no | `count_records_measurement_name` | String | `what` property for counting records
 *Value columns with target types* | yes | `values` | Object | Key-value pairs (`target_type`). A target type represents how samples of the same metric are aggregated in Anodot. Valid values are gauge (average aggregation), counter (sum aggregation). If what property is not static - instead of an actual target type specify a property name where the target type is stored
 *Measurement properties names* | yes | `measurement_names` | Object | Key-value pairs (`property:name`). If what property is not static - instead of an actual what value specify a property name where it is stored.
-*Dimensions* | yes | `dimensions` | Array | Dimensions object
+*Dimensions* | yes | `dimensions` | Array | Dimensions object. Format `_source/<dimention-name>`
 *Timestamp* | yes | `timestamp` | Object | Timestamp object
 *Additional properties* | no | `properties` | Object with key-value pairs | Additional properties with static values to pass to Anodot as dimensions.
 *Timezone* | no | `timezone` | String | A timezone of a timestamp field if its type is string, e.g. Europe/London, default UTC
@@ -220,7 +221,10 @@ All properties are required
     "delay": 1,
     "values": {"amount": "gauge"},
     "measurement_names": {"amount": "name"},
-    "dimensions": ["Exchange", "optional_dim"],
+    "dimensions": [
+        "_source/Exchange",
+        "_source/optional_dim"
+    ],
     "timestamp": {
       "type": "string",
       "name": "timestamp_string",

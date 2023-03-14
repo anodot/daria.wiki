@@ -220,7 +220,8 @@ Required properties are `type` and `name`
     "delay": 1,
     "values": {
         "amount": "gauge"
-        "some/path/to/amount": "gauge"},
+        "some/path/to/amount": "gauge"
+    },
     "measurement_names": {"amount": "name"},
     "dimensions": [
         "_source/Exchange",

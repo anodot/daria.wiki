@@ -219,7 +219,7 @@ Required properties are `type` and `name`
     "interval": 300,
     "delay": 1,
     "values": {
-        "amount": "gauge"
+        "amount": "gauge",
         "some/path/to/amount": "gauge"
     },
     "measurement_names": {"amount": "name"},

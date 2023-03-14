@@ -205,7 +205,6 @@ Property | Type | Description
 
 Required properties are `type` and `name`
 
-All properties are required
 
 #### Example
 
@@ -219,7 +218,9 @@ All properties are required
     "days_to_backfill": 10,
     "interval": 300,
     "delay": 1,
-    "values": {"amount": "gauge"},
+    "values": {
+        "amount": "gauge"
+        "some/path/to/amount": "gauge"},
     "measurement_names": {"amount": "name"},
     "dimensions": [
         "_source/Exchange",
@@ -235,7 +236,7 @@ All properties are required
 }
 ```
 
-If your JSON data has nested structure you can specify path to required field with `/` sign. For example:
+WARNING: Elastic search usually returns JSON data with nested fields, so you need specify path to required field with `/` sign. For example:
 
 ```json
 

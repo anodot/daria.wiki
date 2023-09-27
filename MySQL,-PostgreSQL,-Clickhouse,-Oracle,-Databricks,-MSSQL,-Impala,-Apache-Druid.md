@@ -3,38 +3,10 @@
 * [Raw pipeline file config](#raw-pipeline-file-config)
 * [Transformation scripts and dynamic tags](#transformation-scripts-and-dynamic-tags)
 
-Supported versions: MySQL 5.7+, MySQL 8.0+, PostgreSQL 9.4+, Clickhouse, Oracle 12+, Impala 1.4.0+ 
+Supported versions: MySQL 5.7+, MySQL 8.0+, PostgreSQL 9.4+, Clickhouse, Oracle 12+, Impala 1.4.0+, Apache Druid 27+
 
 ### System requirements
 4 CPU and 2.5 Gb RAM for 2000 records per second. Minimum RAM required: 4GB
-
-### Source CLI config
-
-* *Connection string* - format: `mysql://user@host:port/database`, `postgresql://user@host:port/database`, `clickhouse://clickhouse:8123/database`, `impala://host:port/database`
-* *Username*
-* *Password*
-
-#### Example:
-- no password
-```
-> agent source create
-Choose source (influx, kafka, mongo, mysql): mysql
-Enter a unique name for this source config: mysql_source
-Connection string: mysql://root@mysql:3306/test
-Username []: 
-Password []:
-Source config created
-```
-- use password (**do not specify the username in the connection string**)
-```
-> agent source create
-Choose source (influx, kafka, mongo, mysql): mysql
-Enter a unique name for this source config: mysql_source
-Connection string: mysql://mysql:3306/test
-Username []: root
-Password []: password
-Source config created
-```
 
 ### Source file config
 
@@ -124,6 +96,19 @@ Property | Type | Description
     "config": {
       "connection_string": "spark://host:443/schema;transportMode=http;ssl=1;httpPath=sql/protocolv1/o/111/1128-32423;AuthMech=3;UID=token;PWD=token",
       "hikariConfigBean.autoCommit": true
+    }
+  }
+]
+```
+
+#### Druid example:
+```json
+[
+  {
+    "type": "databricks",
+    "name": "test_bricks",
+    "config": {
+      "connection_string": "avatica:remote:url=http://router:8888/druid/v2/sql/avatica/"
     }
   }
 ]

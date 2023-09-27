@@ -30,7 +30,7 @@
         * [Use cases](https://github.com/anodot/daria/wiki/Kafka:-use-cases)
         * [Troubleshooting](https://github.com/anodot/daria/wiki/Kafka:-troubleshooting)
     * [MongoDB](https://github.com/anodot/daria/wiki/MongoDB)
-    * [MySQL, PostgreSQL, Clickhouse, Oracle, Databricks, MSSQL, Impala](https://github.com/anodot/daria/wiki/MySQL,-PostgreSQL,-Clickhouse,-Oracle,-Databricks,-MSSQL,-Impala)
+    * [MySQL, PostgreSQL, Clickhouse, Oracle, Databricks, MSSQL, Impala, Apache Druid](https://github.com/anodot/daria/wiki/MySQL,-PostgreSQL,-Clickhouse,-Oracle,-Databricks,-MSSQL,-Impala,-Apache-Druid)
     * [Observium](https://github.com/anodot/daria/wiki/Observium)
     * [PRTG](https://github.com/anodot/daria/wiki/PRTG)
     * [RRD](https://github.com/anodot/daria/wiki/RRD)

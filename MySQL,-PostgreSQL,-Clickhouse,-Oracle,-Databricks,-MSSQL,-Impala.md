@@ -1,6 +1,4 @@
-* [Source CLI config](#source-cli-config)
 * [Source file config](#source-file-config)
-* [Pipeline CLI config](#pipeline-cli-config)
 * [Pipeline file config](#pipeline-file-config)
 * [Raw pipeline file config](#raw-pipeline-file-config)
 * [Transformation scripts and dynamic tags](#transformation-scripts-and-dynamic-tags)
@@ -162,7 +160,8 @@ Property | Required | Property name in config file | Value type in config file |
 *Delay*             | no  | `delay`                | Integer                   | Seconds, Collect data with a specified delay, e.g. the pipeline will retrieve data until `now -(minus) delay`, it will not fetch the latest data immediately
 *Values* | yes | `values` | object | Key-value pairs. A target type represents how samples of the same metric are aggregated in Anodot. Valid values are: `gauge` (average aggregation), `counter` (sum aggregation). If the `what` property is not static - instead of an actual target type specify a property name where the target type is stored
 *Values units* | no | `units` | Object | Key-value pairs (`value:unit`). The value must be from the values column, units can be any.
-*Count records?* | no | `count_records` | Bool | to include amount of records as separate metric, default `false`
+*Count records?* | no | `count_records` | Bool | to include the number of records as a separate metric, default `false`
+*Records counter measurement name* | no | `count_records_measurement_name` | String | `what` property for counting records
 *Dimensions* | yes | `dimensions` | List of strings | Names of columns that will be used as dimensions, columns may only be strings. These fields may be missing in a record
 *Timestamp* | yes | `timestamp` | Object | Names of columns that will be used as dimensions, columns may only be strings
 *Static dimensions* | no | `properties` | Object with key-value pairs | Dimensions with static values to pass to Anodot.

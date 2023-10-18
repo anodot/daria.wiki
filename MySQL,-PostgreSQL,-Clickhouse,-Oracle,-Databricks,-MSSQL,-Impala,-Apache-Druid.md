@@ -105,8 +105,8 @@ Property | Type | Description
 ```json
 [
   {
-    "type": "databricks",
-    "name": "test_bricks",
+    "type": "druid",
+    "name": "test_druid",
     "config": {
       "connection_string": "avatica:remote:url=http://router:8888/druid/v2/sql/avatica/"
     }

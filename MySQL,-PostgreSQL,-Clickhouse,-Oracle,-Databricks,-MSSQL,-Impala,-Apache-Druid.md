@@ -158,10 +158,11 @@ Property | Required | Property name in config file | Value type in config file |
 *Notifications* | no | `notifications` | object | See [notifications](https://github.com/anodot/daria/wiki/Notification-configuration) page
 
 #### `Timestamp` object properties:
-Property | Type | Description
----------|------|------------
-`type` | String | `string`, `unix` or `unix_ms`
-`name` | String | Property name
+Property | Required | Type | Description
+---------|----------|------|------------
+`type` | Yes | String | `string`, `datetime`, `unix` or `unix_ms`
+`name` | Yes | String | Property name
+`alias` | No | String | if aggregation function is used in the timestamp - specify alias for the field to retrieve the value
 
 All properties are required
 

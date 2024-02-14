@@ -11,7 +11,7 @@ helm repo add bitnami https://charts.bitnami.com/bitnami
 - Create values file 
 ```yaml
 image:
-  tag: "10.12.0"
+  tag: "15.6.0"
 
 auth:
   postgresPassword: postgres
@@ -34,7 +34,7 @@ helm install -f postgres-values.yaml agent-db bitnami/postgresql --version 11.6.
 persistence:
   enabled: true
 streamsets:
-  tag: 3.43.0
+  tag: 3.53.1
   env:
     SDC_JAVA_OPTS: "-Xmx6096m -Xms6096m -server"
   resources:
@@ -65,7 +65,7 @@ helm install -f streamsets-values.yaml streamsets anodot/streamsets
 - Create values file. Change tag value to the latest agent release version 
 ```yaml
 image:
-  tag: 3.43.0
+  tag: 3.53.1
 env:
 - name: AGENT_DB_HOST
   value: "agent-db-postgresql"

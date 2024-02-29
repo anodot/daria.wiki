@@ -1,5 +1,3 @@
-**Supported helm version**: helm2
-
 1. Install PostgreSQL database
 
 - Add helm repo 

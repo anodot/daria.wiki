@@ -78,6 +78,14 @@ env:
 - name: LISTEN_PORT
   value: '8080'
 
+resources:
+  limits:
+    cpu: 1
+    memory: 2Gi
+  requests:
+    cpu: 1
+    memory: 2Gi
+
 ```
 - Install release 
 ```

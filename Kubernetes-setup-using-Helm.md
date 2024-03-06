@@ -1,4 +1,4 @@
-1. Install PostgreSQL database
+### 1. Install PostgreSQL database
 
 - Add helm repo 
   
@@ -26,7 +26,7 @@ primary:
 helm install -f postgres-values.yaml agent-db bitnami/postgresql --version 11.6.17
 ```
 
-2. Install StreamSets engine
+### 2. Install StreamSets engine
 - Create values file. Change tag value to the latest agent release version
 ```yaml
 persistence:
@@ -58,7 +58,7 @@ helm repo add anodot https://anodot.github.io/helm-charts
 helm install -f streamsets-values.yaml streamsets anodot/streamsets
 ```
 
-3. Install the agent
+### 3. Install the agent
 
 - Create values file. Change tag value to the latest agent release version 
 ```yaml
@@ -90,7 +90,7 @@ resources:
 helm install -f agent-values.yaml anodot-agent anodot/anodot-agent
 ```
 
-4. Access agent CLI:
+### 4. Access agent CLI:
 ```
 POD=$(kubectl get pod -l app.kubernetes.io/name=anodot-agent -o jsonpath="{.items[].metadata.name}")
 kubectl exec -ti $POD -- bash

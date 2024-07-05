@@ -1,10 +1,24 @@
+To use this integration a custom build agent image must be used
+
+### How to build the image
+1. Clone the agent repository
+2. Download Actian Runtime client from their [website](https://esd.actian.com/product/Actian_Data_Platform/Client_Runtime). Choose **Linux x86 64-bit INGBUILD** distribution
+3. Unpack the archive and put it's content to `agent/actian_config/actian-client`
+4. Build an image and run the agent with docker compose
+    ```
+    docker compose -f agent/actian_config/docker-compose.yml up -d
+    ```
+   
+### System requirements
+4 CPU and 2.5 Gb RAM for 2000 records per second. Minimum RAM required: 4GB
+
+
+## Agent config
+
 * [Source file config](#source-file-config)
 * [Pipeline file config](#pipeline-file-config)
 * [Raw pipeline file config](#raw-pipeline-file-config)
 * [Transformation scripts and dynamic tags](#transformation-scripts-and-dynamic-tags)
-
-### System requirements
-4 CPU and 2.5 Gb RAM for 2000 records per second. Minimum RAM required: 4GB
 
 ### Source file config
 

@@ -57,6 +57,19 @@ Property | Type | Description
 }
 ```
 
+#### PostgreSQL example
+```json
+[
+  {
+    "type": "postgres",
+    "name": "test_postgres_1",
+    "config": {
+      "connection_string": "postgresql://user:password@host:5432/dbname"
+    }
+  }
+]
+```
+
 #### Oracle example:
 ```json
 {

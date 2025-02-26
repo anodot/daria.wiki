@@ -162,6 +162,7 @@ Property | Required | Property name in config file | Value type in config file |
 *Records counter measurement name* | no | `count_records_measurement_name` | String | `what` property for counting records
 *Dimensions* | yes | `dimensions` | List of strings | Names of columns that will be used as dimensions, columns may only be strings. These fields may be missing in a record
 *Timestamp* | yes | `timestamp` | Object | Names of columns that will be used as dimensions, columns may only be strings
+*Disable backfill* | no | `disable_backfill` | bool | If you don't keep any historical data in your table - set this property to true and don't specify `{TIMESTAMP_CONDITION}` in the query
 *Static dimensions* | no | `properties` | Object with key-value pairs | Dimensions with static values to pass to Anodot.
 *Tags* | no | `tags` | Object with key-value pairs | Tags
 *Use schema* | no | `use_schema` | Boolean | Should the pipeline use schema to send metrics to Anodot. Default - true
